@@ -1,0 +1,55 @@
+{
+  "claims": [
+    {
+      "text": "Account 0119_80FDC3670 sent 8601.77 Euro in transfer 3515928 to account 02915_802077CB0.",
+      "transfer_ids": [
+        3515928
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4047714
+      ],
+      "text": "Account 02915_802077CB0 sent 13494.58 Canadian Dollar in transfer 4047714 to account 0024922_8091C8CD0.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 02915_8010FA3A0 sent 7723.95 Euro in transfer 4353821 to account 02915_802077CB0.",
+      "transfer_ids": [
+        4353821
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "suspicious_case": "The rapid pass-through of funds across multiple accounts and currencies strongly resembles layering stages of money laundering. The central account quickly redistributes funds received from multiple sources to different destinations.",
+  "likelihood": 35,
+  "missing_evidence": "Additional context on the commercial agreements and invoicing behind the multi-currency transfers would help verify the business purpose.",
+  "innocent_case": "The transactions fit regular commercial operations, such as multi-currency supplier payments and inventory purchases made by active accounts. The flow reflects standard business transactions with multiple international partners.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "02915_802077CB0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0119_80FDC3670"
+    },
+    {
+      "tool": "account_history",
+      "account": "02915_8010FA3A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0024922_8091C8CD0"
+    }
+  ],
+  "tokens": 6810,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

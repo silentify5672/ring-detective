@@ -1,0 +1,58 @@
+{
+  "suspicious_case": "The rapid conversion and disbursement of funds across multiple distinct foreign currencies immediately following aggregation from various unrelated micro-deposits strongly resembles layering techniques used in international money laundering schemes. The complete lack of ordinary ongoing business outflows in the account history suggests the structure exists solely to move funds internationally.",
+  "claims": [
+    {
+      "text": "Account 0231212_80ED002D0 received numerous small incoming Euro payments totaling over six thousand units before rapidly disbursing large outward ACH transfers in five different foreign currencies across multiple countries.",
+      "transfer_ids": [
+        3267806,
+        3373027,
+        3755575,
+        3955486,
+        4235536,
+        4382647,
+        4683254,
+        4684633,
+        4724151,
+        4877343,
+        4943770,
+        4985835,
+        4998167,
+        5012094,
+        5015416
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4724151,
+        4943770,
+        4985835,
+        4998167,
+        5012094,
+        5015416
+      ],
+      "text": "The outbound transfers from 0231212_80ED002D0 included significant amounts in Shekels, Yuans, US Dollars, Euros, and Australian Dollars sent over the course of about twenty-two hours.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 85,
+  "innocent_case": "The account could be operating as an international currency exchange or multi-currency merchant aggregator, collecting small customer retail payments and periodically settling supplier invoices or distributing funds abroad in various local denominations. The diverse payment methods and widespread destinations reflect normal commercial treasury operations rather than illicit layering.",
+  "verdict": "escalate",
+  "missing_evidence": "Complete business registration, client KYC documentation, and underlying commercial invoices or trade contracts for the cross-border disbursements.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0231212_80ED002D0"
+    },
+    {
+      "tool": "partners",
+      "account": "0231212_80ED002D0"
+    }
+  ],
+  "tokens": 6904,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

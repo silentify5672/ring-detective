@@ -1,0 +1,57 @@
+{
+  "claims": [
+    {
+      "text": "Account 020_80022F920 sent funds to 001024_801E2F910 via ACH transfer 4399263 and to 01490_8007990F0 via ACH transfer 4418322.",
+      "transfer_ids": [
+        4399263,
+        4418322
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 020_80022F920 received funds from 011_8001FD490 via ACH transfer 4679847 and from 00410_80022F7E0 via ACH transfer 4984259.",
+      "transfer_ids": [
+        4679847,
+        4984259
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The pattern of layered transfers passing through intermediate accounts closely mimics layering techniques used to obscure the original source of funds. The rapid transmission of funds between accounts suggests potential structuring or laundering activity.",
+  "innocent_case": "The accounts engage in regular commercial transactions with regular partners, matching routine business operations and supplier payments. The flow of funds resembles structured supply chain payments or marketplace settlements rather than concealment.",
+  "verdict": "dismiss",
+  "missing_evidence": "Direct communication records or formal business invoices between the transacting parties.",
+  "likelihood": 30,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "020_80022F920"
+    },
+    {
+      "tool": "account_history",
+      "account": "011_8001FD490"
+    },
+    {
+      "tool": "account_history",
+      "account": "00410_80022F7E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "001024_801E2F910"
+    },
+    {
+      "tool": "account_history",
+      "account": "01490_8007990F0"
+    },
+    {
+      "tool": "partners",
+      "account": "020_80022F920"
+    }
+  ],
+  "tokens": 13137,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

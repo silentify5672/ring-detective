@@ -1,0 +1,47 @@
+{
+  "verdict": "unsure",
+  "missing_evidence": "Business invoices, contracts, or communication records between the account holder and the recipients explaining the multi-currency transactions.",
+  "claims": [
+    {
+      "text": "The busiest account initiated multiple outgoing ACH transfers in various currencies over a short period.",
+      "transfer_ids": [
+        3934491,
+        4906204,
+        4971888,
+        4975280,
+        4981895,
+        4991660,
+        4999914,
+        5025951,
+        5064407
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The primary account could be distributing payments to various vendors, suppliers, or international partners for legitimate business operations or payroll across multiple currencies.",
+  "likelihood": 45,
+  "suspicious_case": "The rapid disbursement of funds across multiple currencies and accounts without any incoming transaction history on the primary account suggests potential layering activity to obscure the origin of funds.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "007548_8040AE4F0"
+    },
+    {
+      "tool": "partners",
+      "account": "007548_8040AE4F0"
+    },
+    {
+      "tool": "account_history",
+      "account": "016643_803C62630"
+    },
+    {
+      "tool": "partners",
+      "account": "016643_803C62630"
+    }
+  ],
+  "tokens": 8885,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

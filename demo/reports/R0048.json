@@ -1,0 +1,53 @@
+{
+  "missing_evidence": "Bank records showing the business purpose, invoices, and direct communication with account holders regarding the nature of these transactions.",
+  "suspicious_case": "The collection of multiple deposits into a single hub account followed by a cross-border transfer in a different currency exhibits structural layering characteristics. This pattern could indicate an attempt to obscure the ultimate origin and destination of funds through rapid consolidation. Such structuring is often associated with obfuscating illicit proceeds before moving them internationally.",
+  "likelihood": 35,
+  "claims": [
+    {
+      "text": "Account 019329_808B1C350 received twenty-two US Dollar transfers totaling 139,961.97 and sent one Euro transfer of 4849.72.",
+      "transfer_ids": [
+        3279681,
+        3280366,
+        3282381,
+        3322079,
+        3331476,
+        3581025,
+        3756390,
+        3761159,
+        3761498,
+        3881365,
+        4017663,
+        4074494,
+        4172813,
+        4175412,
+        4351975,
+        4352389,
+        4357319,
+        4536795,
+        4537669,
+        4672687,
+        4895947,
+        4931964,
+        5060951
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "innocent_case": "The central account frequently aggregates incoming funds from multiple business partners through various payment methods, which could reflect normal commercial operations or merchant aggregation. The outgoing payment might represent a routine supplier disbursement or currency conversion for international trade. Without explicit evidence of illicit intent, these transactions resemble standard business cash flow management.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "019329_808B1C350"
+    },
+    {
+      "tool": "partners",
+      "account": "019329_808B1C350"
+    }
+  ],
+  "tokens": 8247,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

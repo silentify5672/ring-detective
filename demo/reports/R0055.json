@@ -1,0 +1,56 @@
+{
+  "innocent_case": "The transactions may represent routine commercial supply chains or business settlements between interconnected corporate entities. The payments use standard banking methods and align with the regular activity levels of the participating accounts.",
+  "suspicious_case": "The cluster of rapid, multi-currency ACH transfers converging on a central account resembles layering behavior used to obfuscate the origin of funds. The flow of substantial sums across multiple accounts within a short timeframe points toward coordinated structuring or movement of illicit capital.",
+  "likelihood": 35,
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "transfer_ids": [
+        4584384,
+        4618252
+      ],
+      "text": "Account 012_8047A8E50 made transfers to 007_804A93520 and 0013078_8054D8C00 totaling 101234.59.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Business invoices or underlying commercial contracts corresponding to the specific transfer dates and amounts would clarify the legitimacy of these transactions.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "015_803DE4A90"
+    },
+    {
+      "tool": "partners",
+      "account": "015_803DE4A90"
+    },
+    {
+      "tool": "account_history",
+      "account": "012_8047A8E50"
+    },
+    {
+      "tool": "account_history",
+      "account": "029467_803E03BE0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0013078_8054D8C00"
+    },
+    {
+      "tool": "account_history",
+      "account": "0128590_80ADBB8A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0111141_80A480AC0"
+    },
+    {
+      "tool": "account_history",
+      "account": "007_804A93520"
+    }
+  ],
+  "tokens": 33909,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

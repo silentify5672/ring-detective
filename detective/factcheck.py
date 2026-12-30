@@ -10,6 +10,7 @@ MONTH = "|".join(f"{m}|{m[:3]}" for m in MONTHS)
 DATES = [re.compile(r"(?P<y>\d{4})[-/](?P<m>\d\d)[-/](?P<d>\d\d)(?:[ T]\d\d:\d\d(?::\d\d)?)?"),
          re.compile(rf"\b(?P<m>{MONTH})\.? (?P<d>\d{{1,2}})(?:st|nd|rd|th)?\b(?:,? (?P<y>\d{{4}})\b)?", re.I),
          re.compile(rf"\b(?P<d>\d{{1,2}})(?:st|nd|rd|th)? (?P<m>{MONTH})\b\.?(?:,? (?P<y>\d{{4}})\b)?", re.I)]
+CLOCK = re.compile(r"\b(\d{1,2}):(\d\d)(?::\d\d)?\b")
 SCALED = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.(\d+))?) (thousand|million|billion)\b", re.I)
 SCALE = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
 
@@ -27,6 +28,9 @@ def _allowed(t):
     values = set(t.amount.astype(float))
     if t.currency.nunique() == 1:
         values.add(float(t.amount.sum()))
+    # Totals for one currency, and for what one account sent or received in it.
+    for keys in (["currency"], ["src", "currency"], ["dst", "currency"]):
+        values |= set(t.groupby([t[k].astype(str) for k in keys]).amount.sum().astype(float))
     hours = (t.time.max() - t.time.min()).total_seconds() / 3600
     accounts = set(t.src.astype(str)) | set(t.dst.astype(str))
     values |= {float(len(t)), float(len(accounts)), float(t.src.nunique()),
@@ -57,6 +61,10 @@ def check_claim(claim, transfers):
             if _wrong_date(match, t):
                 return False, f"the date {match[0]} is outside the cited transfers"
         text = pattern.sub(" ", text)
+    for match in CLOCK.finditer(text):
+        if not ((t.time.dt.hour == int(match[1])) & (t.time.dt.minute == int(match[2]))).any():
+            return False, f"no cited transfer happened at {match[0]}"
+    text = CLOCK.sub(" ", text)
     for number, decimals, word in SCALED.findall(text):  # "11 million" can be rounded or cut short
         value, step = float(number.replace(",", "")), 10 ** len(decimals)
         if not any(value in (round(a / SCALE[word.lower()] * step) / step,

@@ -1,0 +1,65 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        4679378,
+        4679379
+      ],
+      "text": "00908_80419CF40 sent funds to 018067_80467E970 via two ACH transfers in the amounts of 11229.46 Yuan and 102894.28 Yuan at 16:53 on 2022-09-09.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4700134
+      ],
+      "text": "018067_80467E970 forwarded money to 0238845_80E8666D0 via an ACH transfer of 14986.81 Swiss Francs at 17:39 on 2022-09-09.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4975019,
+        4975020
+      ],
+      "text": "0238845_80E8666D0 subsequently sent two ACH transfers to 0231706_80DD5E610 in US Dollars totaling 18150.88 at 11:12 on 2022-09-10.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 75,
+  "suspicious_case": "The rapid layering of funds through multiple intermediaries across different currencies strongly suggests an attempt to obscure the audit trail. Such rapid pass-through behavior without clear commercial justification is a textbook indicator of money laundering layers.",
+  "missing_evidence": "Complete corporate ownership documentation, counterparty invoices, and business justification records for these multi-currency transactions would confirm the underlying economic purpose.",
+  "innocent_case": "The accounts may be engaging in legitimate cross-border multi-currency business operations, such as international supplier payments and settlements. The rapid processing of funds across different currencies often mirrors standard corporate treasury management and currency exchange needs. Such transactional flows occur naturally in global supply chains without illicit intent.",
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "018067_80467E970"
+    },
+    {
+      "tool": "account_history",
+      "account": "0238845_80E8666D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "00908_80419CF40"
+    },
+    {
+      "tool": "account_history",
+      "account": "0231706_80DD5E610"
+    },
+    {
+      "tool": "partners",
+      "account": "018067_80467E970"
+    },
+    {
+      "tool": "partners",
+      "account": "0238845_80E8666D0"
+    }
+  ],
+  "tokens": 8580,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

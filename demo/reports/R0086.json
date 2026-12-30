@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "text": "Account 011_80029D5F0 received 6856.88 Euro via ACH from account 020_80011B370 in transfer 3969309.",
+      "transfer_ids": [
+        3969309
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4124509
+      ],
+      "text": "Account 011_80029D5F0 sent 14517.57 Euro via ACH to account 011_8001426D0 in transfer 4124509.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Complete invoices, business registry records, and beneficial ownership documentation for all linked accounts.",
+  "likelihood": 25,
+  "suspicious_case": "The transactions show a central layering hub receiving funds and rapidly dispersing them in structured amounts typical of money laundering operations. The interconnected accounts may be shell entities moving funds to obscure the audit trail.",
+  "innocent_case": "The accounts are engaging in routine commercial payments like supplier invoices, payroll, or business-to-business settlements that naturally flow through a central hub account. The transaction amounts and timing reflect normal operating cycles without indication of illicit structuring.",
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "011_80029D5F0"
+    },
+    {
+      "tool": "partners",
+      "account": "011_80029D5F0"
+    }
+  ],
+  "tokens": 5987,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

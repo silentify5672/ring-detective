@@ -99,3 +99,18 @@ We gave our model's highest-scoring payments a fair fight against the rings, wit
 ## Why rings get flagged (30 December)
 
 For each ring, we swapped groups of clues for those of ordinary payments and measured how far its score fell. The payment type was the strongest clue in nearly every case, and all 850 payments in the top 100 rings are ACH transfers. That is a quirk of this data: 83% of the laundering in the learning days uses ACH. A bank whose criminals use something else would get poor results until the model is retrained. The site now shows these reasons and the weak spot.
+
+## The second dataset, LI-Small (30 December)
+
+Run once with the finished code, retrained on that dataset's first six days. It has 6,119,424 payments and 3,428 labelled as laundering. In the four test days, 1 payment in 1,698 is laundering, about half the rate of HI-Small.
+
+- 44 of the top 100 rings were real (likely range 35 to 54), against 90 on HI-Small.
+- 10 of the top 10 and 22 of the top 25 were real, so the best cases still come first.
+- The rings caught 233 laundering payments, the same model without rings caught 164, and the biggest payments caught 4. Each got to check 396.
+- The search only found 52 real rings in total, and 44 of them were in the top 100. The limit here is finding rings, not ranking them.
+
+We changed nothing afterwards.
+
+## Reports for the top 100 (30 December)
+
+99 of the top 100 cases now have an AI report. Reading the 14 claims the fact check hid, 6 were true: it couldn't read clock times like "16:53", or totals for just one currency. It now can, and rejects times that don't match. 190 of 198 claims in the demo pass, and the 50-case result stays at 101 of 104. Most of what's still hidden is wrong totals and counts.

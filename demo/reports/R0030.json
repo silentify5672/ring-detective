@@ -1,0 +1,66 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        3338072,
+        3340011,
+        3380736,
+        3386040,
+        3411723,
+        3429549,
+        3432462,
+        3435776,
+        3584397,
+        3625688,
+        3628674,
+        3628675,
+        3736213,
+        3742613,
+        3749875,
+        3836758,
+        3951304,
+        3960109,
+        3965735,
+        3968222,
+        4021700,
+        4023031,
+        4555681,
+        4562258,
+        4616474,
+        4626391,
+        4707301,
+        4707768,
+        4708652,
+        4791555,
+        4791991,
+        4952101,
+        5008450,
+        5008451,
+        5008718,
+        5035340
+      ],
+      "text": "Account 0013067_80B76EEA0 received numerous incoming transfers in Yuan from two partner accounts and disbursed funds outward in multiple international currencies via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The hub account aggregates substantial funds from a small number of incoming sources and rapidly disperses them across diverse international destinations in different currencies via ACH, which matches layering typologies used to obscure fund origins.",
+  "likelihood": 65,
+  "innocent_case": "The central account acts as an international trading business or currency exchange hub receiving bulk payments from partners and distributing funds globally to multiple vendors and suppliers in various foreign currencies. The transaction patterns reflect normal international commercial settlement operations.",
+  "verdict": "escalate",
+  "missing_evidence": "Business invoices, supplier agreements, and verification of the ultimate beneficial owners of the counterparties.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0013067_80B76EEA0"
+    },
+    {
+      "tool": "partners",
+      "account": "0013067_80B76EEA0"
+    }
+  ],
+  "tokens": 9372,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

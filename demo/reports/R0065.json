@@ -1,0 +1,43 @@
+{
+  "suspicious_case": "The movement of funds through intermediary accounts with currency conversion could indicate layering techniques designed to obscure the audit trail of illicit capital. The specific routing pattern matches characteristics of structured transactions aimed at evading detection.",
+  "innocent_case": "The transfers reflect ordinary cross-currency business settlements or operational payments between commercial entities interacting through standard banking channels. The timing and amounts align with regular merchant or supplier transactions without unusual structuring features.",
+  "verdict": "dismiss",
+  "missing_evidence": "Business invoices or corporate registry documentation confirming commercial relationships between the transacting entities.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3551089
+      ],
+      "text": "Account 005394_802C34490 transferred 16758.93 Euro to account 011_8006345A0 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4900182
+      ],
+      "text": "Account 011_8006345A0 transferred 19496.68 US Dollars to account 011974_800FC2A60 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 25,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "011_8006345A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "005394_802C34490"
+    },
+    {
+      "tool": "account_history",
+      "account": "011974_800FC2A60"
+    }
+  ],
+  "tokens": 5752,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

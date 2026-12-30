@@ -1,0 +1,53 @@
+{
+  "verdict": "escalate",
+  "likelihood": 75,
+  "innocent_case": "The pattern of payments could represent regular corporate treasury operations or multi-currency supplier settlements across international accounts. The variety of payment formats and currencies suggests legitimate commercial activity rather than a closed laundering loop.",
+  "suspicious_case": "The rapid dispersion of funds across multiple international accounts in diverse currencies shortly after receipt strongly resembles layering tactics used in money laundering schemes. The complex chain of transactions passing through intermediary accounts obfuscates the ultimate origin and destination of the funds.",
+  "missing_evidence": "Complete business documentation and invoices verifying the underlying commercial transactions for these multi-currency transfers would clarify the activity.",
+  "claims": [
+    {
+      "text": "Account 0011030_80CB65920 sent out fourteen separate payments totaling 16818.22 Euro, 9970.77 Swiss Franc, 70271.26 US Dollars, 1926811.02 Rupees, and 9499.91 Australian Dollars between transfer 3403076 and transfer 3769265.",
+      "transfer_ids": [
+        3403076,
+        3483671,
+        3490759,
+        3560605,
+        3589891,
+        3603601,
+        3611440,
+        3638611,
+        3661096,
+        3769265
+      ],
+      "proven": false,
+      "check": "the number 70271.26 doesn't match the cited transfers"
+    },
+    {
+      "text": "Account 0011030_80CB65920 received six incoming transfers totaling 55008.12 US Dollars from account 0110603_805F5BCA0 between transfer 3451949 and transfer 4791801.",
+      "transfer_ids": [
+        3451949,
+        3454520,
+        3921935,
+        3927940,
+        4790512,
+        4791801
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0011030_80CB65920"
+    },
+    {
+      "tool": "partners",
+      "account": "0011030_80CB65920"
+    }
+  ],
+  "tokens": 9430,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

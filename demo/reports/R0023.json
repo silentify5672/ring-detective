@@ -1,0 +1,49 @@
+{
+  "missing_evidence": "Internal corporate documentation, business ownership records, and beneficiary verification for the destination accounts would clarify the commercial purpose of these transfers.",
+  "innocent_case": "The activity could reflect a corporate treasury or holding structure distributing operating capital or liquidity to subsidiaries and operational accounts. Regular vendor payments or payroll disbursements can also produce fan-out patterns from a central master account.",
+  "verdict": "escalate",
+  "suspicious_case": "The pattern resembles layering where a large centralized deposit is rapidly split into multiple outgoing payments across various currencies and accounts to obscure the funds' origin. This behavior is commonly observed in illicit financial laundering schemes designed to break up large sums.",
+  "likelihood": 75,
+  "claims": [
+    {
+      "transfer_ids": [
+        3333032
+      ],
+      "text": "Account 003051_804282480 received a large deposit of fourteen million two hundred twenty-two thousand nine hundred sixty-four dollars and six cents from account 0127390_80DFDA990 before dispersing funds across multiple accounts.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3331428,
+        3425792,
+        3501346
+      ],
+      "text": "Account 003051_804282480 distributed funds through several outgoing ACH transfers including amounts of twelve thousand sixteen dollars and seventy-six cents, sixteen thousand nine hundred fifty-three dollars and thirty-six cents, and thirteen thousand five hundred sixteen dollars and thirty-five cents.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "003051_804282480"
+    },
+    {
+      "tool": "account_history",
+      "account": "0026302_809DACA80"
+    },
+    {
+      "tool": "partners",
+      "account": "003051_804282480"
+    },
+    {
+      "tool": "partners",
+      "account": "0026302_809DACA80"
+    }
+  ],
+  "tokens": 17285,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

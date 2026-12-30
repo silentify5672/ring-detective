@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "text": "Account 0214615_8075AC7C0 sent multiple large ACH and cheque payments to 0111425_8093599E0, totaling millions of US Dollars outside the flagged ring.",
+      "transfer_ids": [
+        3332449,
+        3337285,
+        3825942,
+        3826930,
+        4584599,
+        4586813,
+        5033207,
+        5036228
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0214615_8075AC7C0 received numerous small inbound deposits from 00220_8026D8240 and 00220_8001E9150 totaling 1783.01 US Dollars.",
+      "transfer_ids": [
+        3531080,
+        3532668,
+        4111494,
+        4113756,
+        4400481,
+        4401416,
+        4455858,
+        4461733
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The central account may be operating as a corporate treasury or international payroll distributor, regularly dispersing funds across multiple foreign currencies to various accounts. The tiny incoming amounts could represent routine micro-transactions, fees, or small customer remittances feeding into a larger operational account.",
+  "missing_evidence": "Business registry records, invoices, and beneficial ownership documentation for 0214615_8075AC7C0 and its various global recipients.",
+  "suspicious_case": "The sudden burst of high-value disbursements across multiple distinct foreign currencies and jurisdictions within a short timeframe strongly resembles layering behavior designed to obscure the origin of funds. The disparity between tiny incoming deposits and massive outgoing multi-currency payments indicates potential shell company activity or illicit fund laundering.",
+  "verdict": "escalate",
+  "likelihood": 85,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0214615_8075AC7C0"
+    }
+  ],
+  "tokens": 4960,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

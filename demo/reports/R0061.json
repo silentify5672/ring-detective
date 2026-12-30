@@ -1,0 +1,41 @@
+{
+  "suspicious_case": "The pattern shows rapid pass-through of funds across multiple accounts and currency conversions, which is characteristic of layering in money laundering schemes. The quick progression of funds from 0111141_807C03B20 through 00908_800AC3850 and 013327_801D1E330 to 0013184_805778CA0 suggests an intentional obfuscation of the money trail.",
+  "innocent_case": "The accounts could be engaged in legitimate international trade or currency exchange services involving multiple currency denominations and partners. The flow of funds may reflect regular business transactions, supplier payments, or routine treasury management across different regions.",
+  "verdict": "escalate",
+  "likelihood": 75,
+  "claims": [
+    {
+      "text": "Account 0111141_807C03B20 received funds in Euro and transferred US Dollars through 00908_800AC3850 to 013327_801D1E330 in a rapid layering sequence.",
+      "transfer_ids": [
+        3281635,
+        3441999,
+        3643585
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Business verification documents, invoices, and beneficial ownership details for the transacting entities.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "00908_800AC3850"
+    },
+    {
+      "tool": "account_history",
+      "account": "0111141_807C03B20"
+    },
+    {
+      "tool": "account_history",
+      "account": "013327_801D1E330"
+    },
+    {
+      "tool": "account_history",
+      "account": "0013184_805778CA0"
+    }
+  ],
+  "tokens": 7047,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

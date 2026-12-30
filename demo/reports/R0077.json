@@ -1,0 +1,37 @@
+{
+  "verdict": "dismiss",
+  "missing_evidence": "Detailed business invoices, counterparty identification, and beneficial ownership records for the accounts involved.",
+  "likelihood": 30,
+  "claims": [
+    {
+      "transfer_ids": [
+        3392233,
+        3460679,
+        3460680
+      ],
+      "text": "Account 016224_8052D0490 receives funds from account 0010232_808FADF50 and passes funds on to account 028627_805565C40 via transfer 3392233, 3460679, and 3460680.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts show regular commercial transaction patterns including recurring supplier payments, operational expenses, and everyday merchant activity consistent with normal business operations.",
+  "suspicious_case": "The rapid movement of funds between accounts with varying currencies and payment methods exhibits characteristics typical of layering funds to obscure their origin.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "016224_8052D0490"
+    },
+    {
+      "tool": "account_history",
+      "account": "0010232_808FADF50"
+    },
+    {
+      "tool": "account_history",
+      "account": "028627_805565C40"
+    }
+  ],
+  "tokens": 5905,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

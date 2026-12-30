@@ -1,0 +1,51 @@
+{
+  "transfer_ids": [
+    3581992,
+    3885712,
+    3924889,
+    3982770,
+    4260532,
+    4334217,
+    4625172,
+    4942163,
+    4976577
+  ],
+  "missing_evidence": "Verification of underlying commercial invoices and beneficiary relationship documentation for the outgoing wire transfers.",
+  "likelihood": 15,
+  "innocent_case": "Account 0011128_8045F4500 could be engaging in routine multi-currency supplier payments or international payroll distributions across multiple destinations. The wide variety of currencies and destination accounts matches normal business operations where a central entity disburses funds globally.",
+  "suspicious_case": "Account 0011128_8045F4500 disburses funds internationally in multiple currencies to numerous recipients without any apparent inbound funding sources, suggesting possible layering or distribution of illicit funds. The lack of prior history and abrupt outbound-only activity patterns are characteristic of shell company usage.",
+  "innocent_account_count": 0,
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "transfer_ids": [
+        3581992,
+        3885712,
+        3924889,
+        3982770,
+        4260532,
+        4334217,
+        4625172,
+        4942163,
+        4976577
+      ],
+      "text": "Account 0011128_8045F4500 acts exclusively as an outgoing source with no recorded incoming funds across its history.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0011128_8045F4500"
+    },
+    {
+      "tool": "partners",
+      "account": "0011128_8045F4500"
+    }
+  ],
+  "tokens": 6867,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

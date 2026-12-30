@@ -1,0 +1,67 @@
+{
+  "innocent_case": "The transaction pattern could reflect international business operations where a central entity distributes funds to regional partners or subsidiaries, which then consolidate funds into a primary operating account. Such multi-currency flows are typical of multinational corporations managing global payroll, supplier payments, or treasury rebalancing across different jurisdictions.",
+  "likelihood": 85,
+  "verdict": "escalate",
+  "claims": [
+    {
+      "transfer_ids": [
+        3942524,
+        4065756,
+        4080894,
+        4544670,
+        4582730,
+        4737673
+      ],
+      "text": "Account 0015040_8111CA220 sent funds to multiple intermediate accounts across several currencies in transactions 3942524, 4065756, 4080894, 4544670, 4582730, and 4737673.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Intermediate accounts such as 022758_802716DD0, 0038478_80EDE0B20, 0210690_803F63CA0, and 0111443_807A67850 forwarded funds onwards to account 0010_80CCC1960 in transactions 4943093, 4985285, 4993422, and 5011706.",
+      "transfer_ids": [
+        4943093,
+        4985285,
+        4993422,
+        5011706
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Commercial invoices, business registration documents, and beneficial ownership details confirming the commercial relationship between the transacting entities.",
+  "suspicious_case": "The rapid layering of funds through multiple intermediary accounts using different currencies and payment methods strongly resembles a structured money laundering scheme designed to obscure the audit trail. The funneling of funds from various sources into a single destination account is a classic indicator of layering and integration phases in financial crime.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0015040_8111CA220"
+    },
+    {
+      "tool": "account_history",
+      "account": "0010_80CCC1960"
+    },
+    {
+      "tool": "partners",
+      "account": "0015040_8111CA220"
+    },
+    {
+      "tool": "account_history",
+      "account": "022758_802716DD0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0038478_80EDE0B20"
+    },
+    {
+      "tool": "account_history",
+      "account": "0210690_803F63CA0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0111443_807A67850"
+    }
+  ],
+  "tokens": 9061,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

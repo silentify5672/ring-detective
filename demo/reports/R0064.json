@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        4907968
+      ],
+      "text": "Account 005425_807982750 sent a large ACH transfer to 028183_807341220 amounting to 12,698.47 Euros.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4982437
+      ],
+      "text": "Account 028183_807341220 returned an ACH transfer to 005425_807982750 amounting to 11,816.05 Euros shortly after.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The transactions may represent normal B2B operations such as invoice adjustments, partial refunds, or reciprocal service payments between two commercial entities. Businesses frequently exchange funds of varying amounts back and forth as part of standard supply chain or operational settlements.",
+  "verdict": "dismiss",
+  "missing_evidence": "Business invoices, communication records, or contracts detailing the underlying purpose of the reciprocal transfers.",
+  "suspicious_case": "The rapid back-and-forth movement of substantial amounts between these accounts without a clear commercial rationale suggests potential layering or structuring activity to obscure fund origins. The nearly matching large sums transferred via ACH within a short timeframe match patterns often seen in illicit fund obfuscation.",
+  "likelihood": 25,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "005425_807982750"
+    },
+    {
+      "tool": "account_history",
+      "account": "028183_807341220"
+    }
+  ],
+  "tokens": 4441,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

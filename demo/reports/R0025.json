@@ -1,0 +1,44 @@
+{
+  "innocent_case": "The concentrated outbound transactions from a single primary account could reflect legitimate multi-currency disbursements, payroll runs, or supplier payouts across different jurisdictions. Such clustered distributions are common for treasury management operations and routine commercial vendor settlements.",
+  "verdict": "unsure",
+  "claims": [
+    {
+      "text": "Account 0232391_80C8966E0 sent six outbound ACH payments to six different accounts totalling multiple currencies over about twenty-six hours.",
+      "transfer_ids": [
+        4728650,
+        4908523,
+        4942842,
+        5016836,
+        5020322,
+        5049625
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The rapid succession of international transfers from an account with zero inbound history suggests layering activity designed to rapidly disperse funds across multiple unrelated entities. This pattern is characteristic of automated laundering routines meant to obscure the ultimate trail of illicit proceeds.",
+  "likelihood": 45,
+  "missing_evidence": "Detailed business registration records and transactional invoices explaining the commercial relationship between the sender and each recipient.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0232391_80C8966E0"
+    },
+    {
+      "tool": "partners",
+      "account": "0232391_80C8966E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "017222_80EE57F40"
+    },
+    {
+      "tool": "account_history",
+      "account": "0025960_80A6A9B40"
+    }
+  ],
+  "tokens": 7753,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

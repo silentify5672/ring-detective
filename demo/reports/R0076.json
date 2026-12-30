@@ -1,0 +1,37 @@
+{
+  "likelihood": 30,
+  "innocent_case": "The receiving account collects payments from various sources, which could represent marketplace sales, client fees, or business revenues collected over a few days. The diversity of source accounts and varying amounts fit standard commercial inbound processing where multiple payers settle invoices or purchases.",
+  "missing_evidence": "External invoicing records or communication between the sender accounts and the recipient confirming the business purpose of the funds.",
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "text": "Account 0017863_810C289B0 received seven ACH transfers in Euro totaling 60,760.73 over a span of about fifty-five hours.",
+      "transfer_ids": [
+        3969618,
+        4115937,
+        4978451,
+        4986745,
+        5006197,
+        5015415,
+        5036057
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "Multiple unrelated accounts send funds into a single recipient account in a concentrated time window, which could indicate a collection hub used to aggregate funds before obfuscation or withdrawal. The absence of outward activity from the central account in this dataset leaves the final destination of the pooled money unverified.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0017863_810C289B0"
+    },
+    {
+      "tool": "partners",
+      "account": "0017863_810C289B0"
+    }
+  ],
+  "tokens": 3878,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

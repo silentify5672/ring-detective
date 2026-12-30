@@ -1,0 +1,62 @@
+{
+  "innocent_case": "The receiving account functions as a central merchant aggregator or collection account gathering routine payments from various regional partners or customers. The sending account represents an international enterprise distributing funds globally for legitimate trade or operational expenses.",
+  "claims": [
+    {
+      "text": "Account 018196_80B1BF360 sends large international transfers in multiple currencies to various destinations including transfer 3440370.",
+      "transfer_ids": [
+        3440370
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3574329,
+        3574330,
+        3634123,
+        3657019,
+        3657020,
+        3668896,
+        3846049,
+        3859527,
+        3981108,
+        4013160,
+        4013161,
+        4039227,
+        4050223,
+        4331597,
+        4623788,
+        4623789
+      ],
+      "text": "Account 0111141_80C5219E0 acts as a collection hub receiving 17 incoming transfers totaling over one hundred thousand Euros across multiple days.",
+      "proven": false,
+      "check": "the number 17 doesn't match the cited transfers"
+    }
+  ],
+  "suspicious_case": "The layered movement of funds through multiple jurisdictions and accounts closely mirrors structuring and layering techniques used to obscure the original source of funds. The sudden concentration of funds into a single hub without outward transfers suggests potential illicit layering.",
+  "missing_evidence": "Business registration documents and corresponding invoices verifying the underlying commercial transactions for these international payments.",
+  "likelihood": 35,
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0111141_80C5219E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "018196_80B1BF360"
+    },
+    {
+      "tool": "partners",
+      "account": "0111141_80C5219E0"
+    },
+    {
+      "tool": "partners",
+      "account": "018196_80B1BF360"
+    }
+  ],
+  "tokens": 21491,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

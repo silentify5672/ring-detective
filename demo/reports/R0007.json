@@ -1,0 +1,44 @@
+{
+  "likelihood": 30,
+  "innocent_case": "The transfers may represent routine multi-currency supplier payments or international disbursements made by an active trading entity. Such outward flows align with normal business operations involving diverse overseas partners.",
+  "suspicious_case": "The sudden disbursement of large and varied sums across multiple foreign currencies strongly resembles a layering or fund-dispersal pattern. This activity could indicate an attempt to obscure the origin of funds through rapid multi-jurisdictional routing.",
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "text": "Account 009679_80452D470 sent fourteen flagged ACH transfers to multiple destinations across different currencies.",
+      "transfer_ids": [
+        3384829,
+        3417398,
+        3468280,
+        3500114,
+        3512617,
+        3524922,
+        3605211,
+        3838081,
+        3932072,
+        4381531,
+        4406249,
+        4548085,
+        4593745,
+        4724619
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Detailed commercial invoices and beneficiary identification records confirming the underlying business purpose of the international transfers.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "009679_80452D470"
+    },
+    {
+      "tool": "partners",
+      "account": "009679_80452D470"
+    }
+  ],
+  "tokens": 12995,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

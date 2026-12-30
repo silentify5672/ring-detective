@@ -98,6 +98,10 @@ if "ring detective" in results:
         if live_run:
             lines.append(f"Checked live every {replay['every_hours']} hours, it flagged {live_run['real_rings_flagged_live']} of those "
                          f"{live_run['real_rings']} real cases, **{live_run['flagged_before_finished']} of them before all the payments were made**.")
+        second = results.get("second dataset")
+        if second:
+            lines.append(f"**On a second dataset** with half as much laundering, {second['real_rings']} of the top {second['rings']} were real. "
+                         f"It still caught more than checking payments one by one ({second['laundering_caught']} against {second['without_rings']}).")
         used = transfers[transfers.id.isin([i for c in ranked for i in c["transfer_ids"]])].format.unique()
         if len(used) == 1:
             lines.append(f"**A weak spot:** every payment in these {r['rings']} cases is an {used[0]} transfer, because most laundering "

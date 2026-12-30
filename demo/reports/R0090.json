@@ -1,0 +1,47 @@
+{
+  "verdict": "dismiss",
+  "likelihood": 15,
+  "claims": [
+    {
+      "text": "Account 012_800EEECD0 transferred 1173489.46 Rupee via ACH to account 0071_804AD1FB0.",
+      "transfer_ids": [
+        3571640
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0071_804AD1FB0 transferred 16862.75 US Dollar via ACH to account 0219860_80DE65350.",
+      "transfer_ids": [
+        4899353
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The transaction pattern matches normal business operations such as supplier payments or corporate restructuring across different currency accounts. The timing and amounts align with routine commercial settlements rather than illicit fund obfuscation.",
+  "suspicious_case": "The rapid movement of funds through intermediary accounts with currency conversions can be indicative of layering funds to obscure their origin. The lack of direct business relationship markers raises compliance concerns.",
+  "missing_evidence": "Internal corporate invoices and counterparty business verification documents would confirm the commercial legitimacy of these transfers.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0071_804AD1FB0"
+    },
+    {
+      "tool": "account_history",
+      "account": "012_800EEECD0"
+    },
+    {
+      "tool": "account_history",
+      "account": "010_80005B110"
+    },
+    {
+      "tool": "partners",
+      "account": "0071_804AD1FB0"
+    }
+  ],
+  "tokens": 13961,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

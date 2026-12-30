@@ -1,0 +1,57 @@
+{
+  "claims": [
+    {
+      "text": "Accounts 023691_8021353D0 and 015231_80266F880 engaged in bidirectional transfers totaling 19 transactions within the ring.",
+      "transfer_ids": [
+        3280779,
+        3326933,
+        3361854,
+        3380155,
+        3466452,
+        3572319,
+        3613083,
+        3737305,
+        3776143,
+        3960213,
+        4490681,
+        4519874,
+        4635999,
+        4761344,
+        4792736,
+        4795511,
+        4901250,
+        5002003,
+        5043945
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The frequent, cyclical flow of funds back and forth between the two accounts creates a layered structure designed to obscure the original source and true beneficiary of the funds. This high-frequency circular movement is a classic indicator of layering in money laundering schemes.",
+  "likelihood": 35,
+  "innocent_case": "The recurring back-and-forth payments between these accounts reflect regular operational settlement, liquidity management, or supplier transactions common to commercial business partners. The timing and repeating nature of the transfers align with routine commercial invoicing and reconciliations rather than illicit structuring.",
+  "verdict": "dismiss",
+  "missing_evidence": "Detailed beneficiary invoices and business contracts between the account holders would clarify the commercial purpose of the transactions.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "023691_8021353D0"
+    },
+    {
+      "tool": "partners",
+      "account": "023691_8021353D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "015231_80266F880"
+    },
+    {
+      "tool": "partners",
+      "account": "015231_80266F880"
+    }
+  ],
+  "tokens": 22060,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

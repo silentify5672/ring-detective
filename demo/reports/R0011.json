@@ -1,0 +1,56 @@
+{
+  "likelihood": 75,
+  "claims": [
+    {
+      "text": "Account 0135981_80F984C70 received a total of 219055.92 US Dollars in 9 incoming transfers from a single source account.",
+      "transfer_ids": [
+        3648255,
+        3651754,
+        3652694,
+        4095111,
+        4096790,
+        4097489,
+        4298844,
+        4303237,
+        4303238
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3444416,
+        3585703,
+        3800615,
+        3975934,
+        4073845,
+        4083847,
+        4135275,
+        4195346,
+        4361237,
+        4455363
+      ],
+      "text": "Account 0135981_80F984C70 disbursed funds across 10 outgoing transfers to 10 distinct recipient accounts over a period of approximately 23 hours.",
+      "proven": false,
+      "check": "the number 23 doesn't match the cited transfers"
+    }
+  ],
+  "verdict": "escalate",
+  "suspicious_case": "The account acts as a classic pass-through or layering vehicle, rapidly absorbing incoming funds from a single source and scattering them across multiple destination accounts in various currencies to obscure the audit trail. The tight clustering of transactions immediately after receiving large sums suggests coordinated structuring or layering activity.",
+  "innocent_case": "The central account aggregates funds from a regular business partner and rapidly distributes payments to multiple separate beneficiaries, which could represent payroll processing, vendor disbursements, or marketplace payouts. The varied currencies and formats match routine commercial operations settling accounts with diverse international suppliers or contractors.",
+  "missing_evidence": "Business invoices and beneficiary ownership records confirming the commercial purpose of the outward payments.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0135981_80F984C70"
+    },
+    {
+      "tool": "partners",
+      "account": "0135981_80F984C70"
+    }
+  ],
+  "tokens": 8588,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

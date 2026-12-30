@@ -1,0 +1,57 @@
+{
+  "likelihood": 75,
+  "missing_evidence": "Complete beneficial ownership records and underlying commercial invoices for the large inbound transfer.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "text": "Account 011_800924840 received a single very large transfer of 78284547.86 Euro from 0120193_80EF6EAA0 in transfer 3754306.",
+      "transfer_ids": [
+        3754306
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 011_800924840 received multiple smaller inbound Euro transfers from various sources such as transfers 3500760, 3545910, 3583334, 3805679, 3996973, 4115306, 4528310, 4565636, 4792993, 4964197, 4971451, 4985283, and 5019525.",
+      "transfer_ids": [
+        3500760,
+        3545910,
+        3583334,
+        3805679,
+        3996973,
+        4115306,
+        4528310,
+        4565636,
+        4792993,
+        4964197,
+        4971451,
+        4985283,
+        5019525
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4947943,
+        4978071,
+        5013336
+      ],
+      "text": "Account 011_800924840 made outbound transfers in US Dollars to destinations like 013145_80F959CD0, 011107_8008A24F0, and 01588_8003BB5F0 in transfers 4947943, 4978071, and 5013336.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The pattern could represent a primary business account collecting various regular supplier payments or receivables and subsequently disbursing funds across international accounts in different currencies for operational costs. Such transactions often mirror standard commercial distribution networks handling multi-currency inventory or vendor settlements.",
+  "suspicious_case": "The sudden receipt of an anomalously massive inbound transfer followed by immediate multi-currency layering and outflow strongly resembles classic layering techniques used to obscure illicit funds. The extreme disparity between the massive inbound amount and normal operational transaction sizes suggests potential structuring and laundering activity.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "011_800924840"
+    }
+  ],
+  "tokens": 7923,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

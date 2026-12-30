@@ -1,0 +1,47 @@
+{
+  "likelihood": 15,
+  "suspicious_case": "The account acts as a rapid pass-through hub that concentrates funds from a single source and immediately disperses them across numerous distinct recipients in various foreign currencies. This structuring pattern and currency diversification strongly resemble layering techniques used to obscure the audit trail of illicit funds. The massive concentration in a single Canadian dollar transaction further elevates financial crime risk.",
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "transfer_ids": [
+        3372195
+      ],
+      "text": "Account 0023289_808839F70 received a single incoming payment of twelve thousand nine hundred thirty-four point sixty-six UK pounds from 0228101_80A48A710.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0023289_808839F70 disbursed outgoing funds in multiple currencies to thirteen different accounts, including thirty-seven million two hundred fifteen thousand five hundred ninety-one point thirty-eight Canadian dollars to 0025665_8099FC090.",
+      "transfer_ids": [
+        3886018
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0023289_808839F70 sent one million seven hundred thirty-five thousand eight hundred one point forty-two Japanese yen to account 029467_8039DA070.",
+      "transfer_ids": [
+        3962236
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Counterparty business documentation, commercial invoices, and correspondent banking KYC records explaining the multi-currency distribution.",
+  "innocent_case": "The central account may be acting as an international treasury or currency exchange desk that receives funding from a parent entity and redistributes it across global counterparties in various foreign currencies. Such multi-currency transactions are typical for multinational operations managing overseas vendor payments or currency balancing. Alternatively, these could represent routine international investments or settlement of diverse trade obligations across different jurisdictions.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0023289_808839F70"
+    },
+    {
+      "tool": "partners",
+      "account": "0023289_808839F70"
+    }
+  ],
+  "tokens": 9016,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

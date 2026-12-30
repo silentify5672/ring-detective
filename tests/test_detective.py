@@ -63,6 +63,8 @@ T = frame([(0, "1_A", "1_B", 100.5, 0), (2, "1_A", "1_C", 200, 0), (4, "1_D", "1
     ("9_ZZ9 sent 100.5", [0], False),                 # invented account
     ("1_A sent about 0.3 thousand", [0, 1], True),
     ("1_A sent 5 million", [0, 1], False),
+    ("1_A sent 100.5 at 00:00", [0], True),
+    ("1_A sent 100.5 at 16:53", [0], False),         # wrong time
     ("1_A sent 100.5 on September 25, 1999", [0], False),  # wrong day
 ])
 def test_fact_check(text, ids, ok):

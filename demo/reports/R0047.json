@@ -1,0 +1,72 @@
+{
+  "suspicious_case": "The sudden routing of a massive multi-million dollar transaction through intermediary accounts alongside numerous smaller inbound transfers strongly suggests a layering scheme designed to obfuscate the origin of illicit funds. Such severe asymmetry in transaction volumes and abrupt liquidity spikes are classic indicators of automated financial laundering networks.",
+  "innocent_case": "The pattern may represent normal commercial aggregation where a central operating account gathers funds from various business partners or subsidiaries before consolidating them or paying major suppliers and overheads. Alternatively, these transactions could reflect routine intercompany balancing and localized cash pooling arrangements.",
+  "claims": [
+    {
+      "text": "Account 0213952_80794B6F0 received smaller incoming transfers from multiple sources including 01490_80056CE80, 018067_803707DC0, 010_80015D1B0, 0116425_8060E9190, and 028711_80763C2E0 totalling tens of thousands of dollars.",
+      "transfer_ids": [
+        4542366,
+        4596816,
+        4688394,
+        4973672,
+        5076168
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0213952_80794B6F0 also routed large outward payments to 021940_808978A40 and 0215897_80E2748F0 during the same timeframe.",
+      "transfer_ids": [
+        3503702,
+        3506839,
+        3611205,
+        3613488,
+        3863530,
+        3869286,
+        4073308,
+        4074914,
+        4368486,
+        4368487,
+        4855538,
+        4856874,
+        5046385,
+        5048558
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4796828
+      ],
+      "text": "Account 010_80015D1B0 transferred a massive sum of 57395828.72 US dollars to account 00220_800472180 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 85,
+  "verdict": "escalate",
+  "missing_evidence": "Complete business documentation and ownership records for all linked accounts to verify whether they operate under common control or genuine arm-length commercial agreements.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0213952_80794B6F0"
+    },
+    {
+      "tool": "partners",
+      "account": "0213952_80794B6F0"
+    },
+    {
+      "tool": "account_history",
+      "account": "010_80015D1B0"
+    },
+    {
+      "tool": "account_history",
+      "account": "00220_800472180"
+    }
+  ],
+  "tokens": 15374,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

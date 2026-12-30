@@ -1,0 +1,51 @@
+{
+  "innocent_case": "The transactions may represent normal international trade settlements, currency exchange operations, and commercial supply chain payments between related business entities. The multi-currency flows align with cross-border invoicing and standard treasury management practices.",
+  "claims": [
+    {
+      "transfer_ids": [
+        4410639,
+        4558453,
+        4558454
+      ],
+      "text": "Account 015010_80362C640 received multiple Euro payments and sent out Yuan payments including a large transfer.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 004_80DB2EFC0 passed funds between Yuan and Rupee currencies rapidly.",
+      "transfer_ids": [
+        4558453,
+        4558454,
+        4647287
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 85,
+  "suspicious_case": "The rapid multi-hop movement of funds across diverse currency denominations through intermediary accounts strongly suggests a classic laundering layer ring designed to obscure fund origins. The lack of clear commercial rationale for these exact pass-through amounts points toward illicit structuring.",
+  "missing_evidence": "Underlying business contracts, invoices, and verified ownership records for the transacting accounts.",
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "015010_80362C640"
+    },
+    {
+      "tool": "partners",
+      "account": "015010_80362C640"
+    },
+    {
+      "tool": "account_history",
+      "account": "004_80DB2EFC0"
+    },
+    {
+      "tool": "account_history",
+      "account": "012_804B2E420"
+    }
+  ],
+  "tokens": 8727,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

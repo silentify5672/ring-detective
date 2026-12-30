@@ -1,0 +1,60 @@
+{
+  "likelihood": 25,
+  "innocent_case": "The pattern of receiving multiple incoming payments into a central hub account can be consistent with ordinary marketplace collections, aggregated merchant payouts, or multi-party family transfers. The funds largely remain in the central account rather than being rapidly layered or passed through in equivalent amounts to other jurisdictions or entities.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3491051,
+        3508682,
+        3761429,
+        3889279,
+        3914177,
+        4071959,
+        4081877,
+        4116854,
+        4330825,
+        4613610,
+        4736306,
+        4890459,
+        4900472
+      ],
+      "text": "00410_80098DC70 receives thirteen ACH transfers totaling 99536.88 Euro from thirteen different accounts over a short period.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "00410_80098DC70 passes on only 1094.15 Euro of these incoming funds to 023_800931ED0 via an ACH transfer.",
+      "transfer_ids": [
+        4392824
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4081877,
+        4538089
+      ],
+      "text": "011318_800949570 sends a US Dollar ACH transfer to 0019890_80746FB20 in addition to its Euro transfer to 00410_80098DC70.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "A web of numerous disparate accounts rapidly funneling funds into a single focal account exhibits structural characteristics typical of layering rings used in money laundering. The aggregation of multiple small-to-medium wire and ACH transfers into one account followed by minimal outbound distribution can indicate an attempt to obscure the original sources of funds.",
+  "verdict": "dismiss",
+  "missing_evidence": "Business invoices, purpose of transaction memos, and verified account ownership documentation.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "00410_80098DC70"
+    },
+    {
+      "tool": "partners",
+      "account": "00410_80098DC70"
+    }
+  ],
+  "tokens": 5678,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

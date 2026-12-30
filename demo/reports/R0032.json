@@ -1,0 +1,50 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        3397473,
+        3491375,
+        3639577,
+        4066748,
+        4082228,
+        4282695,
+        4344008
+      ],
+      "text": "Account 008771_80C6F48A0 received funds from two accounts and distributed payments to six accounts in multiple currencies.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4282695,
+        4293346
+      ],
+      "text": "Account 023537_80451FEA0 passed funds to 008771_80C6F48A0 via ACH and Wire transfers.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Comprehensive business registry documentation and invoices confirming the underlying commercial trade transactions.",
+  "suspicious_case": "The rapid routing of funds through central hub accounts across multiple foreign currencies strongly resembles layering typologies used in international money laundering. Concentrating incoming regional deposits and swiftly disbursing them to diverse recipient accounts suggests an attempt to obscure the original audit trail.",
+  "verdict": "escalate",
+  "innocent_case": "The transactions could represent regular international commercial payments, supplier settlements, or multi-currency business operations conducted by an active trading entity. Such distribution patterns frequently mirror legitimate corporate treasury management where incoming funds from partners are disbursed across various international vendors.",
+  "likelihood": 45,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "008771_80C6F48A0"
+    },
+    {
+      "tool": "partners",
+      "account": "008771_80C6F48A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "023537_80451FEA0"
+    }
+  ],
+  "tokens": 12015,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

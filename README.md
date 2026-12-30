@@ -21,6 +21,21 @@ A ring counts as real if at least 2 of its transfers, and at least 25% of them, 
 
 **Do the rings help?** Yes. The same model, picking the same number of payments one by one, catches 79 fewer laundering payments.
 
+### A second dataset, tested once
+
+IBM's LI-Small data has about half as much laundering: 1 payment in 1,698, against 1 in 899 above. We retrained on its first six days and ran the finished code on the next four once, with no changes.
+
+| Method | Real rings in top 100 | Transfers checked | Laundering caught |
+|---|---|---|---|
+| Biggest transfers | - | 396 | 4 (0.3%) |
+| Biggest ACH transfers | - | 396 | 9 (0.6%) |
+| Our model, without making rings | - | 396 | 164 (11.4%) |
+| **Ring Detective** | **44** | **396** | **233 (16.2%)** |
+
+The score is lower, so 90 out of 100 shouldn't be expected everywhere. The ranking still works: 22 of the top 25 rings were real, and rings again beat checking payments one by one. Every flagged payment was ACH here too.
+
+### More on the first dataset
+
 **Running live:** `replay.py` checks every 12 hours, using only the payments made so far. It flagged 85 of the 90 real rings, 56 of them before all their payments were made. On average, 38% of a ring's payments were still to come. Across all the checks it flagged 1,364 payments, and 837 of them were laundering.
 
 **The AI investigator:** on 50 cases (half real, half not), Gemini 3.5 Flash-Lite judged 30 correctly. It missed 14 of the 25 real ones, raised 4 false alarms and was unsure twice. Taking the top half of our own ranking gets 42 right, though that method is told half are real and the AI isn't. So the AI explains cases and a person decides. 101 of its 104 factual claims matched the payments. The other 3 were real mistakes, and the app hides claims like that.
@@ -40,7 +55,7 @@ python -m venv .venv
 
 **Mac or Linux:** use `.venv/bin/python` wherever you see `.venv\Scripts\python`.
 
-30 of the 100 demo cases have an AI report. They are marked "AI" in the list, and cases 1, 2 and 5 are good ones to start with. In case 75 the fact check caught the AI adding up wrongly: it said 72,644.12 dollars, but the payments come to 72,474.12.
+99 of the 100 demo cases have an AI report, marked "AI" in the list. The buttons at the top open three good ones. In case 49 the fact check caught the AI adding up wrongly: it said 42,148.64 euros, but the payments come to 56,148.64.
 
 To run the whole search on a small fake dataset:
 ```
@@ -66,7 +81,7 @@ Get the file by following [data/README.md](data/README.md), then:
 - **The last days are left out.** From 11 September the data has only 715 payments between different accounts, and most are laundering, which would make any score look better than it is.
 - **Fair comparison:** the simple methods get to check the same number of payments (850).
 - **The AI never sees the labels.** Its 50 test cases were run once, after the prompt was final. An earlier version of the prompt had been tried on 4 of them.
-- **A weakness:** we looked at the test days three times while improving the search, so the scores may be a little high. We haven't confirmed them on a second dataset yet.
+- **A weakness:** we looked at the test days three times while improving the search, so the first set of scores may be a little high. That's why we ran the second dataset only once.
 
 ## Turn on the AI investigator
 

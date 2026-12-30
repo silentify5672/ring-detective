@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "text": "Account 014325_801A21E40 received several incoming ACH transfers from multiple sources including 011157_801DB94A0 and 021_803F9CB00 over a short period.",
+      "transfer_ids": [
+        3892935,
+        3981770
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 014325_801A21E40 subsequently forwarded funds to account 01420_801A21A40 via an ACH transfer.",
+      "transfer_ids": [
+        4039244
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 40,
+  "innocent_case": "The pattern of transactions might reflect normal business operations, such as a central hub or aggregator collecting funds from various regional accounts and suppliers before consolidating them into a primary account. Such routine treasury management or business liquidity aggregation can resemble layering without any illicit intent.",
+  "missing_evidence": "Detailed corporate ownership records and invoices corresponding to the specific transfer amounts would clarify the commercial purpose of these funds.",
+  "verdict": "unsure",
+  "suspicious_case": "The rapid aggregation of funds from multiple separate accounts into 014325_801A21E40 followed by an immediate transfer to 01420_801A21A40 matches layering characteristics commonly used to obscure the audit trail of illicit funds. This structure could be an attempt to fragment and obfuscate the origin of money before final placement.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "014325_801A21E40"
+    },
+    {
+      "tool": "account_history",
+      "account": "01420_801A21A40"
+    },
+    {
+      "tool": "partners",
+      "account": "014325_801A21E40"
+    }
+  ],
+  "tokens": 8227,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

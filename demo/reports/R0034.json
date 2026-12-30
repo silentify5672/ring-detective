@@ -1,0 +1,36 @@
+{
+  "innocent_case": "The transactions may reflect legitimate multi-currency commercial operations, vendor payments, or international disbursements made by the primary account holder. Such layered movements are common in routine corporate treasury management and currency exchange fulfillment.",
+  "verdict": "dismiss",
+  "likelihood": 35,
+  "claims": [
+    {
+      "text": "Account 0214749_805DB7F20 distributes incoming funds from various accounts to multiple destinations through automated clearing house transfers.",
+      "transfer_ids": [
+        4549908,
+        4621586,
+        4704270,
+        4726364,
+        4770324,
+        4963531
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Verification of business invoices, corporate ownership structures, and counterparty agreements would clarify the operational purpose of these multi-currency transfers.",
+  "suspicious_case": "The rapid disbursement of funds across multiple currencies and accounts closely mirrors layering techniques used in money laundering to obscure the audit trail. The coordinated timing of these outgoing transactions suggests an intentional effort to move capital quickly away from the central hub.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0214749_805DB7F20"
+    },
+    {
+      "tool": "partners",
+      "account": "0214749_805DB7F20"
+    }
+  ],
+  "tokens": 5264,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

@@ -29,5 +29,14 @@
     "payments_flagged": 1364,
     "laundering_flagged": 837,
     "laundering_total": 1990
+  },
+  "second dataset": {
+    "payments_per_laundering": 1698,
+    "real_rings": 44,
+    "rings": 100,
+    "transfers_checked": 396,
+    "laundering_caught": 233,
+    "share_caught": 0.16214335421016005,
+    "without_rings": 164
   }
 }

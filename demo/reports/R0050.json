@@ -1,0 +1,71 @@
+{
+  "innocent_case": "The accounts may be engaging in routine supply chain or payroll transactions where funds flow across multiple entities and currencies as part of ordinary business operations. Such multi-party transfers reflect standard commercial settlements rather than illicit structuring.",
+  "verdict": "dismiss",
+  "missing_evidence": "Detailed business invoices, counterparty ownership records, and explanations for cross-currency transfers would definitively resolve the nature of the transactions.",
+  "likelihood": 30,
+  "claims": [
+    {
+      "transfer_ids": [
+        3315403,
+        3372540,
+        3399466,
+        3420025,
+        3420026,
+        3455754,
+        3455755,
+        3487103,
+        3559105,
+        3563975,
+        3564305,
+        3591934,
+        3619708,
+        3715655,
+        3743221,
+        3876545,
+        3884410,
+        4017008,
+        4020841,
+        4031674,
+        4032324,
+        4032965,
+        4095686,
+        4296159,
+        4303720,
+        4390089,
+        4700313,
+        4702248,
+        4708536
+      ],
+      "text": "Account 001024_80098A3D0 received twenty Euro transfers totaling 129271.23 Euro and sent nine Euro transfers totaling 40368.72 Euro.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The rapid movement of funds across multiple accounts and currencies within short timeframes resembles layering techniques designed to obscure the audit trail. This pattern suggests potential placement and layering phases of money laundering.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "001024_80098A3D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "001686_80255E9C0"
+    },
+    {
+      "tool": "account_history",
+      "account": "003_8007A1BA0"
+    },
+    {
+      "tool": "partners",
+      "account": "001024_80098A3D0"
+    },
+    {
+      "tool": "partners",
+      "account": "014_8007A1C40"
+    }
+  ],
+  "tokens": 17820,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

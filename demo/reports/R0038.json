@@ -1,0 +1,51 @@
+{
+  "missing_evidence": "Access to corresponding invoices, business registries, and verified ownership details for the receiving accounts would clarify the nature of these commercial relationships.",
+  "suspicious_case": "The rapid dispersion of funds from a central hub account into multiple separate destination accounts across various currencies and instruments could represent a deliberate layering scheme to obscure the ultimate source of funds. The cascading transfers between intermediate entities suggest an attempt to break the audit trail before funds exit the financial system.",
+  "innocent_case": "The accounts could be engaged in ordinary commercial operations such as multi-supplier payouts, regional disbursements, or payroll processing across different currencies. The diverse payment methods and regular transactional cadence resemble standard business cash flow management rather than illicit layering.",
+  "likelihood": 35,
+  "claims": [
+    {
+      "transfer_ids": [
+        3481038,
+        3488466,
+        3584052,
+        3644237,
+        3770875
+      ],
+      "text": "Account 0211_808E44B10 distributes funds to multiple accounts including 003144_809478870, 029715_80B115F60, 004523_8089A5CB0, 021258_8026A8370, and 023555_80BA57230 via ACH transfers such as 3481038, 3488466, 3584052, 3644237, and 3770875.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3720025
+      ],
+      "text": "Account 003144_8026A8410 also sends funds to account 021258_8026A8370 using ACH transfer 3720025.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0211_808E44B10"
+    },
+    {
+      "tool": "account_history",
+      "account": "021258_8026A8370"
+    },
+    {
+      "tool": "partners",
+      "account": "0211_808E44B10"
+    },
+    {
+      "tool": "account_history",
+      "account": "003144_8026A8410"
+    }
+  ],
+  "tokens": 19861,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}
