@@ -62,14 +62,15 @@ caught = (replay or {}).get("cases", {})
 early_on = [c for c in ranked[1:] if c["id"] in caught and c["accounts"] <= 15 and store.saved_report(c["id"])]
 unproven = [c for c in ranked if (store.saved_report(c["id"]) or {}).get("claims")
             and not all(x["proven"] for x in store.saved_report(c["id"])["claims"])]
-tour = [("The most suspicious group", ranked[0])]
+tour = [("most suspicious", ranked[0])]
 if early_on:
-    tour.append(("One spotted early", min(early_on, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"])))
+    tour.append(("spotted early", min(early_on, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"])))
 if unproven:
-    tour.append(("One where we hid an AI claim", unproven[0]))
+    tour.append(("AI claim hidden", unproven[0]))
 st.markdown("**Start here:**")
 for column, (text, c) in zip(st.columns(3), tour):
-    column.button(f"{text} (case {c['rank']})", key=f"tour{c['id']}", on_click=open_case, args=(c["id"],), width="stretch")
+    column.button(f"Case {c['rank']}: {text}", key=f"tour{c['id']}", on_click=open_case, args=(c["id"],), width="stretch")
+st.caption("All the cases are in the list on the left. On a small screen, tap **»** at the top to open it.")
 
 with st.expander("New here? How to use this page"):
     st.markdown("""

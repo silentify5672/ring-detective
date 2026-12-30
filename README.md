@@ -2,6 +2,8 @@
 
 Finds groups of bank accounts that may be laundering money together, then uses an AI investigator to lay out the evidence for and against each case. A person decides.
 
+**[Try it online](https://ring-detective.streamlit.app)**. It may take a minute to wake up if nobody has used it for a while.
+
 ![A case in Ring Detective](docs/case.png)
 
 **The problem:** criminals split stolen money across many accounts, so each payment looks normal. The pattern only shows when you look at the accounts together. This is for the people at banks who go through those alerts.
