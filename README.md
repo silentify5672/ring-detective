@@ -6,6 +6,8 @@ Finds groups of bank accounts that may be laundering money together, then uses a
 
 ![A case in Ring Detective](docs/case.png)
 
+![The AI arguing both sides, with its facts checked](docs/ai-report.png)
+
 **The problem:** criminals split stolen money across many accounts, so each payment looks normal. The pattern only shows when you look at the accounts together. This is for the people at banks who go through those alerts.
 
 ## Results
@@ -57,7 +59,7 @@ python -m venv .venv
 
 **Mac or Linux:** use `.venv/bin/python` wherever you see `.venv\Scripts\python`.
 
-99 of the 100 demo cases have an AI report, marked "AI" in the list. The buttons at the top open three good ones. In case 49 the fact check caught the AI adding up wrongly: it said 42,148.64 euros, but the payments come to 56,148.64.
+99 of the 100 demo cases have an AI report. The buttons at the top open three good ones. In case 49 the fact check caught the AI adding up wrongly: it said 42,148.64 euros, but the payments come to 56,148.64.
 
 To run the whole search on a small fake dataset:
 ```

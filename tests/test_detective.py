@@ -196,3 +196,16 @@ def test_reasons_name_the_clue_that_mattered():
 def test_likely_range():
     low, high = score.likely_range(90, 100)
     assert round(low, 2) == 0.83 and round(high, 2) == 0.94
+
+
+def test_the_page_opens_and_moves_between_cases(tmp_path, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setattr(store, "OUT", tmp_path)  # so it uses the demo
+    page = AppTest.from_file("../app.py", default_timeout=60).run()
+    press = lambda word: next(b for b in page.button if word in b.label).click().run()
+    title = lambda: next(h.value for h in page.header if h.value.startswith("Case"))
+    assert not page.exception and title().startswith("Case 1:")
+    press("Next")
+    assert not page.exception and title().startswith("Case 2:")
+    press("AI claim hidden")
+    assert not page.exception and any("We hid" in w.value for w in page.warning)
