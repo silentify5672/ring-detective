@@ -1,0 +1,36 @@
+{
+  "likelihood": 75,
+  "verdict": "escalate",
+  "suspicious_case": "The rapid aggregation of substantial funds from multiple distinct accounts into a single recipient account closely mirrors structuring or layering patterns commonly used in money laundering. Account 028_8000B8AB0 frequently receives large inflows and rapidly distributes capital through diverse channels.",
+  "missing_evidence": "Business invoices or communication records explaining the purpose of these specific incoming ACH transfers.",
+  "innocent_case": "The many-to-one incoming transfers could represent legitimate customer payments, collections, or distributed sales revenue aggregated into a central operating account. Businesses often receive multiple ACH deposits from various sources within a short timeframe during normal commercial operations.",
+  "claims": [
+    {
+      "text": "Six accounts transferred a total of 1706447.83 Mexican Pesos to account 028_8000B8AB0 via ACH within 28 hours.",
+      "transfer_ids": [
+        4451139,
+        4557589,
+        4597221,
+        4674491,
+        4849167,
+        4987036
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "028_8000B8AB0"
+    },
+    {
+      "tool": "partners",
+      "account": "028_8000B8AB0"
+    }
+  ],
+  "tokens": 12232,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

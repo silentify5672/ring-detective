@@ -1,0 +1,36 @@
+{
+  "likelihood": 25,
+  "verdict": "dismiss",
+  "suspicious_case": "The rapid dispersion of funds across multiple accounts and in diverse currencies shortly after receiving lump sums could indicate layering behavior designed to obscure the audit trail of illicit funds. The use of various payment formats and multiple jurisdictions fits typologies of moving money through layered transactions.",
+  "innocent_case": "The pattern of transactions could represent a multinational enterprise or trading company consolidating funds from various regional accounts in different currencies to make payments to international suppliers, partners, or service providers. The multi-currency disbursements match normal commercial operations for a business dealing across borders.",
+  "missing_evidence": "Business invoices, contracts, or correspondence explaining the commercial rationale for multi-currency transfers between these specific accounts.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3613291,
+        4096590,
+        4408338,
+        4497850,
+        4500889,
+        4902780
+      ],
+      "text": "019318_8106B1750 receives multiple incoming payments in Yuan from 0012278_804A100F0 and 0035303_80F9F3E80 and disburses funds in multiple currencies including Euros, Rupees, US Dollars, and Yuan.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "019318_8106B1750"
+    },
+    {
+      "tool": "partners",
+      "account": "019318_8106B1750"
+    }
+  ],
+  "tokens": 8080,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

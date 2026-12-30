@@ -1,0 +1,30 @@
+{
+  "innocent_case": "The central account acts as an international payment aggregator or treasury management hub that collects regional Euro inflows and distributes payments to global suppliers and partners in various currencies. This structure aligns with routine commercial operations involving multi-currency payroll or vendor settlements across multiple jurisdictions.",
+  "verdict": "escalate",
+  "likelihood": 85,
+  "missing_evidence": "Full corporate documentation and counterparty contracts detailing the underlying commercial relationship between 021749_80154AAF0 and 001412_800C4FB60.",
+  "suspicious_case": "The hub account 021749_80154AAF0 quickly funnels moderately sized incoming regional deposits into massive, outsized outgoing transfers such as multi-million dollar ACH payments to 001412_800C4FB60. This rapid layering pattern matches typical laundering behavior designed to obscure the original source of illicit funds across international boundaries.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3480030,
+        3522391,
+        3528767,
+        4090508
+      ],
+      "text": "Account 021749_80154AAF0 received four Euro incoming transfers totaling 31604.79 Euro from various accounts before dispersing funds across multiple international destinations.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "021749_80154AAF0"
+    }
+  ],
+  "tokens": 6077,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

@@ -1,0 +1,44 @@
+{
+  "verdict": "dismiss",
+  "missing_evidence": "Corporate documentation, invoices, or direct communication records between the sending and receiving entities to verify the business purpose of the ACH transfers.",
+  "innocent_case": "The receiving account acts as a central corporate treasury or collection account, gathering regular payments or revenue from multiple business partners or subsidiaries. The individual transfers represent routine commercial settlements or customer invoices paid via ACH.",
+  "claims": [
+    {
+      "transfer_ids": [
+        4118171,
+        4501921,
+        4518181,
+        4944988,
+        4956006,
+        4984358
+      ],
+      "text": "Six accounts sent ACH transfers totaling 72,644.12 US Dollars to 0019888_8079DDC30 over a span of about forty-one hours.",
+      "proven": false,
+      "check": "the number 72,644.12 doesn't match the cited transfers"
+    }
+  ],
+  "suspicious_case": "The transfers could be structured collection of illicit funds, where multiple related accounts feed into a single concentration account to obscure the audit trail. The rapid succession of automated ACH payments might indicate an orchestrated layering scheme.",
+  "likelihood": 25,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0019888_8079DDC30"
+    },
+    {
+      "tool": "partners",
+      "account": "0019888_8079DDC30"
+    },
+    {
+      "tool": "account_history",
+      "account": "028_8061CCEA0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0030974_811E71060"
+    }
+  ],
+  "tokens": 11541,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 0
+}

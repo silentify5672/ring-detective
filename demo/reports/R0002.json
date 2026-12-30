@@ -1,0 +1,67 @@
+{
+  "likelihood": 85,
+  "claims": [
+    {
+      "transfer_ids": [
+        3461635,
+        3492680,
+        3516256,
+        3566461,
+        3576006,
+        3599469,
+        3633815,
+        3720346,
+        3747001,
+        3909328
+      ],
+      "text": "Account 005836_80DEE3B40 distributed funds across multiple international currencies to ten different destination accounts including ID 3633815 for Yuan and ID 3492680 for UK Pound.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3915841,
+        3915842,
+        3962585,
+        3992926,
+        4528732,
+        4654973,
+        4668288,
+        4668289,
+        4716024,
+        4756802,
+        4929521,
+        4948514,
+        4963228,
+        4967835,
+        4984056,
+        4984057
+      ],
+      "text": "Account 0015085_81121FAB0 collected incoming transactions from various source accounts including a single large deposit of six million seven hundred fifty-six thousand two hundred fifty-eight dollars and thirteen cents in ID 3962585.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The movement of funds from a central distributor through multiple intermediary accounts of various currencies before landing in a primary collection account matches classic layering typologies. The sudden massive inflow of over six million dollars alongside structured multi-currency transactions indicates an attempt to obfuscate the audit trail of illicit funds.",
+  "innocent_case": "The transactions could represent a complex international corporate consolidation or multinational treasury management operation where a central entity gathers funds from various subsidiaries or regional accounts. The presence of regular recurring payments and standard commercial payment methods suggests routine business cash pooling rather than illicit layering.",
+  "missing_evidence": "Business registration records and beneficial ownership details for the corporate entities involved in these accounts.",
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0015085_81121FAB0"
+    },
+    {
+      "tool": "account_history",
+      "account": "005836_80DEE3B40"
+    },
+    {
+      "tool": "partners",
+      "account": "0015085_81121FAB0"
+    }
+  ],
+  "tokens": 20819,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

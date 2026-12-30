@@ -1,0 +1,50 @@
+{
+  "suspicious_case": "The rapid layering pattern where 002824_80200E890 concentrates funds and immediately disburses them to multiple accounts, combined with 0110603_80865D2F0 quickly forwarding a much larger sum in Rubles, strongly resembles classic money laundering placement and layering stages. The lack of apparent commercial relationship between the transacting parties further increases financial crime risk.",
+  "verdict": "escalate",
+  "likelihood": 75,
+  "innocent_case": "The account may be dispersing funds to various suppliers or service providers in different currencies as part of normal international business operations. The rapid forwarding of funds could reflect standard clearing and settlement routines for multi-currency transactions.",
+  "missing_evidence": "Business registration documents and vendor invoices explaining the cross-border payments.",
+  "claims": [
+    {
+      "text": "Account 002824_80200E890 sent seven ACH transfers totaling over twenty thousand across multiple currencies in three days.",
+      "transfer_ids": [
+        3681635,
+        3684904,
+        3968013,
+        4512365,
+        4558888,
+        4655430,
+        5018116
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0110603_80865D2F0 received US Dollars from 002824_80200E890 and forwarded a large Ruble amount to 0117070_807065AD0.",
+      "transfer_ids": [
+        3681635,
+        5027638
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "002824_80200E890"
+    },
+    {
+      "tool": "partners",
+      "account": "002824_80200E890"
+    },
+    {
+      "tool": "account_history",
+      "account": "0110603_80865D2F0"
+    }
+  ],
+  "tokens": 7034,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

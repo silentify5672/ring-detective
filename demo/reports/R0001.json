@@ -1,0 +1,39 @@
+{
+  "missing_evidence": "Complete business documentation, invoices, and verified ownership records for all corporate entities involved in the fund routing.",
+  "claims": [
+    {
+      "text": "Account 0222_811D80C30 transferred 38954234.13 Saudi Riyals to account 0118_811A67510 in transfer 3693313.",
+      "transfer_ids": [
+        3693313
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3540779
+      ],
+      "text": "Account 0222_811D80C30 received 71205.87 Saudi Riyals from account 0121_8000E1590 in transfer 3540779.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The transactions may represent routine corporate operations such as supply chain settlements, liquidity management, or normal inter-company transfers between related business entities. The multi-party routing could reflect standard supply chain distribution networks where funds pass through several intermediaries to settle multi-tier trade obligations. Furthermore, the presence of various transaction types and currencies aligns with normal international commercial activity rather than a contrived laundering scheme.",
+  "verdict": "escalate",
+  "suspicious_case": "The rapid movement of funds through multiple intermediary accounts within a short timeframe strongly indicates a layering structure designed to obscure the audit trail. The exceptionally large transfer value combined with circular routing patterns suggests an artificial obfuscation of capital movement. Such transaction velocity and structural complexity are classic red flags for sophisticated money laundering networks.",
+  "likelihood": 85,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0222_811D80C30"
+    },
+    {
+      "tool": "partners",
+      "account": "0222_811D80C30"
+    }
+  ],
+  "tokens": 17317,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

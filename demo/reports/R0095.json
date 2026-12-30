@@ -1,0 +1,59 @@
+{
+  "innocent_case": "The concentrated inbound payments could represent a routine corporate consolidation, collection of receivables, or a multi-party business transaction settling on the same morning. 004_806DD9050 acts as a centralized collection point receiving funds from various commercial partners without immediately forwarding them outward.",
+  "likelihood": 85,
+  "suspicious_case": "The rapid succession of six large ACH transfers arriving at 004_806DD9050 within minutes suggests a structured layering or pooling scheme designed to aggregate illicit funds quickly. The lack of any outbound transfers from 004_806DD9050 indicates funds are held or moved out through unobserved channels.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "text": "Account 004_806DD9050 received eight inbound Ruble transfers totaling 11,309,659.5 Rubles over two days.",
+      "transfer_ids": [
+        4635315,
+        4747243,
+        4953299,
+        4953680,
+        4954263,
+        4954783,
+        4955074,
+        4956727
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "A cluster of six large ACH transfers totaling over 11 million Rubles arrived at account 004_806DD9050 within a twenty-six minute window on September 10, 2022.",
+      "transfer_ids": [
+        4953299,
+        4953680,
+        4954263,
+        4954783,
+        4955074,
+        4956727
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Business invoices, commercial contracts, and beneficial ownership records for all participating accounts.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "004_806DD9050"
+    },
+    {
+      "tool": "account_history",
+      "account": "007_806DD7B20"
+    },
+    {
+      "tool": "account_history",
+      "account": "0287_806DCBEB0"
+    },
+    {
+      "tool": "partners",
+      "account": "004_806DD9050"
+    }
+  ],
+  "tokens": 8419,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

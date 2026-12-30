@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "text": "Account 0139342_80EB1E930 sent 1535493.32 Yen to account 0010656_8045A70E0 via ACH in transfer 3966749.",
+      "transfer_ids": [
+        3966749
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0139342_80EB1E930 sent payments in multiple currencies including US Dollars, Euros, and UK Pounds across transfers 4022820, 4370189, 4389483, 4678441, 4683913, and 4901015.",
+      "transfer_ids": [
+        4022820,
+        4370189,
+        4389483,
+        4678441,
+        4683913,
+        4901015
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "likelihood": 25,
+  "innocent_case": "The central account may be distributing operational funds or vendor payments across multiple international subsidiaries or partners in various currencies. The single incoming payment and subsequent multi-currency disbursements align with normal corporate treasury management operations.",
+  "suspicious_case": "The central account 0139342_80EB1E930 rapidly disperses incoming funds received from unrelated entities out to multiple destinations across different currencies and payment methods. This pattern is characteristic of a layering stage in money laundering where funds are obscured through diverse currency conversions and distributions.",
+  "missing_evidence": "Invoices or business agreements for the multi-currency outbound transfers and the source of funds for 0139342_80EB1E930.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0139342_80EB1E930"
+    },
+    {
+      "tool": "account_history",
+      "account": "0010656_8045A70E0"
+    },
+    {
+      "tool": "partners",
+      "account": "0139342_80EB1E930"
+    }
+  ],
+  "tokens": 11389,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

@@ -1,0 +1,44 @@
+{
+  "likelihood": 45,
+  "verdict": "unsure",
+  "claims": [
+    {
+      "text": "016586_802E3E2F0 sent funds to 012381_802E3E480 and 01729_802E3E5C0 totaling 12851.73 US Dollars across 2 transfers.",
+      "transfer_ids": [
+        4430433,
+        4984652
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4983667
+      ],
+      "text": "012381_802E3E480 received funds and subsequently forwarded money to 01729_802E3E5C0 with a transfer of 10516.19 US Dollars.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Detailed business registration documents, invoices, and direct communication logs between the account holders to confirm the underlying commercial purpose.",
+  "innocent_case": "The accounts display recurring operational payments and partner transactions that resemble regular business invoicing or vendor supply chains. The layered transfers fit standard commercial clearing and settlement patterns among connected trading partners.",
+  "suspicious_case": "The sequence shows rapid movement of funds between multiple accounts within a short timeframe, which is a common characteristic of layering in money laundering schemes. The cyclical or multi-hop routing of funds can be an attempt to obscure the original source of the money.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "016586_802E3E2F0"
+    },
+    {
+      "tool": "account_history",
+      "account": "012381_802E3E480"
+    },
+    {
+      "tool": "account_history",
+      "account": "01729_802E3E5C0"
+    }
+  ],
+  "tokens": 6273,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

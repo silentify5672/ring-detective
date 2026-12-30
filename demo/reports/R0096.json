@@ -1,0 +1,42 @@
+{
+  "innocent_case": "The outbound payments could represent multi-currency supplier disbursements or vendor settlements from a central corporate account. The variety of currencies and destination accounts fits standard international business operations paying global partners.",
+  "suspicious_case": "The transmission of four separate outward payments in three different currencies from an account with zero incoming history suggests potential layering or distribution of funds of unknown origin. The massive disparity between the large Ruble transfer and the smaller US Dollar and Euro transfers raises questions about the legitimacy of the recipients.",
+  "missing_evidence": "Business invoices or contracts explaining the multi-currency outgoing payments from 001299_8009D3030.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3360124,
+        3577676,
+        4065087,
+        4920129
+      ],
+      "text": "Account 001299_8009D3030 disbursed four outward payments across three different currencies totaling 1,594,735.92 over roughly seventy-one hours.",
+      "proven": false,
+      "check": "the number 1,594,735.92 doesn't match the cited transfers"
+    },
+    {
+      "transfer_ids": [
+        3360124
+      ],
+      "text": "The largest single transaction was a Ruble payment of 1,553,049.89 sent to 0116843_80655B290.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "likelihood": 15,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "001299_8009D3030"
+    },
+    {
+      "tool": "partners",
+      "account": "001299_8009D3030"
+    }
+  ],
+  "tokens": 3122,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

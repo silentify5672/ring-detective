@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "text": "0217_81054CBF0 sent 15810.55 Euro in transfer 4750965 to 003514_801F08FB0, which then forwarded 17746.73 US Dollars in transfer 4921688 to 00220_8028EFE80.",
+      "transfer_ids": [
+        4750965,
+        4921688
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4965064,
+        4965065
+      ],
+      "text": "00220_8028EFE80 then sent two payments totaling 2019229.14 Yen in transfers 4965064 and 4965065 to 0010057_80C3B78E0.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts could be engaging in legitimate multi-currency international trade settlements or foreign exchange transactions between business partners. The distinct currencies and specific transaction flows might reflect routine cross-border invoicing and vendor payments.",
+  "suspicious_case": "The rapid pass-through of funds across multiple accounts and currency conversions within a short timeframe strongly resembles layering behavior designed to obscure the audit trail. The involvement of accounts receiving massive sums while quickly passing funds downstream suggests potential laundering activity.",
+  "missing_evidence": "Business invoices, shipping documents, and correspondence verifying the underlying commercial purpose of the currency conversions and transfers.",
+  "likelihood": 75,
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "00220_8028EFE80"
+    },
+    {
+      "tool": "account_history",
+      "account": "003514_801F08FB0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0010057_80C3B78E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0217_81054CBF0"
+    },
+    {
+      "tool": "partners",
+      "account": "00220_8028EFE80"
+    }
+  ],
+  "tokens": 5261,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

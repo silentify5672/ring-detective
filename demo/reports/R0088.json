@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "text": "Account 0112_8000CEEE0 sent two flagged ACH transfers totaling 6389.62 Swiss Francs to accounts 0116_8000CEAF0 and 0117_80DD92CF0 over a 10-hour span.",
+      "transfer_ids": [
+        4310046,
+        4599800
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "likelihood": 25,
+  "missing_evidence": "Direct communication or contracts between the account holders confirming the nature of the goods or services provided.",
+  "suspicious_case": "The sudden disbursements from a high-volume hub account to secondary entities could indicate layering or structuring of funds to obscure their origin. The rapid movement across multiple accounts matches known typology for illicit financial flows.",
+  "innocent_case": "The transactions may represent routine supplier payments or commercial distributions from a larger corporate entity to smaller accounts. The timing and amounts align with regular business operations and recurring payment schedules.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0112_8000CEEE0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0116_8000CEAF0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0117_80DD92CF0"
+    },
+    {
+      "tool": "partners",
+      "account": "0112_8000CEEE0"
+    }
+  ],
+  "tokens": 14876,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

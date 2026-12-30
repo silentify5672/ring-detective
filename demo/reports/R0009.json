@@ -1,0 +1,49 @@
+{
+  "missing_evidence": "Bank account opening documents, corporate beneficial ownership records, and counterparty business invoices or contracts.",
+  "claims": [
+    {
+      "text": "Account 02591_800AEAC00 sent multiple large ACH transfers in both US Dollars and Euros over a short window from September 8 to September 10, 2022.",
+      "transfer_ids": [
+        3902263,
+        3916524,
+        3938325,
+        4032532,
+        4063770,
+        4098080,
+        4122861,
+        4566932,
+        4836466,
+        4972021,
+        4995462
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The transaction pattern is characteristic of regular business operations, such as multi-currency vendor settlements, payroll runs, or treasury management. The involved accounts frequently engage in standard banking channels like ACH, cheques, and wires for normal commercial payments. Without evidence of illicit intent, these flows reflect routine liquidity management across business partners.",
+  "likelihood": 35,
+  "suspicious_case": "The activity shows a complex layering pattern with rapid movement of funds across multiple accounts and jurisdictions using various currencies and payment methods. Such structures are frequently employed to obscure the audit trail of funds and make source tracing difficult. The concentration of high-value transactions through central hubs like 02591_800AEAC00 warrants heightened scrutiny for potential money laundering.",
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "02591_800AEAC00"
+    },
+    {
+      "tool": "partners",
+      "account": "02591_800AEAC00"
+    },
+    {
+      "tool": "account_history",
+      "account": "022_8001BD460"
+    },
+    {
+      "tool": "account_history",
+      "account": "023_8000FFF70"
+    }
+  ],
+  "tokens": 15272,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

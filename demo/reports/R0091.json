@@ -1,0 +1,75 @@
+{
+  "likelihood": 35,
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "text": "001241_8040A5960 sent 7819.07 US Dollars to 013264_8022CFEB0 via ACH transfer.",
+      "transfer_ids": [
+        3346245
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3357293
+      ],
+      "text": "029069_807CD84A0 sent 6560.48 US Dollars to 001_80C707860 via ACH transfer.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4651336
+      ],
+      "text": "003149_808582E80 sent 5740.59 Euros to 029069_807CD84A0 via ACH transfer.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4716513
+      ],
+      "text": "012735_8040A4D10 sent 1921.78 US Dollars to 001241_8040A5960 via ACH transfer.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "021575_8040A6180 sent 2774.11 US Dollars to 001241_8040A5960 via ACH transfer.",
+      "transfer_ids": [
+        4722885
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "013264_8022CFEB0 sent 7323.01 US Dollars to 003149_808582E80 via ACH transfer.",
+      "transfer_ids": [
+        4739440
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts might be engaging in legitimate business operations, multi-currency trade settlements, or routine corporate treasury management. Their transactions reflect regular commercial interactions among various business partners without clear indicators of illicit intent.",
+  "missing_evidence": "Verification of underlying commercial invoices, business contracts, and direct communication logs between the account holders to confirm the legitimate purpose of the fund transfers.",
+  "suspicious_case": "The ring exhibits characteristics of layering, where funds are rapidly moved across multiple accounts and currencies to obscure their original source. Such automated or structured routing of funds is frequently employed in money laundering schemes to complicate transaction tracking.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "001241_8040A5960"
+    },
+    {
+      "tool": "account_history",
+      "account": "029069_807CD84A0"
+    },
+    {
+      "tool": "partners",
+      "account": "001241_8040A5960"
+    }
+  ],
+  "tokens": 5868,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 6
+}

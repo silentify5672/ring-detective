@@ -1,0 +1,57 @@
+{
+  "innocent_case": "The transactions may reflect legitimate commercial payments, business operations, or regular operational expenses between associated entities. Normal business accounts frequently execute large lump-sum transfers to various partners or suppliers as part of their standard cash flow management. The overall activity pattern aligns with routine corporate or commercial banking relationships rather than illicit structuring.",
+  "claims": [
+    {
+      "transfer_ids": [
+        4594654,
+        4707547
+      ],
+      "text": "Account 00795_800B7C580 sent two flagged transfers to 01467_800C06E60 and 006156_80851CB00 totaling 83351.47 US Dollars.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 00795_800B7C580 normally engages in regular outgoing transactions of various formats.",
+      "transfer_ids": [
+        3328337,
+        3329304
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "missing_evidence": "Business invoices, contracts, or communication records verifying the purpose of the transfers between the accounts.",
+  "suspicious_case": "The large, concentrated transfers from 00795_800B7C580 to 01467_800C06E60 and 006156_80851CB00 could represent layering activity designed to obscure the original source of funds. The rapid movement of substantial amounts between interconnected accounts fits known typologies of funnels or pass-through structures. Without clear commercial justification, these transactions warrant further compliance review.",
+  "likelihood": 35,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "00795_800B7C580"
+    },
+    {
+      "tool": "account_history",
+      "account": "01467_800C06E60"
+    },
+    {
+      "tool": "account_history",
+      "account": "006156_80851CB00"
+    },
+    {
+      "tool": "partners",
+      "account": "00795_800B7C580"
+    },
+    {
+      "tool": "partners",
+      "account": "01467_800C06E60"
+    },
+    {
+      "tool": "partners",
+      "account": "006156_80851CB00"
+    }
+  ],
+  "tokens": 15908,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

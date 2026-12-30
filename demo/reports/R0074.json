@@ -1,0 +1,47 @@
+{
+  "innocent_case": "The accounts display regular operational activity such as recurring invoice payments, supplier settlements, and routine corporate transactions. The transfer patterns align with typical business cash flow and automated payment schedules rather than obfuscation tactics. Therefore, an ordinary commercial explanation fits the payments well.",
+  "likelihood": 25,
+  "claims": [
+    {
+      "text": "021258_800859800 transferred 14624.21 Euro to 01522_8004D8EA0 via ACH.",
+      "transfer_ids": [
+        3608536
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "01522_8004D8EA0 transferred 18281.11 US Dollars to 00701_800E84250 via ACH.",
+      "transfer_ids": [
+        3928177
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Detailed business registration documents, invoices, and direct communication records between the account holders to confirm the underlying commercial purpose of the transfers.",
+  "verdict": "dismiss",
+  "suspicious_case": "The transactions form a multi-hop layering structure where funds pass quickly through an intermediary account to obscure the audit trail. The mix of currencies and rapid pass-through behavior are characteristic of structuring or layering funds in a laundering scheme. Thus, the activity warrants closer examination by compliance personnel.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "01522_8004D8EA0"
+    },
+    {
+      "tool": "partners",
+      "account": "01522_8004D8EA0"
+    },
+    {
+      "tool": "account_history",
+      "account": "021258_800859800"
+    },
+    {
+      "tool": "account_history",
+      "account": "00701_800E84250"
+    }
+  ],
+  "tokens": 14161,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

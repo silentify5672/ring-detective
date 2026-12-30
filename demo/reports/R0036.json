@@ -1,0 +1,79 @@
+{
+  "verdict": "escalate",
+  "missing_evidence": "Complete business registration details and counterparty invoices would clarify the commercial purpose of these transactions.",
+  "claims": [
+    {
+      "text": "Account 0050528_812D0C600 received funds from external sources such as 0223_811A83210 via cheques and credit cards.",
+      "transfer_ids": [
+        3684257,
+        3690966,
+        3736473,
+        3737285,
+        4659013,
+        4666423
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3298527,
+        3299197,
+        3301184,
+        3301545,
+        3834521,
+        3840560,
+        3840896,
+        3842464,
+        4816583,
+        4819298,
+        4823744,
+        4825962
+      ],
+      "text": "Account 0148350_812D0C3C0 received regular recurring payments from 0119_8000DD570 spanning multiple payment types like cash, wire, cheque and credit card.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3356271,
+        3359163,
+        3360778,
+        3733267,
+        3742877,
+        3747770,
+        4602501,
+        4629725,
+        4636645,
+        4642476,
+        4900051,
+        4900717,
+        4900718
+      ],
+      "text": "Account 0148350_811FFF630 received recurring small transactions from 0222_8000D9C00 alongside large internal ACH and cheque transfers.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts show normal commercial operations with external customers and regular business partners, handling standard payment methods like cheques, credit cards, and cash alongside internal transfers. These patterns reflect routine trade, supplier payments, or treasury management rather than illicit structuring.",
+  "likelihood": 30,
+  "suspicious_case": "The accounts rapidly route large sums of Saudi Riyal back and forth via ACH transfers over a short period of several days, creating a circular flow characteristic of layering. Such concentrated movements between tightly linked entities without clear commercial justification warrant closer examination.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0050528_812D0C600"
+    },
+    {
+      "tool": "account_history",
+      "account": "0148350_812D0C3C0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0148350_811FFF630"
+    }
+  ],
+  "tokens": 8134,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

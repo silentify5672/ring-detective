@@ -1,0 +1,33 @@
+{
+  "ring detective": {
+    "real_rings": 90,
+    "rings": 100,
+    "transfers_checked": 850,
+    "laundering_caught": 714,
+    "share_caught": 0.3587939698492462
+  },
+  "same model, no rings": {
+    "transfers_checked": 850,
+    "laundering_caught": 635,
+    "share_caught": 0.31909547738693467
+  },
+  "biggest ACH": {
+    "transfers_checked": 850,
+    "laundering_caught": 24,
+    "share_caught": 0.012060301507537688
+  },
+  "biggest transfers": {
+    "transfers_checked": 850,
+    "laundering_caught": 4,
+    "share_caught": 0.0020100502512562816
+  },
+  "replay": {
+    "real_rings_flagged_live": 85,
+    "real_rings": 90,
+    "flagged_before_finished": 56,
+    "average_share_of_payments_still_to_come": 0.3820547375892486,
+    "payments_flagged": 1364,
+    "laundering_flagged": 837,
+    "laundering_total": 1990
+  }
+}

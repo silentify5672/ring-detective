@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        4004233,
+        4581425
+      ],
+      "text": "Account 001_800059C00 received funds from account 010_80018E990 and passed money on to account 012_800165A30 across two transactions.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Verification of commercial invoices and business registry details for the linked entities.",
+  "suspicious_case": "The accounts participate in layering transfers that move funds quickly between entities across different currencies and payment channels. This pattern is consistent with attempts to obscure the origin of funds through complex pathways.",
+  "innocent_case": "The accounts show regular, recurring business operations with multiple partners, suggesting they act as standard commercial enterprises rather than dedicated laundering fronts. The transfers fit routine multi-party supplier and customer payments rather than isolated structuring.",
+  "likelihood": 30,
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "001_800059C00"
+    },
+    {
+      "tool": "account_history",
+      "account": "010_80018E990"
+    },
+    {
+      "tool": "account_history",
+      "account": "012_800165A30"
+    },
+    {
+      "tool": "partners",
+      "account": "001_800059C00"
+    },
+    {
+      "tool": "partners",
+      "account": "010_80018E990"
+    },
+    {
+      "tool": "partners",
+      "account": "012_800165A30"
+    }
+  ],
+  "tokens": 22550,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

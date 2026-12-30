@@ -1,0 +1,17 @@
+# Data is too big for GitHub and has its own licence
+data/*
+!data/README.md
+
+# Secrets: never commit these
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+.DS_Store
+
+# Results: made by running the code
+output/
+.pytest_cache/

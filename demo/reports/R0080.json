@@ -1,0 +1,48 @@
+{
+  "innocent_case": "Account 0239453_80F33C820 frequently makes small regular payments for services or subscriptions while occasionally receiving larger refunds or disbursements from a larger business entity. The bidirectional flow could simply reflect operational adjustments, such as merchant refunds or invoice reconciliations between trading partners.",
+  "likelihood": 75,
+  "suspicious_case": "The pattern shows a small account sending funds to a large liquidity hub, which then returns significantly larger amounts in a circular back-and-forth motion. This structure is indicative of layering or cycling funds to obscure their original source through a higher-volume partner.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3725844
+      ],
+      "text": "0239453_80F33C820 sent a payment of 2835.75 Swiss Francs to 0241657_80F33D230.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4096665,
+        5037512
+      ],
+      "text": "0241657_80F33D230 returned funds to 0239453_80F33C820 in two transfers totaling 27178.43 Swiss Francs.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "missing_evidence": "Detailed commercial invoices and communications explaining the business relationship between the account holders.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0239453_80F33C820"
+    },
+    {
+      "tool": "account_history",
+      "account": "0241657_80F33D230"
+    },
+    {
+      "tool": "partners",
+      "account": "0239453_80F33C820"
+    },
+    {
+      "tool": "partners",
+      "account": "0241657_80F33D230"
+    }
+  ],
+  "tokens": 4435,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}
