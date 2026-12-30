@@ -40,7 +40,8 @@ def sentence(name, ring, x, facts):
         normal, bad = facts["type_share"][kind], facts["type_share_bad"][kind]
         if bad <= normal:
             return None
-        return (f"{'All' if used == n else f'{used} of its'} {n} payments were {kind} transfers. In the days the model "
+        meaning = ", an ordinary electronic bank transfer in the US" if kind == "ACH" else ""
+        return (f"{'All' if used == n else f'{used} of its'} {n} payments were {kind} transfers{meaning}. In the days the model "
                 f"learned from, {kind} was {normal:.0%} of all payments but {bad:.0%} of the laundering.")
     if name == "pair":
         once = int((x.same_pair * days < 1.5).sum())

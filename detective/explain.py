@@ -38,6 +38,61 @@ def role(account, ring):
     return "passes on" if sends and receives else "sends" if sends else "receives"
 
 
+def count_roles(ring):
+    """How many accounts only send, pass money on, or only receive."""
+    senders, receivers = set(ring.src), set(ring.dst)
+    return len(senders - receivers), len(senders & receivers), len(receivers - senders)
+
+
+def headline(kind, ring):
+    """The case in a few words, for someone who has never seen one."""
+    send, middle, receive = count_roles(ring)
+    n = lambda count: "one" if count == 1 else str(count)
+    return {
+        "one-to-many": f"One account paid {n(receive)} others",
+        "many-to-one": f"{n(send).capitalize()} accounts paid the same account",
+        "layers": f"Money passed through {n(middle)} account{'' if middle == 1 else 's'}",
+        "loop": f"Money went in a circle through {n(middle)} accounts",
+        "back and forth": "Two accounts paid each other",
+        "web": f"{n(send).capitalize()} accounts paid {n(receive)} others",
+        "repeat payments": f"One account paid another {len(ring)} times"}[kind]
+
+
+def story(ring):
+    """The money's journey as (role, how many accounts, what they did)."""
+    send, middle, receive = count_roles(ring)
+    s = lambda n, text: f"account{'' if n == 1 else 's'} {text}"
+    steps = [("sends", send, s(send, "sent money")), ("passes on", middle, s(middle, "received money, then sent it on")),
+             ("receives", receive, s(receive, "received money"))]
+    return [x for x in steps if x[1]]
+
+
+def odd_thing(clues):
+    """The clue that is easiest to understand, out of the ones the model relied on."""
+    found = {c["clue"]: c["text"] for c in clues or []}
+    if "different accounts" in found.get("sender", ""):
+        return found["sender"]
+    if "different accounts" in found.get("receiver", ""):
+        return found["receiver"]
+    return next((found[k] for k in ("pair", "flow", "amount", "type") if k in found), None)
+
+
+WORDS = {"layering": "moving money through many accounts to hide where it came from",
+         "structuring": "splitting money into smaller payments to avoid attention",
+         "ACH": "an ordinary electronic bank transfer in the US",
+         "disbursement": "paying money out",
+         "counterpart": "the other account in a payment",
+         "typolog": "known patterns that criminals use",
+         "beneficial owner": "the person who really owns an account or company"}
+NAMES = {"counterpart": "counterparty", "typolog": "typology"}
+
+
+def hard_words(text):
+    """Plain meanings for the jargon in a piece of text."""
+    low = str(text).lower()
+    return [(NAMES.get(w, w), meaning) for w, meaning in WORDS.items() if w.lower() in low]
+
+
 def day(t):
     return f"{t.day} {t:%b}, {t.hour % 12 or 12}:{t:%M} {'am' if t.hour < 12 else 'pm'}"
 

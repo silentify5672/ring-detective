@@ -4,6 +4,8 @@ Finds groups of bank accounts that may be laundering money together, then uses a
 
 **[Try it online](https://ring-detective.streamlit.app)**. It may take a minute to wake up if nobody has used it for a while.
 
+![The start page](docs/start.png)
+
 ![A case in Ring Detective](docs/case.png)
 
 ![The AI arguing both sides, with its facts checked](docs/ai-report.png)
@@ -59,7 +61,7 @@ python -m venv .venv
 
 **Mac or Linux:** use `.venv/bin/python` wherever you see `.venv\Scripts\python`.
 
-99 of the 100 demo cases have an AI report. The buttons at the top open three good ones. In case 49 the fact check caught the AI adding up wrongly: it said 42,148.64 euros, but the payments come to 56,148.64.
+The start page explains the idea to someone who has never heard of it. 99 of the 100 demo cases have an AI report, and the buttons at the top open three good ones. In case 49 the fact check caught the AI adding up wrongly: it said 42,148.64 euros, but the payments come to 56,148.64.
 
 To run the whole search on a small fake dataset:
 ```
@@ -108,6 +110,7 @@ This needs `search.py` to have been run first. AI answers vary, so your numbers 
 | `detective/investigator.py` | The AI on Gemini: looks things up and argues both sides |
 | `detective/factcheck.py` | Checks the AI's numbers and sources against the data |
 | `detective/explain.py` | Turns a ring into plain English and draws the picture |
+| `detective/pictures.py` | Small drawings for the start page |
 | `search.py` | Runs the search and saves the top cases |
 | `replay.py` | Replays the test days live, to see how early rings are caught |
 | `detective/privacy.py` | Swaps account numbers for made-up ones before anything goes to the AI |

@@ -5,21 +5,36 @@ import time
 import pandas as pd
 import streamlit as st
 
-from detective import explain, score, store
+from detective import explain, pictures, score, store
 
 st.set_page_config(page_title="Ring Detective", page_icon=":material/search:", layout="wide")
 store.load_env()
 st.html("""<style>
 [data-testid="stMainBlockContainer"] { padding-top: 4.2rem; }
-[data-testid="stMainBlockContainer"] h1 { font-size: 2.1rem; padding: 0 0 0.3rem; }
-[data-testid="stMainBlockContainer"] h2 { font-size: 1.6rem; padding: 0.2rem 0; }
+[data-testid="stMainBlockContainer"] h2 { font-size: 1.7rem; padding: 0.2rem 0; }
 [data-testid="stMainBlockContainer"] h3 { font-size: 1.2rem; padding: 0.2rem 0; }
-.scores { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0.1rem 0 0.3rem; }
-.scores div { max-width: 17rem; line-height: 1.35; font-size: 0.9rem; color: #4a5763; }
-.scores b { display: block; font-size: 1.5rem; color: #1f5f8b; }
+.hero, .bar { background: linear-gradient(110deg, #12304a, #1f5f8b); color: #fff; border-radius: 0.8rem; }
+.hero { padding: 2.2rem 2.4rem; }
+@media (max-width: 640px) { .hero { padding: 1.4rem 1.3rem !important; } .hero h1 { font-size: 1.7rem !important; } .hero p { font-size: 1rem !important; } }
+.hero h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 0.7rem; padding: 0; color: #fff; }
+.hero p { font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 46rem; color: #e3edf5; }
+.bar { padding: 0.8rem 1.3rem; }
+.bar h1 { font-size: 1.35rem; margin: 0; padding: 0; color: #fff; }
+.bar p { margin: 0; font-size: 0.95rem; color: #dbe7f1; }
+.scores { display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; }
+.scores div { max-width: 17rem; line-height: 1.35; font-size: 0.95rem; color: #4a5763; }
+.scores b { display: block; font-size: 1.6rem; color: #1f5f8b; }
+.trail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+.trail div { border-radius: 0.6rem; padding: 0.7rem 1.1rem; border: 2px solid; display: flex; align-items: center; gap: 0.7rem; max-width: 19rem; line-height: 1.3; color: #1c2730; }
+.trail b { font-size: 1.9rem; line-height: 1; }
+.trail i { font-style: normal; font-size: 1.6rem; color: #6b7a87; }
+.t-sends { background: #d6e6f5; border-color: #2f6f9f !important; }
+.t-passes { background: #fbdcc4; border-color: #c2611f !important; }
+.t-receives { background: #d9eedb; border-color: #3d8547 !important; }
 .st-key-crime, .st-key-innocent { padding: 1rem 1.2rem; border-radius: 0.5rem; height: 100%; }
 .st-key-crime { background: #fdf1ea; border-left: 5px solid #c2611f; }
 .st-key-innocent { background: #edf6ef; border-left: 5px solid #3d8547; }
+.st-key-story { background: #f2f5f8; border-radius: 0.8rem; padding: 1.1rem 1.3rem; }
 </style>""")
 
 if not (store.folder() / "cases.json").exists():
@@ -38,6 +53,95 @@ ranked = sorted((c for c in cases if c["rank"]), key=lambda c: c["rank"])
 decisions = st.session_state.setdefault("decisions", {})
 replay = store.load_replay()
 
+results = store.load_results()
+r, live_run, second = results.get("ring detective"), results.get("replay"), results.get("second dataset")
+caught = (replay or {}).get("cases", {})
+
+
+def full_results():
+    low, high = score.likely_range(r["real_rings"], r["rings"])
+    lines = [f"Of its top {r['rings']} cases, **{r['real_rings']} were real**. The rest were false alarms. "
+             f"With only {r['rings']} cases, luck alone could put that anywhere from about {low * 100:.0f} to {high * 100:.0f}.",
+             f"Those cases held **{r['share_caught']:.0%}** of all the laundering in the test. "
+             f"It missed the other {1 - r['share_caught']:.0%}."]
+    plain = results.get("same model, no rings")
+    if plain:
+        lines.append(f"Grouping helps: checking the same number of payments one by one, without making groups, "
+                     f"caught {plain['laundering_caught']} laundering payments instead of {r['laundering_caught']}.")
+    if live_run:
+        lines.append(f"Checked live every {replay['every_hours']} hours, it flagged {live_run['real_rings_flagged_live']} of those "
+                     f"{live_run['real_rings']} real cases, **{live_run['flagged_before_finished']} of them before all the payments were made**.")
+    if second:
+        lines.append(f"**On a second dataset** with half as much laundering, {second['real_rings']} of the top {second['rings']} were real. "
+                     f"It still caught more than checking payments one by one ({second['laundering_caught']} against {second['without_rings']}).")
+    used = transfers[transfers.id.isin([i for c in ranked for i in c["transfer_ids"]])].format.unique()
+    if len(used) == 1:
+        lines.append(f"**A weak spot:** every payment in these {r['rings']} cases is an {used[0]} transfer, because most laundering "
+                     "in this data is. Laundering by cheque, card, cash or Bitcoin gets missed.")
+    st.markdown("\n".join(f"- {x}" for x in lines))
+    st.caption("Each dataset was tested on 4 days the model hadn't learned from. The data is synthetic and real criminals "
+               "behave differently, so a bank would need to retrain and retest it on its own cases.")
+
+
+def go_to(case_id, view=None, tab=None):
+    """Open a case, in the current list unless another one is named."""
+    view = view or st.session_state.get("kind", "All types")
+    st.session_state.update({"started": True, "kind": view, f"case-{view}": case_id, "first_tab": tab})
+
+
+def tour():
+    """Three good cases for a first look, picked from the saved results."""
+    small = [c for c in ranked if c["accounts"] <= 15]
+    easy = next((c for c in small if c["kind"] == "one-to-many" and c["accounts"] <= 12), ranked[0])
+    picks = [("An easy one", easy, None)]
+    early = [c for c in small if c["id"] in caught and c["kind"] == "layers"]
+    if early:
+        picks.append(("Spotted early", min(early, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"]), None))
+    for c in ranked:
+        claims = (store.saved_report(c["id"]) or {}).get("claims") or []
+        if c is not easy and not all(x["proven"] for x in claims):
+            return picks + [("The AI slipped up", c, FOR_AGAINST)]
+    return picks
+
+
+FOR_AGAINST = "For and against"
+picks = tour()
+
+if not st.session_state.get("started"):
+    st.html("""<div class="hero"><p style="font-weight:700;margin-bottom:0.3rem">Ring Detective</p><h1>Can you spot the money laundering?</h1>
+<p>Criminals hide stolen money by moving it through lots of bank accounts. One payment on its own looks normal.
+Ring Detective searches millions of payments for <b>groups of accounts</b> that look suspicious together, so a person can check them.</p></div>""")
+    st.markdown("**You play the bank investigator.** Look at a group, see how the money moved, read both sides, "
+                "then decide if someone should look into it.")
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.button("Show me a suspicious group", type="primary", icon=":material/search:", on_click=go_to, args=(picks[0][1]["id"], "All types"))
+        if r:
+            with st.popover("Full results"):
+                full_results()
+    st.subheader("How criminals hide money")
+    for column, (picture, heading, text) in zip(st.columns(3), pictures.STEPS):
+        with column.container(border=True, height="stretch"):
+            st.image(picture, width="stretch")
+            st.markdown(f"**{heading}**  \n{text}")
+    if r:
+        scores = [(r["real_rings"], r["rings"], "groups it ranked highest were real laundering")]
+        if second:
+            scores.append((second["real_rings"], second["rings"], "were real on a second dataset with half as much laundering"))
+        if live_run:
+            scores.append((live_run["flagged_before_finished"], live_run["real_rings"], "real groups were spotted before all their payments were made"))
+        st.subheader("Does it work?")
+        st.html('<div class="scores">' + "".join(f"<div><b>{int(n)} of {int(total)}</b>{text}</div>" for n, total, text in scores) + "</div>")
+    st.caption("A student project. Every account and payment is made up, from IBM's practice data. Being flagged isn't proof of a crime.")
+    st.stop()
+
+
+@st.cache_data
+def headlines(changed):
+    return {c["id"]: explain.headline(c["kind"], transfers[transfers.id.isin(c["transfer_ids"])]) for c in ranked}
+
+
+short = headlines((store.folder() / "cases.json").stat().st_mtime)
+
 with st.sidebar:
     st.header("Choose a case")
     titles = {kind: text[0] for kind, text in explain.SHAPES.items()}
@@ -51,7 +155,7 @@ with st.sidebar:
         note = " ✓" if c["id"] in decisions else ""
         if some_reports and not store.saved_report(c["id"]):
             note += " (no AI report)"
-        return f"{c['rank']}. {titles[c['kind']]}, {c['accounts']} accounts{note}"
+        return f"{c['rank']}. {short[c['id']].replace('Money passed', 'Passed')}{note}"
 
     if decisions:
         log = pd.DataFrame(decisions.values())
@@ -62,108 +166,35 @@ with st.sidebar:
     case = by_id[st.radio("Most suspicious first", [c["id"] for c in shown], format_func=lambda i: label(by_id[i]),
                           key=f"case-{kind}")]
 
-FOR_AGAINST = "For and against"
-
-
-def go_to(case_id, view=None, tab=None):
-    """Open a case, in the current list unless another one is named."""
-    if view:
-        st.session_state["kind"] = view
-    st.session_state[f"case-{view or kind}"] = case_id
-    st.session_state["first_tab"] = tab
-
-
-results = store.load_results()
-st.title("Ring Detective")
-st.markdown("Finds groups of bank accounts that may be hiding stolen money together.")
-
-if "ring detective" in results:
-    r, live_run, second = results["ring detective"], results.get("replay"), results.get("second dataset")
-    scores = [(r["real_rings"], r["rings"], "top cases were real laundering")]
-    if second:
-        scores.append((second["real_rings"], second["rings"], "were real on a second dataset with half as much laundering"))
-    if live_run:
-        scores.append((live_run["flagged_before_finished"], live_run["real_rings"], "real cases were spotted before all their payments were made"))
-    st.html('<div class="scores">' + "".join(f"<div><b>{int(n)} of {int(total)}</b>{text}</div>" for n, total, text in scores) + "</div>")
-
-# Three good cases for a first look, picked from the saved results.
-caught = (replay or {}).get("cases", {})
-early_on = [c for c in ranked[1:] if c["id"] in caught and c["accounts"] <= 15 and store.saved_report(c["id"])]
-unproven = [c for c in ranked if (store.saved_report(c["id"]) or {}).get("claims")
-            and not all(x["proven"] for x in store.saved_report(c["id"])["claims"])]
-tour = [("most suspicious", ranked[0], None)]
-if early_on:
-    tour.append(("spotted early", min(early_on, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"]), None))
-if unproven:
-    tour.append(("AI claim hidden", unproven[0], FOR_AGAINST))
+st.html('<div class="bar"><h1>Ring Detective</h1><p>Finds groups of bank accounts that may be hiding stolen money together.</p></div>')
 with st.container(horizontal=True, vertical_alignment="center"):
-    st.markdown("**Start here:**", width="content")
-    for text, c, tab in tour:
-        st.button(f"Case {c['rank']}: {text}", key=f"tour{c['id']}", on_click=go_to, args=(c["id"], "All types", tab))
-    with st.popover("Help"):
-        st.markdown("""
-Each payment can look normal. The pattern only shows when you see them as a group.
-
-1. **Pick a case** from the list on the left. On a small screen, tap **»** at the top to open it.
-   The computer thinks number 1 is the most suspicious.
-2. **Look at the picture** to see how the money moved.
-3. **Read both sides:** why it could be a crime, and why it could be innocent.
-4. **Decide** if someone should look into it.
-
-Hiding where stolen money came from is called **money laundering**. Being on this list doesn't prove
-anyone did it. All the accounts and payments here are made up, from IBM's practice data.
-""")
-    if "ring detective" in results:
+    st.button("What is this?", icon=":material/home:", on_click=lambda: st.session_state.update(started=False))
+    for text, c, tab in picks:
+        st.button(text, key=f"tour{c['id']}", on_click=go_to, args=(c["id"], "All types", tab), help=f"Opens case {c['rank']}")
+    if r:
         with st.popover("Full results"):
-            low, high = score.likely_range(r["real_rings"], r["rings"])
-            lines = [f"Of its top {r['rings']} cases, **{r['real_rings']} were real**. The rest were false alarms. "
-                     f"With only {r['rings']} cases, luck alone could put that anywhere from about {low * 100:.0f} to {high * 100:.0f}.",
-                     f"Those cases held **{r['share_caught']:.0%}** of all the laundering in the test. "
-                     f"It missed the other {1 - r['share_caught']:.0%}."]
-            plain = results.get("same model, no rings")
-            if plain:
-                lines.append(f"Grouping helps: checking the same number of payments one by one, without making groups, "
-                             f"caught {plain['laundering_caught']} laundering payments instead of {r['laundering_caught']}.")
-            if live_run:
-                lines.append(f"Checked live every {replay['every_hours']} hours, it flagged {live_run['real_rings_flagged_live']} of those "
-                             f"{live_run['real_rings']} real cases, **{live_run['flagged_before_finished']} of them before all the payments were made**.")
-            if second:
-                lines.append(f"**On a second dataset** with half as much laundering, {second['real_rings']} of the top {second['rings']} were real. "
-                             f"It still caught more than checking payments one by one ({second['laundering_caught']} against {second['without_rings']}).")
-            used = transfers[transfers.id.isin([i for c in ranked for i in c["transfer_ids"]])].format.unique()
-            if len(used) == 1:
-                lines.append(f"**A weak spot:** every payment in these {r['rings']} cases is an {used[0]} transfer, because most laundering "
-                             "in this data is. Laundering by cheque, card, cash or Bitcoin gets missed.")
-            st.markdown("\n".join(f"- {x}" for x in lines))
-            st.caption("Each dataset was tested on 4 days the model hadn't learned from. The data is synthetic and real criminals "
-                       "behave differently, so a bank would need to retrain and retest it on its own cases.")
+            full_results()
 
 ring = transfers[transfers.id.isin(case["transfer_ids"])]
 names = explain.nicknames(ring, case["hub"])
 title, meaning, innocent = explain.SHAPES[case["kind"]]
 
-st.html('<hr style="margin:0.2rem 0;border:0;border-top:1px solid #dfe5ea">')
 place = [c["id"] for c in shown].index(case["id"])
 with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
-    st.header(f"Case {case['rank']}: {title}", width="content", anchor=False)
+    st.header(f"Case {case['rank']}: {short[case['id']]}", width="content", anchor=False)
     with st.container(horizontal=True, width="content"):
         st.button("Previous", icon=":material/arrow_back:", disabled=place == 0,
                   on_click=go_to, args=(shown[max(place - 1, 0)]["id"],))
         st.button("Next", icon=":material/arrow_forward:", icon_position="right", disabled=place == len(shown) - 1,
                   on_click=go_to, args=(shown[min(place + 1, len(shown) - 1)]["id"],))
 
-summary = f"**{len(names)} accounts, {len(ring)} payments, {explain.how_long(ring)}.** "
-flag = caught.get(case["id"])
-if flag:
-    when = explain.day(pd.Timestamp(flag["time"]))
-    if flag["made"] < flag["total"]:
-        st.success(summary + f"**Caught early:** running live, it's spotted after {flag['made']} of {flag['total']} payments, on {when}.")
-    else:
-        st.info(summary + f"Running live, it would have been flagged on {when}, after all {flag['total']} payments were made.")
-elif replay:
-    st.info(summary + "Running live, it wouldn't have made the top 100 in any check.")
-else:
-    st.info(summary)
+with st.container(key="story"):
+    arrow = "<i>&#10140;</i>"
+    st.html('<div class="trail">' + arrow.join(f'<div class="t-{role.split()[0]}"><b>{n}</b><span>{text}</span></div>'
+                                               for role, n, text in explain.story(ring)) + "</div>")
+    odd = explain.odd_thing(case.get("why"))
+    st.markdown((f"**What looks odd:** {odd}  \n" if odd else "") + f"**It could be a crime:** {meaning}  \n"
+                f"**Or it could be innocent:** {innocent}  \n**Your job:** decide if someone should look into it.")
 
 tabs = ["What happened", FOR_AGAINST, "Your decision"]
 first = st.session_state.get("first_tab")
@@ -208,9 +239,16 @@ with what:
             for clue in case["why"][:4]:
                 st.markdown(f"- {clue['text']}")
             st.caption("The clues our model relied on most, strongest first. A clue isn't proof.")
-        st.subheader("What this shape can mean")
-        st.markdown(f"**It could be a crime.** {meaning}")
-        st.markdown(f"**It could be innocent.** {innocent}")
+        flag = caught.get(case["id"])
+        if flag:
+            when = explain.day(pd.Timestamp(flag["time"]))
+            st.subheader("How early was it spotted?")
+            early = flag["made"] < flag["total"]
+            st.markdown(f"Running live, it's flagged on {when}, after **{flag['made']} of its {flag['total']} payments**"
+                        + (". The rest hadn't happened yet." if early else "."))
+        elif replay:
+            st.subheader("How early was it spotted?")
+            st.markdown("Running live, it wouldn't have made the top 100 in any check.")
 
 report = store.saved_report(case["id"])
 with both_sides:
@@ -236,6 +274,10 @@ with both_sides:
         with right.container(key="innocent"):
             st.markdown("**Why it could be innocent**")
             st.write(say(report["innocent_case"]))
+        words_used = explain.hard_words(" ".join([report["suspicious_case"], report["innocent_case"], report["missing_evidence"],
+                                                  *[x["text"] for x in report["claims"] if x["proven"]]]))
+        if words_used:
+            st.info("**Hard words, explained**  \n" + "  \n".join(f"**{w[0].upper() + w[1:]}:** {m}" for w, m in words_used))
         st.markdown("**Facts we checked against the payments**")
         good = [x for x in report["claims"] if x["proven"]]
         for x in good:

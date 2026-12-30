@@ -204,8 +204,20 @@ def test_the_page_opens_and_moves_between_cases(tmp_path, monkeypatch):
     page = AppTest.from_file("../app.py", default_timeout=60).run()
     press = lambda word: next(b for b in page.button if word in b.label).click().run()
     title = lambda: next(h.value for h in page.header if h.value.startswith("Case"))
-    assert not page.exception and title().startswith("Case 1:")
+    assert not page.exception and not page.header  # the start page comes first
+    press("Show me a suspicious group")
+    assert not page.exception and "One account paid" in title()
+    first = title()
     press("Next")
-    assert not page.exception and title().startswith("Case 2:")
-    press("AI claim hidden")
+    assert not page.exception and title() != first
+    press("The AI slipped up")
     assert not page.exception and any("We hid" in w.value for w in page.warning)
+    press("What is this?")
+    assert not page.exception and not page.header
+
+
+def test_every_shape_has_a_headline():
+    ring = frame([(0, "1_A", "1_B", 100, 1), (1, "1_B", "1_C", 90, 1)])
+    assert explain.headline("layers", ring) == "Money passed through one account"
+    assert [n for _, n, _ in explain.story(ring)] == [1, 1, 1]
+    assert all(explain.headline(kind, ring) for kind in explain.SHAPES)
