@@ -1,4 +1,5 @@
 """Turn a ring into plain English for someone who has never seen one."""
+import re
 
 SHAPES = {  # name: (title, what is happening, an ordinary reason it might happen)
     "one-to-many": ("Splitting up", "One account sends money to many others. Criminals do this to break a large sum into small, normal-looking payments.",
@@ -15,6 +16,24 @@ SHAPES = {  # name: (title, what is happening, an ordinary reason it might happe
             "Traders who share the same customers and suppliers can look the same."),
     "repeat payments": ("Repeated payments", "One account keeps paying the same other account. Criminals do this to avoid one large, noticeable payment.",
                         "Rent, wages or instalments look the same."),
+}
+
+
+REAL_LIFE = {  # name: (made-up criminal example, made-up innocent example, question for the start page)
+    "one-to-many": ("A scammer has $50,000 from fake job adverts. He sends it to ten people who each take out some cash for him, so no single payment stands out.",
+                    "It's payday, and a café owner pays her ten staff.", "Payday, or a scammer splitting up stolen money?"),
+    "many-to-one": ("Lots of people fall for the same fake concert ticket seller, and all their payments land in one account.",
+                    "Friends pay one person back for a holiday.", "Friends paying someone back, or victims of the same scam?"),
+    "layers": ("Someone is tricked into sending away their savings. The money moves to a second account, then a third, before they realise and call the bank.",
+               "A customer pays a builder, who then pays his own suppliers.", "Normal business, or someone covering their tracks?"),
+    "loop": ("Fake companies pass the same money round in a circle, so it looks like they're making sales.",
+             "Friends settle up after a trip, and the payments happen to go round in a circle.", "Friends settling up, or fake sales?"),
+    "back and forth": ("Two fake companies keep paying each other for goods that don't exist, so stolen money looks like sales.",
+                       "Two flatmates keep paying each other back for food and bills.", "Flatmates splitting bills, or fake sales?"),
+    "web": ("A gang borrows lots of people's bank accounts and sends money between them, so nobody can follow one trail.",
+            "Stalls at the same market buy from the same few suppliers.", "Market traders, or a gang hiding a trail?"),
+    "repeat payments": ("Someone moves stolen money a little at a time, because one big payment would get noticed.",
+                        "A parent pays for piano lessons every week.", "Weekly lessons, or stolen money moved bit by bit?"),
 }
 
 
@@ -61,19 +80,25 @@ def headline(kind, ring):
 def story(ring):
     """The money's journey as (role, how many accounts, what they did)."""
     send, middle, receive = count_roles(ring)
+    if not send and not receive and middle == 2:
+        return [("passes on", 2, "accounts paid each other")]
     s = lambda n, text: f"account{'' if n == 1 else 's'} {text}"
     steps = [("sends", send, s(send, "sent money")), ("passes on", middle, s(middle, "received money, then sent it on")),
              ("receives", receive, s(receive, "received money"))]
     return [x for x in steps if x[1]]
 
 
-def odd_thing(clues):
+def odd_thing(clues, ring):
     """The clue that is easiest to understand, out of the ones the model relied on."""
+    if ring.src.nunique() + ring.dst.nunique() > 2 and len(set(ring.src) | set(ring.dst)) == 2 or len(set(zip(ring.src, ring.dst))) == 1:
+        return f"The same two accounts made {len(ring)} payments in {how_long(ring)}."
     found = {c["clue"]: c["text"] for c in clues or []}
-    if "different accounts" in found.get("sender", ""):
-        return found["sender"]
-    if "different accounts" in found.get("receiver", ""):
-        return found["receiver"]
+    inside = {"sender": ring.groupby("src").dst.nunique().max(), "receiver": ring.groupby("dst").src.nunique().max()}
+    for side in sorted(inside, key=lambda k: -inside[k]):
+        total = re.search(r"(\d+) different accounts", found.get(side, ""))
+        if total:
+            outside = int(total[1]) - inside[side]
+            return found[side] + (f" ({outside} of them {'is' if outside == 1 else 'are'} outside this group.)" if outside > 0 else "")
     return next((found[k] for k in ("pair", "flow", "amount", "type") if k in found), None)
 
 
@@ -151,6 +176,96 @@ def drawing(ring, names, limit=40, until=None):
         style = ' [color="#dde3e8" style=dashed]' if not n else f' [label="{n} times"]' if n > 1 else ""
         lines.append(f'"{names[a]}" -> "{names[b]}"{style};')
     return "\n".join(lines + ["}"]), len(links) - len(shown)
+
+
+def _paid(t):
+    """A total people can read, like '15,690 Euro', or a count when currencies are mixed."""
+    if t.currency.nunique() > 1:
+        return f"{len(t)} payments"
+    total, currency = t.amount.sum(), t.currency.iloc[0]
+    return f"{total:,.0f} {currency}" if total >= 100 else f"{total:,.2f} {currency}"
+
+
+BLUE, ORANGE, GREEN, GREY = ("#d6e6f5", "#2f6f9f"), ("#fbdcc4", "#c2611f"), ("#d9eedb", "#3d8547"), ("#f4f6f8", "#cfd6dc")
+
+
+def simple_drawing(ring, names, until=None, most=7):
+    """Account A in the middle, who paid it on the left, who it paid on the right, plus one step further out.
+
+    Returns the picture and how many of the ring's accounts it covers.
+    """
+    hub = next(iter(names))
+    out = ["digraph {", 'rankdir=LR; bgcolor="transparent"; nodesep=0.13; ranksep=0.6;',
+           'node [shape=box style="filled,rounded" fontname="Arial" fontsize=13 penwidth=1.5 margin="0.14,0.07" fontcolor="#1c2730"];',
+           'edge [color="#8a97a3" penwidth=1.6 arrowsize=0.8 fontname="Arial" fontsize=13 fontcolor="#4a5763"];']
+    happened = lambda t: t if until is None else t[t.time < until]
+    middle = set(ring.src) & set(ring.dst)
+    faded = ' [style=dashed color="#dde3e8"]'
+
+    def box(key, title, text, colours):
+        out.append(f'"{key}" [label="{title}\\n{text}" fillcolor="{colours[0]}" color="{colours[1]}"];')
+
+    if len(names) == 2:  # two accounts: one arrow each way is clearer than three boxes
+        for a, short in names.items():
+            fill, line = ORANGE if a in middle else BLUE if (ring.src == a).any() else GREEN
+            out.append(f'"{short}" [label="Account {short}" fillcolor="{fill}" color="{line}" fontsize=16 margin="0.2,0.16"];')
+        for a, b in dict.fromkeys(zip(ring.src, ring.dst)):
+            now = happened(ring[(ring.src == a) & (ring.dst == b)])
+            text = f"{len(now)} payment{'' if len(now) == 1 else 's'}"
+            if len(now) and now.currency.nunique() == 1:
+                text += f"\\n{_paid(now)}"
+            out.append(f'"{names[a]}" -> "{names[b]}" [label="{text}" minlen=2{"" if len(now) else " style=dashed"}];')
+        return "\n".join(out + ["}"]), 2
+
+    fill, line = ORANGE if hub in middle else BLUE if (ring.src == hub).any() else GREEN
+    out.append(f'"hub" [label="Account A" fontsize=17 margin="0.22,0.16" fillcolor="{fill}" color="{line}"];')
+    covered = {hub}
+    for side, me, other, verb, plain in (("in", "dst", "src", "paid", BLUE), ("out", "src", "dst", "got", GREEN)):
+        mine = ring[ring[me] == hub].sort_values("time", kind="stable")
+        partners = sorted(dict.fromkeys(mine[other]), key=lambda a: a not in middle)  # the ones that passed money on come first
+        shown = partners if len(partners) <= most + 1 else partners[:most]
+        rest = partners[len(shown):]
+        rows = [(f"{side}{i}", f"Account {names[a]}", [a]) for i, a in enumerate(shown)]
+        if rest:
+            rows.append((f"{side}rest", f"{len(rest)} more accounts", rest))
+        arrow = lambda a, b, on: out.append((f'"{a}" -> "{b}"' if side == "in" else f'"{b}" -> "{a}"') + ("" if on else faded) + ";")
+        covered |= set(partners)
+        # One step further out: who paid the payers, or who the receivers went on to pay.
+        beyond = ring[ring[me].isin(partners) & ~ring[other].isin(covered)]
+        for key, title, group in rows:
+            now = happened(mine[mine[other].isin(group)])
+            colours = GREY if now.empty else ORANGE if set(group) <= middle else plain
+            box(key, title, f"{verb} {_paid(now)}" if len(now) else "nothing yet", colours)
+            arrow(key, "hub", len(now))
+            further = beyond[beyond[me].isin(group)]
+            if len(further):
+                arrow(f"{side}far", key, len(happened(further)))
+        if len(beyond):
+            n = beyond[other].nunique()
+            box(f"{side}far", f"{n} other account{'' if n == 1 else 's'}",
+                ("paid them first" if side == "in" else "got money from them") if len(happened(beyond)) else "nothing yet",
+                plain if len(happened(beyond)) else GREY)
+            covered |= set(beyond[other])
+    return "\n".join(out + ["}"]), len(covered)
+
+
+def how_to_read(ring, names):
+    if len(names) == 2:
+        return "Each box is a bank account. The arrows show who paid whom."
+    hub = next(iter(names))
+    left, right = (ring.dst == hub).any(), (ring.src == hub).any()
+    if left and right:
+        return "Read it from left to right: who paid Account A, then who Account A paid."
+    return "Read it from left to right, starting with Account A." if right else "Read it from left to right. The money ends up in Account A."
+
+
+def latest(ring, names, until):
+    """The last payment before a moment, as a sentence."""
+    t = ring[ring.time < until]
+    if t.empty:
+        return "No payments yet."
+    t = t.sort_values("time", kind="stable").iloc[-1]
+    return f"Latest: Account {names[t.src]} paid Account {names[t.dst]} {t.amount:,.2f} {t.currency}."
 
 
 def rename(text, names):

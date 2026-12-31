@@ -205,7 +205,7 @@ def test_the_page_opens_and_moves_between_cases(tmp_path, monkeypatch):
     press = lambda word: next(b for b in page.button if word in b.label).click().run()
     title = lambda: next(h.value for h in page.header if h.value.startswith("Case"))
     assert not page.exception and not page.header  # the start page comes first
-    press("Show me a suspicious group")
+    press("Open case")
     assert not page.exception and "One account paid" in title()
     first = title()
     press("Next")
@@ -221,3 +221,28 @@ def test_every_shape_has_a_headline():
     assert explain.headline("layers", ring) == "Money passed through one account"
     assert [n for _, n, _ in explain.story(ring)] == [1, 1, 1]
     assert all(explain.headline(kind, ring) for kind in explain.SHAPES)
+
+
+def test_simple_picture_shows_amounts_and_groups_the_rest():
+    rows = [(i, "1_A", f"1_R{i}", 1000 + i, 1) for i in range(12)] + [(20, "1_S", "1_A", 9000, 1)]
+    ring = frame(rows)
+    names = explain.nicknames(ring, "1_A")
+    dot, covered = explain.simple_drawing(ring, names)
+    assert covered == 14 and "5 more accounts" in dot and "paid 9,000" in dot and "got 1,000" in dot
+    empty, _ = explain.simple_drawing(ring, names, until=ring.time.min())
+    assert "nothing yet" in empty and "got " not in empty
+    assert set(explain.REAL_LIFE) == set(explain.SHAPES)
+
+
+def test_simple_picture_goes_one_step_further_out():
+    ring = frame([(0, "1_S1", "1_M1", 500, 1), (1, "1_S2", "1_M2", 500, 1), (2, "1_M1", "1_A", 480, 1), (3, "1_M2", "1_A", 470, 1)])
+    dot, covered = explain.simple_drawing(ring, explain.nicknames(ring, "1_A"))
+    assert covered == 5 and "2 other accounts" in dot and "paid them first" in dot
+
+
+def test_odd_thing_agrees_with_the_picture():
+    ring = frame([(i, f"1_S{i}", "1_A", 100, 1) for i in range(9)])
+    clues = [{"clue": "receiver", "text": "One account was paid by 11 different accounts this way in 4 days. The usual number is 1."}]
+    assert "2 of them are outside this group" in explain.odd_thing(clues, ring)
+    pair = frame([(0, "1_A", "1_B", 100, 1), (1, "1_B", "1_A", 100, 1)])
+    assert explain.odd_thing(clues, pair).startswith("The same two accounts made 2 payments")

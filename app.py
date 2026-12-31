@@ -31,6 +31,11 @@ st.html("""<style>
 .t-sends { background: #d6e6f5; border-color: #2f6f9f !important; }
 .t-passes { background: #fbdcc4; border-color: #c2611f !important; }
 .t-receives { background: #d9eedb; border-color: #3d8547 !important; }
+.irl { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.irl > div { flex: 1 1 18rem; border-radius: 0.5rem; padding: 0.8rem 1rem; line-height: 1.5; color: #1c2730; }
+.irl p { margin: 0.5rem 0 0; }
+.irl .bad { background: #fdf1ea; border-left: 5px solid #c2611f; }
+.irl .good { background: #edf6ef; border-left: 5px solid #3d8547; }
 .st-key-crime, .st-key-innocent { padding: 1rem 1.2rem; border-radius: 0.5rem; height: 100%; }
 .st-key-crime { background: #fdf1ea; border-left: 5px solid #c2611f; }
 .st-key-innocent { background: #edf6ef; border-left: 5px solid #3d8547; }
@@ -90,49 +95,28 @@ def go_to(case_id, view=None, tab=None):
 
 
 def tour():
-    """Three good cases for a first look, picked from the saved results."""
+    """Good cases for a first look, picked from the saved results: (name, question, case, tab)."""
     small = [c for c in ranked if c["accounts"] <= 15]
-    easy = next((c for c in small if c["kind"] == "one-to-many" and c["accounts"] <= 12), ranked[0])
-    picks = [("An easy one", easy, None)]
+    ask = lambda c: explain.REAL_LIFE[c["kind"]][2]
+    first_of = lambda kind, most=12: next((c for c in small if c["kind"] == kind and c["accounts"] <= most), None)
+    easy = first_of("one-to-many") or ranked[0]
+    chosen = [("An easy one", ask(easy), easy, None)]
+    if first_of("many-to-one"):
+        chosen.append(("Lots into one", ask(first_of("many-to-one")), first_of("many-to-one"), None))
     early = [c for c in small if c["id"] in caught and c["kind"] == "layers"]
     if early:
-        picks.append(("Spotted early", min(early, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"]), None))
+        c = min(early, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"])
+        chosen.append(("Spotted early", ask(c), c, None))
     for c in ranked:
         claims = (store.saved_report(c["id"]) or {}).get("claims") or []
-        if c is not easy and not all(x["proven"] for x in claims):
-            return picks + [("The AI slipped up", c, FOR_AGAINST)]
-    return picks
+        if c not in [x[2] for x in chosen] and not all(x["proven"] for x in claims):
+            chosen.append(("The AI slipped up", "The AI got a fact wrong here. See how our check caught it.", c, FOR_AGAINST))
+            break
+    return chosen
 
 
 FOR_AGAINST = "For and against"
 picks = tour()
-
-if not st.session_state.get("started"):
-    st.html("""<div class="hero"><p style="font-weight:700;margin-bottom:0.3rem">Ring Detective</p><h1>Can you spot the money laundering?</h1>
-<p>Criminals hide stolen money by moving it through lots of bank accounts. One payment on its own looks normal.
-Ring Detective searches millions of payments for <b>groups of accounts</b> that look suspicious together, so a person can check them.</p></div>""")
-    st.markdown("**You play the bank investigator.** Look at a group, see how the money moved, read both sides, "
-                "then decide if someone should look into it.")
-    with st.container(horizontal=True, vertical_alignment="center"):
-        st.button("Show me a suspicious group", type="primary", icon=":material/search:", on_click=go_to, args=(picks[0][1]["id"], "All types"))
-        if r:
-            with st.popover("Full results"):
-                full_results()
-    st.subheader("How criminals hide money")
-    for column, (picture, heading, text) in zip(st.columns(3), pictures.STEPS):
-        with column.container(border=True, height="stretch"):
-            st.image(picture, width="stretch")
-            st.markdown(f"**{heading}**  \n{text}")
-    if r:
-        scores = [(r["real_rings"], r["rings"], "groups it ranked highest were real laundering")]
-        if second:
-            scores.append((second["real_rings"], second["rings"], "were real on a second dataset with half as much laundering"))
-        if live_run:
-            scores.append((live_run["flagged_before_finished"], live_run["real_rings"], "real groups were spotted before all their payments were made"))
-        st.subheader("Does it work?")
-        st.html('<div class="scores">' + "".join(f"<div><b>{int(n)} of {int(total)}</b>{text}</div>" for n, total, text in scores) + "</div>")
-    st.caption("A student project. Every account and payment is made up, from IBM's practice data. Being flagged isn't proof of a crime.")
-    st.stop()
 
 
 @st.cache_data
@@ -141,6 +125,40 @@ def headlines(changed):
 
 
 short = headlines((store.folder() / "cases.json").stat().st_mtime)
+
+if not st.session_state.get("started"):
+    st.html("""<div class="hero"><p style="font-weight:700;margin-bottom:0.3rem">Ring Detective</p><h1>Can you spot the money laundering?</h1>
+<p>Criminals hide stolen money by moving it through lots of bank accounts. One payment on its own looks normal.
+Ring Detective searches millions of payments for <b>groups of accounts</b> that look suspicious together, so a person can check them.</p></div>""")
+    st.subheader("Try one of these cases")
+    st.markdown("**You play the bank investigator.** See how the money moved, read both sides, then decide if someone should look into it.")
+    for column, (name, question, c, tab) in zip(st.columns(len(picks)), picks):
+        with column.container(border=True, height="stretch"):
+            st.markdown(f":blue-badge[{name}]  \n**{short[c['id']]}**  \n{question}")
+            st.button(f"Open case {c['rank']}", key=f"open{c['id']}", type="primary", width="stretch",
+                      on_click=go_to, args=(c["id"], "All types", tab))
+    st.subheader("How criminals hide money")
+    for column, (picture, heading, text) in zip(st.columns(3), pictures.STEPS):
+        with column.container(border=True, height="stretch"):
+            st.image(picture, width="stretch")
+            st.markdown(f"**{heading}**  \n{text}")
+    st.subheader("Why it matters in real life")
+    st.markdown("If you're ever scammed, this can be what happens next: your money gets moved from account to account, so it's harder to "
+                "get back. Banks look for groups like these to stop it.  \nSome of the accounts belong to ordinary people who were "
+                "offered easy money to lend out their bank account. They're called **money mules**, and they can get into serious trouble too.")
+    if r:
+        scores = [(r["real_rings"], r["rings"], "groups it ranked highest were real laundering")]
+        if second:
+            scores.append((second["real_rings"], second["rings"], "were real on a second dataset with half as much laundering"))
+        if live_run:
+            scores.append((live_run["flagged_before_finished"], live_run["real_rings"], "real groups were spotted before all their payments were made"))
+        st.subheader("Does it work?")
+        st.html('<div class="scores">' + "".join(f"<div><b>{int(n)} of {int(total)}</b>{text}</div>" for n, total, text in scores) + "</div>")
+        with st.popover("Full results"):
+            full_results()
+    st.caption("A student project. Every account and payment is made up, from IBM's practice data. Being flagged isn't proof of a crime.")
+    st.stop()
+
 
 with st.sidebar:
     st.header("Choose a case")
@@ -169,8 +187,10 @@ with st.sidebar:
 st.html('<div class="bar"><h1>Ring Detective</h1><p>Finds groups of bank accounts that may be hiding stolen money together.</p></div>')
 with st.container(horizontal=True, vertical_alignment="center"):
     st.button("What is this?", icon=":material/home:", on_click=lambda: st.session_state.update(started=False))
-    for text, c, tab in picks:
-        st.button(text, key=f"tour{c['id']}", on_click=go_to, args=(c["id"], "All types", tab), help=f"Opens case {c['rank']}")
+    st.markdown("**Good examples:**", width="content")
+    for name, question, c, tab in picks:
+        st.button(name, key=f"tour{c['id']}", on_click=go_to, args=(c["id"], "All types", tab), help=f"Case {c['rank']}: {question}",
+                  type="primary" if c["id"] == case["id"] else "secondary")
     if r:
         with st.popover("Full results"):
             full_results()
@@ -192,9 +212,13 @@ with st.container(key="story"):
     arrow = "<i>&#10140;</i>"
     st.html('<div class="trail">' + arrow.join(f'<div class="t-{role.split()[0]}"><b>{n}</b><span>{text}</span></div>'
                                                for role, n, text in explain.story(ring)) + "</div>")
-    odd = explain.odd_thing(case.get("why"))
-    st.markdown((f"**What looks odd:** {odd}  \n" if odd else "") + f"**It could be a crime:** {meaning}  \n"
-                f"**Or it could be innocent:** {innocent}  \n**Your job:** decide if someone should look into it.")
+    odd = explain.odd_thing(case.get("why"), ring)
+    if odd:
+        st.markdown(f"**What looks odd:** {odd}")
+    crime_story, innocent_story, _ = explain.REAL_LIFE[case["kind"]]
+    st.html(f"""<div class="irl"><div class="bad"><b>It could be a crime</b><br>{meaning}<p><b>In real life:</b> {crime_story}</p></div>
+<div class="good"><b>Or it could be innocent</b><br>{innocent}<p><b>In real life:</b> {innocent_story}</p></div></div>""")
+    st.markdown("**Your job:** decide if someone should look into it.")
 
 tabs = ["What happened", FOR_AGAINST, "Your decision"]
 first = st.session_state.get("first_tab")
@@ -204,32 +228,45 @@ with what:
     picture, words = st.columns([3, 2], gap="large")
     with picture:
         st.subheader("How the money moved")
-        until, moment = None, None
+        simple, covered = explain.simple_drawing(ring, names)
+        whole = (covered < len(names) or len(names) > 9) and st.toggle("Show the whole group", key=f"whole{case['id']}",
+                                                    help="Off is the simple picture. On shows every account, which can get crowded.")
+        if whole:
+            guide = "Each circle is an account, and each arrow is money being sent."
+        else:
+            guide = explain.how_to_read(ring, names)
+            if covered < len(names):
+                left_out = len(names) - covered
+                guide += f" {left_out} more account{' in the group isn' if left_out == 1 else 's in the group aren'}'t shown."
+        st.markdown(guide)
+
+        def draw(until):
+            if whole:
+                st.graphviz_chart(explain.drawing(ring, names, until=until)[0], width="content")
+            else:
+                st.graphviz_chart(explain.simple_drawing(ring, names, until=until)[0], width="content")
+            if until is not None:
+                st.markdown(f"**{explain.day(until)}:** {int((ring.time < until).sum())} of {len(ring)} payments made. "
+                            f"{explain.latest(ring, names, until)}")
+
         if replay:
             times = [pd.Timestamp(x["time"]) for x in replay["checks"]]
             spot = st.empty()
-            moment = st.select_slider("Watch it form", times, value=times[-1], format_func=explain.day, key=f"time{case['id']}",
-                                      help="Drag to see the case as it looked at that time. Faded lines are payments that hadn't happened yet.")
-            until = moment
-        dot, hidden = explain.drawing(ring, names, until=until)
-        if replay:
-            play = st.button("Play", key=f"play{case['id']}")
-            if play:
+            moment = st.select_slider("Watch it happen", times, value=times[-1], format_func=explain.day, key=f"time{case['id']}",
+                                      help="Drag to see the case as it looked at that time. Grey boxes are payments that hadn't happened yet.")
+            if st.button("Play", icon=":material/play_arrow:", key=f"play{case['id']}"):
                 for moment_now in times:
                     with spot.container():
-                        st.markdown(f"**{explain.day(moment_now)}**: {int((ring.time < moment_now).sum())} of {len(ring)} payments made")
-                        st.graphviz_chart(explain.drawing(ring, names, until=moment_now)[0], width="content")
+                        draw(moment_now)
                     time.sleep(1.2)
             with spot.container():
-                st.markdown(f"**{explain.day(until)}**: {int((ring.time < until).sum())} of {len(ring)} payments made")
-                st.graphviz_chart(dot, width="content")
+                draw(moment)
         else:
-            st.graphviz_chart(dot, width="content")
-        st.markdown("Each circle is an account, and each arrow is money being sent.  \n"
-                    ":blue-badge[Blue] only sends  :orange-badge[Orange] receives, then sends on  "
-                    ":green-badge[Green] only receives")
-        if hidden:
-            st.caption(f"This is a big case, so {hidden} smaller links aren't drawn.")
+            draw(None)
+        st.markdown(":blue-badge[Blue] sends money  :orange-badge[Orange] receives it, then sends it on  :green-badge[Green] receives money")
+        links = len(ring.groupby(["src", "dst"]))
+        if whole and links > 40:
+            st.caption(f"This is a big case, so {links - 40} smaller links aren't drawn.")
     with words:
         st.subheader("What happened")
         for fact in explain.what_happened(ring, case["hub"], names):
