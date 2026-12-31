@@ -34,3 +34,24 @@ together = _frame("".join(_arrow(74, y, 204, 75) for y in ROWS) + "".join(_accou
 STEPS = [(stolen, "1. Someone has stolen money", "Spending it straight away would raise questions."),
          (split, "2. They split it up", "Lots of smaller payments to different accounts. Each one looks normal."),
          (together, "3. It ends up somewhere new", "Now it's hard to trace, unless you look at the whole group. That's what Ring Detective does.")]
+
+_bank = ('<path d="M95 58 L150 24 L205 58 z" fill="#1f5f8b"/>' + "".join(f'<rect x="{x}" y="64" width="13" height="44" fill="#d6e6f5" stroke="#2f6f9f" stroke-width="2"/>'
+         for x in (105, 130, 157, 182)) + '<rect x="95" y="111" width="110" height="12" rx="2" fill="#1f5f8b"/>')
+inside = _frame(_bank)
+shortlist = _frame('<rect x="75" y="18" width="150" height="114" rx="8" fill="#fff" stroke="#cfd6dc" stroke-width="2"/>'
+                   '<rect x="84" y="27" width="132" height="24" rx="5" fill="#fbdcc4" stroke="#c2611f" stroke-width="2"/>'
+                   + "".join(f'<circle cx="99" cy="{y}" r="7" fill="{c}"/><rect x="114" y="{y - 3}" width="{w}" height="6" rx="3" fill="{c}"/>'
+                             for y, w, c in ((39, 88, "#c2611f"), (65, 74, "#d99a6c"), (90, 60, "#b9c4cd"), (115, 46, "#b9c4cd"))))
+person = _frame('<rect x="122" y="30" width="118" height="78" rx="7" fill="#fff" stroke="#1f5f8b" stroke-width="3"/><rect x="172" y="108" width="18" height="12" fill="#1f5f8b"/>'
+                '<rect x="154" y="119" width="54" height="6" rx="3" fill="#1f5f8b"/>'
+                + _arrow(152, 69, 196, 50) + _arrow(152, 69, 196, 88) + _account(146, 69, *SENDS, 10) + _account(210, 48, *GETS, 9) + _account(210, 90, *GETS, 9)
+                + '<circle cx="78" cy="58" r="17" fill="#fbdcc4" stroke="#c2611f" stroke-width="2.5"/><path d="M46 124 a32 36 0 0 1 64 0 z" fill="#d6e6f5" stroke="#2f6f9f" stroke-width="2.5"/>')
+action = _frame(_arrow(92, 75, 160, 45) + _arrow(92, 75, 160, 105) + _account(72, 75, *SENDS, 20)
+                + '<text x="72" y="83" font-family="Arial" font-size="24" font-weight="700" text-anchor="middle" fill="#2f6f9f">?</text>'
+                '<rect x="168" y="22" width="78" height="46" rx="8" fill="#fbdcc4" stroke="#c2611f" stroke-width="2.5"/><path d="M207 31 v17 M207 55 v4" stroke="#c2611f" stroke-width="5" stroke-linecap="round"/>'
+                '<rect x="168" y="82" width="78" height="46" rx="8" fill="#d9eedb" stroke="#3d8547" stroke-width="2.5"/><path d="M194 105 l9 9 l18 -19" fill="none" stroke="#3d8547" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+
+BANK_STEPS = [(inside, "1. It runs inside the bank", "The bank installs it on its own systems, where it reads the payments the bank already has. Customers never see it."),
+              (shortlist, "2. It makes a shortlist", "A few times a day, it checks the latest payments and puts the most suspicious groups at the top."),
+              (person, "3. A bank investigator opens a case", "This is their screen, and it's the part you can try here. They see who paid whom, and both sides of the story."),
+              (action, "4. The bank acts", "If it looks wrong, staff dig deeper, and can report it to the authorities. If it looks fine, they close it.")]

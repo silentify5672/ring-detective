@@ -246,3 +246,8 @@ def test_odd_thing_agrees_with_the_picture():
     assert "2 of them are outside this group" in explain.odd_thing(clues, ring)
     pair = frame([(0, "1_A", "1_B", 100, 1), (1, "1_B", "1_A", 100, 1)])
     assert explain.odd_thing(clues, pair).startswith("The same two accounts made 2 payments")
+
+
+def test_bank_steps_have_pictures():
+    from detective import pictures
+    assert len(pictures.BANK_STEPS) == 4 and all(p.startswith("<svg") for p, _, _ in pictures.BANK_STEPS)

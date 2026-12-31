@@ -129,9 +129,10 @@ short = headlines((store.folder() / "cases.json").stat().st_mtime)
 if not st.session_state.get("started"):
     st.html("""<div class="hero"><p style="font-weight:700;margin-bottom:0.3rem">Ring Detective</p><h1>Can you spot the money laundering?</h1>
 <p>Criminals hide stolen money by moving it through lots of bank accounts. One payment on its own looks normal.
-Ring Detective searches millions of payments for <b>groups of accounts</b> that look suspicious together, so a person can check them.</p></div>""")
+Ring Detective searches millions of payments for <b>groups of accounts</b> that look suspicious together, so bank staff can check them.</p>
+<p style="margin-top:0.9rem"><b>This is a demo of a tool banks would use inside the bank.</b> The payments here are made up.</p></div>""")
     st.subheader("Try one of these cases")
-    st.markdown("**You play the bank investigator.** See how the money moved, read both sides, then decide if someone should look into it.")
+    st.markdown("**Pretend you work at the bank.** See how the money moved, read both sides, then decide if someone should look into it.")
     for column, (name, question, c, tab) in zip(st.columns(len(picks)), picks):
         with column.container(border=True, height="stretch"):
             st.markdown(f":blue-badge[{name}]  \n**{short[c['id']]}**  \n{question}")
@@ -142,7 +143,14 @@ Ring Detective searches millions of payments for <b>groups of accounts</b> that 
         with column.container(border=True, height="stretch"):
             st.image(picture, width="stretch")
             st.markdown(f"**{heading}**  \n{text}")
-    st.subheader("Why it matters in real life")
+    st.subheader("How a bank would use it")
+    st.markdown("Banks already have staff whose job is to look for money laundering. This would help them choose what to check first.")
+    for column, (picture, heading, text) in zip(st.columns(4), pictures.BANK_STEPS):
+        with column.container(border=True, height="stretch"):
+            st.image(picture, width="stretch")
+            st.markdown(f"**{heading}**  \n{text}")
+    st.caption("This version isn't ready for a real bank. It would first need training and testing on that bank's own past cases, plus logins and security.")
+    st.subheader("Why it matters to you")
     st.markdown("If you're ever scammed, this can be what happens next: your money gets moved from account to account, so it's harder to "
                 "get back. Banks look for groups like these to stop it.  \nSome of the accounts belong to ordinary people who were "
                 "offered easy money to lend out their bank account. They're called **money mules**, and they can get into serious trouble too.")
@@ -167,13 +175,8 @@ with st.sidebar:
     kind = st.selectbox("Show", ["All types"] + present, key="kind", format_func=lambda k: titles.get(k, k))
     shown = [c for c in ranked if kind in ("All types", c["kind"])]
 
-    some_reports = any(store.saved_report(c["id"]) for c in ranked)
-
-    def label(c):
-        note = " ✓" if c["id"] in decisions else ""
-        if some_reports and not store.saved_report(c["id"]):
-            note += " (no AI report)"
-        return f"{c['rank']}. {short[c['id']].replace('Money passed', 'Passed')}{note}"
+    def label(c):  # must not change while someone is using the page, or the list jumps back to the first case
+        return f"{c['rank']}. {short[c['id']].replace('Money passed', 'Passed')}"
 
     if decisions:
         log = pd.DataFrame(decisions.values())
@@ -184,7 +187,7 @@ with st.sidebar:
     case = by_id[st.radio("Most suspicious first", [c["id"] for c in shown], format_func=lambda i: label(by_id[i]),
                           key=f"case-{kind}")]
 
-st.html('<div class="bar"><h1>Ring Detective</h1><p>Finds groups of bank accounts that may be hiding stolen money together.</p></div>')
+st.html("<div class=\"bar\"><h1>Ring Detective</h1><p>Demo of a bank investigator's screen. In a real bank, these would be its own customers' payments.</p></div>")
 with st.container(horizontal=True, vertical_alignment="center"):
     st.button("What is this?", icon=":material/home:", on_click=lambda: st.session_state.update(started=False))
     st.markdown("**Good examples:**", width="content")
@@ -218,7 +221,7 @@ with st.container(key="story"):
     crime_story, innocent_story, _ = explain.REAL_LIFE[case["kind"]]
     st.html(f"""<div class="irl"><div class="bad"><b>It could be a crime</b><br>{meaning}<p><b>In real life:</b> {crime_story}</p></div>
 <div class="good"><b>Or it could be innocent</b><br>{innocent}<p><b>In real life:</b> {innocent_story}</p></div></div>""")
-    st.markdown("**Your job:** decide if someone should look into it.")
+    st.markdown("**Your job as the bank's investigator:** decide if the bank should look into it.")
 
 tabs = ["What happened", FOR_AGAINST, "Your decision"]
 first = st.session_state.get("first_tab")
@@ -344,6 +347,10 @@ with decide:
     saved = decisions.get(case["id"])
     if saved:
         st.success(f"Saved: **{saved['decision']}**. Reason: {saved['reason']}")
+        st.info("**What happens next in a real bank:** " + (
+            "staff look at who owns these accounts and where the money came from. If they still suspect a crime, they report it to the authorities."
+            if saved["decision"] == "Look into this" else
+            "the case is closed, and your reason is kept in case anyone asks about it later."))
     st.caption("Decisions are only kept while this page is open, so download the log from the left before you leave.")
     st.download_button("Download this case as a report",
                        explain.case_file(case, ring, names, explain.what_happened(ring, case["hub"], names), report, saved),
