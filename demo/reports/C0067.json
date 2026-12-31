@@ -1,0 +1,68 @@
+{
+  "innocent_case": "The transacting accounts frequently engage in diverse commercial activities across multiple currencies and payment rails, which can naturally resemble layered business transactions such as supplier payments or multi-currency merchant processing. The timing and amounts align with normal operational patterns observed in the broader transaction histories of these entities.",
+  "missing_evidence": "Comprehensive counterparty KYC documentation and verifiable business invoices matching the specific transfer amounts.",
+  "verdict": "escalate",
+  "likelihood": 45,
+  "claims": [
+    {
+      "transfer_ids": [
+        3281635
+      ],
+      "text": "Account 006_80478F0B0 sent 17643.54 Euros to account 0111141_807C03B20 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0111141_807C03B20 sent 142.15 US Dollars and 20674.41 US Dollars to account 00908_800AC3850 via ACH.",
+      "transfer_ids": [
+        3441998,
+        3441999
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 00908_800AC3850 sent 18763.12 US Dollars to account 013327_801D1E330 via ACH.",
+      "transfer_ids": [
+        3643585
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 013327_801D1E330 sent 1240844.79 Rupees to account 0013184_805778CA0 via ACH.",
+      "transfer_ids": [
+        3794880
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "Funds move rapidly through a sequence of accounts with currency conversions and cross-border routing, creating a distinct layering pattern that obscures the original source of capital. The rapid succession of transactions across multiple jurisdictions points toward potential obfuscation typical of structured money laundering.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0111141_807C03B20"
+    },
+    {
+      "tool": "account_history",
+      "account": "00908_800AC3850"
+    },
+    {
+      "tool": "account_history",
+      "account": "013327_801D1E330"
+    },
+    {
+      "tool": "account_history",
+      "account": "006_80478F0B0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0013184_805778CA0"
+    }
+  ],
+  "tokens": 9690,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 4
+}

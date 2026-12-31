@@ -1,0 +1,54 @@
+{
+  "suspicious_case": "The rapid accumulation of funds from multiple distinct accounts into a single receiving node followed by immediate large-scale onward transfers strongly mimics layering behavior designed to obscure the original source of funds. The use of multiple payment formats and rapid cross-currency movements further heightens the risk of illicit money laundering activity.",
+  "likelihood": 75,
+  "missing_evidence": "Complete counterparty business documentation, beneficiary identity verification, and corresponding invoices or contracts explaining the cross-currency transfers.",
+  "innocent_case": "The transactions may reflect ordinary commercial aggregation where a central entity or merchant aggregator collects smaller payments from multiple clients or regional branches before making larger downstream disbursements or supplier payments. Such web-shaped inflows and downstream forwarding patterns are frequently observed in standard business operations and payroll processing.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "text": "Account 01547_8028F2650 received seven incoming Euro ACH transfers totaling 68039.38 Euro from seven different source accounts over approximately twenty-four hours.",
+      "transfer_ids": [
+        3489447,
+        3511940,
+        3529100,
+        3619932,
+        3638609,
+        3865980,
+        3978887
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4842458,
+        5024445
+      ],
+      "text": "Account 0071_80563D160 forwarded large sums in Rupees via ACH transfers totaling 3863208.22 Rupees to account 0113530_80563D1B0 after consolidating funds.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "01547_8028F2650"
+    },
+    {
+      "tool": "account_history",
+      "account": "0071_80563D160"
+    },
+    {
+      "tool": "account_history",
+      "account": "0113530_80563D1B0"
+    },
+    {
+      "tool": "partners",
+      "account": "01547_8028F2650"
+    }
+  ],
+  "tokens": 5345,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

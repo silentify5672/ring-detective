@@ -1,0 +1,28 @@
+{
+  "innocent_case": "The transaction pattern could reflect routine international multi-currency business operations, such as supplier payments or multi-jurisdictional treasury management. The layering structure may simply represent legitimate corporate disbursements passing through intermediary accounts.",
+  "suspicious_case": "The rapid dispersion of funds across numerous accounts in diverse currencies within tight timeframes strongly suggests the layering phase of money laundering. The high velocity and multi-hop structure are characteristic of efforts to obfuscate the original source of funds before final consolidation.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3603601,
+        3638611
+      ],
+      "text": "Account 0011030_80CB65920 sent payments in multiple currencies to various destinations including a transfer of 1383051.53 Rupee and 543759.49 Rupee.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "likelihood": 75,
+  "missing_evidence": "Corporate invoices, beneficial ownership documentation, and explicit business correspondence detailing the commercial purpose of these multi-currency transactions.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0011030_80CB65920"
+    }
+  ],
+  "tokens": 8232,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

@@ -1,0 +1,47 @@
+{
+  "likelihood": 75,
+  "innocent_case": "The payment passing through could represent routine merchant aggregation or business-to-business supply chain settlements where funds are received from various clients and rapidly forwarded to operating accounts or suppliers. The timing and exact matching can occur during automated batch clearing processes.",
+  "suspicious_case": "The immediate pass-through of a specific, non-rounded amount within thirty-three minutes strongly suggests pass-through layering designed to obscure the original source of funds. 004242_8019856D0 acts strictly as a conduit, taking in capital and immediately routing it onward without retaining a balance.",
+  "claims": [
+    {
+      "text": "Account 0210829_8067B9300 transferred fifteen thousand four hundred twenty-eight dollars and thirty-nine cents to 004242_8019856D0 via ACH.",
+      "transfer_ids": [
+        3930145
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 004242_8019856D0 passed an identical amount of fifteen thousand four hundred twenty-eight dollars and thirty-nine cents on to 0116214_80625B770 using the same format.",
+      "transfer_ids": [
+        3940931
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "missing_evidence": "Beneficiary business verification and underlying commercial invoices or contracts for these exact counterparties.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "004242_8019856D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0210829_8067B9300"
+    },
+    {
+      "tool": "partners",
+      "account": "004242_8019856D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0116214_80625B770"
+    }
+  ],
+  "tokens": 13858,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

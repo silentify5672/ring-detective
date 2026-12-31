@@ -1,0 +1,41 @@
+{
+  "likelihood": 85,
+  "claims": [
+    {
+      "text": "Account 019023_805067660 receives Euros and immediately sends US Dollars downstream.",
+      "transfer_ids": [
+        3929499,
+        4096345,
+        4096346
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "suspicious_case": "The rapid layering of funds across multiple accounts and currency conversions strongly indicates illicit structuring and money laundering activity. Funds move quickly through intermediary accounts to obscure their original source.",
+  "innocent_case": "The accounts could be engaged in international trade settlements and currency exchanges with regular business partners. Normal business operations often involve receiving funds in one currency and forwarding payments in another.",
+  "missing_evidence": "Verification of business invoices and beneficial ownership records for the involved entities.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "016586_805B50FB0"
+    },
+    {
+      "tool": "account_history",
+      "account": "003045_80237FFF0"
+    },
+    {
+      "tool": "account_history",
+      "account": "019023_805067660"
+    },
+    {
+      "tool": "account_history",
+      "account": "0125645_809DAE060"
+    }
+  ],
+  "tokens": 6459,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

@@ -1,0 +1,39 @@
+{
+  "missing_evidence": "Detailed counterparty ownership records, legal contracts, and business invoices matching the specific transfer amounts.",
+  "suspicious_case": "The rapid routing of exceptionally large sums through intermediary layering accounts strongly suggests funds obfuscation and structuring. The massive transfer from 0222_811D80C30 to 0118_811A67510 is vastly out of scale with normal operating activity and indicates potential illicit financial flows.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "text": "Account 0222_811D80C30 transferred 38954234.13 Saudi Riyal to account 0118_811A67510 in a single payment.",
+      "transfer_ids": [
+        3693313
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 85,
+  "innocent_case": "The flagged transactions could represent routine corporate treasury movements, intercompany liquidity management, or supplier settlements between related business entities. The participating accounts show varied payment types and ongoing transactional histories outside this specific cluster.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0121_8000E1590"
+    },
+    {
+      "tool": "partners",
+      "account": "0121_8000E1590"
+    },
+    {
+      "tool": "account_history",
+      "account": "0222_811D80C30"
+    },
+    {
+      "tool": "account_history",
+      "account": "0118_811A67510"
+    }
+  ],
+  "tokens": 43841,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

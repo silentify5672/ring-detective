@@ -1,0 +1,38 @@
+{
+  "missing_evidence": "Complete business documentation and communication records between the account holders would clarify the underlying commercial purpose.",
+  "innocent_case": "The accounts might represent international business operations handling multiple currencies across borders for legitimate trade and vendor payments. Such flows can reflect normal corporate treasury movements between related entities or commercial partners.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3850389,
+        3850390,
+        4142693,
+        4912470
+      ],
+      "text": "Account 0127593_80A3DE9A0 received inbound funds and disbursed them outward via multiple payment channels.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 35,
+  "verdict": "dismiss",
+  "suspicious_case": "The rapid multi-currency routing of funds through several intermediaries exhibits characteristics of layering to obscure the audit trail. These transactions could be designed to obfuscate the original source of funds before final conversion and settlement.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0127593_80A3DE9A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "005_808406960"
+    },
+    {
+      "tool": "partners",
+      "account": "0127593_80A3DE9A0"
+    }
+  ],
+  "tokens": 5357,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

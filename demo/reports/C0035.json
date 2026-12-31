@@ -1,0 +1,55 @@
+{
+  "claims": [
+    {
+      "text": "The account 011_80005F430 received 335.18 Euro from 020_8000635D0 via ACH transfer 3527779.",
+      "transfer_ids": [
+        3527779
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "The account 011_80005F430 received 5935.92 Euro from 018511_80C813A70 via ACH transfer 3912898.",
+      "transfer_ids": [
+        3912898
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "The account 011_80005F430 sent 6366.97 Swiss Franc to 0240774_80EDF8C80 via ACH transfer 3940929.",
+      "transfer_ids": [
+        3940929
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "The account 011_80005F430 sent 326.59 Euro to 020_800103300 via ACH transfer 4350163.",
+      "transfer_ids": [
+        4350163
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "missing_evidence": "Detailed business registration documents, counterparty invoices, and explanations for the rapid cross-currency movements would help clarify the exact nature of these transactions.",
+  "likelihood": 35,
+  "innocent_case": "The transfers could represent regular commercial payments, such as merchant settlements or recurring vendor disbursements, flowing between linked business accounts. Normal operations for these accounts show steady transactional rhythms consistent with everyday corporate financial management.",
+  "suspicious_case": "The rapid passing of funds across multiple international accounts in diverse currencies within a short timeframe exhibits classic layering characteristics used to obscure the audit trail. The involvement of intermediary accounts with mismatched sending and receiving patterns suggests potential structuring of illicit proceeds.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "011_80005F430"
+    },
+    {
+      "tool": "partners",
+      "account": "011_80005F430"
+    }
+  ],
+  "tokens": 8542,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 4
+}

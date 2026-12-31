@@ -114,3 +114,33 @@ We changed nothing afterwards.
 ## Reports for the top 100 (30 December)
 
 99 of the top 100 cases now have an AI report. Reading the 14 claims the fact check hid, 6 were true: it couldn't read clock times like "16:53", or totals for just one currency. It now can, and rejects times that don't match. 190 of 198 claims in the demo pass, and the 50-case result stays at 101 of 104. Most of what's still hidden is wrong totals and counts.
+
+## Following the money through each account (31 December)
+
+We looked for a way to catch more, using only the practice days (learn from 1-3 September, check on 4-6) of both datasets. The rule, set beforehand: switch only if it catches clearly more laundering in both.
+
+| Idea | HI-Small: real in top 100 | Caught | LI-Small: real in top 100 | Caught |
+|---|---|---|---|---|
+| Version 3, as it was | 77 | 519 of 663 checked | 35 | 141 of 342 checked |
+| Add how money flows through each account | 88 | 559 of 628 | 38 | 177 of 331 |
+| **The same, with 4 models voting (chosen)** | **86** | **620 of 707** | **37** | **183 of 346** |
+| Version 3, plus a second look at neighbouring payments | 78 | 576 of 787 | 36 | 164 of 491 |
+| Flow facts, plus the second look | 86 | 634 of 789 | 38 | 198 of 405 |
+
+The last one caught slightly more but raised more false alarms and is harder to explain, so we didn't pick it. The new facts are: money in against money out, how soon money is sent on, how many currencies and payment types an account uses, and how often the same amount appears.
+
+**On the test days, run once each:**
+
+| | Real in top 100 | Checked | Laundering caught | Same model, one by one |
+|---|---|---|---|---|
+| HI-Small, before | 90 | 850 | 714 (35.9%) | 635 |
+| HI-Small, now | 99 | 900 | 802 (40.3%) | 834 |
+| LI-Small, before | 44 | 396 | 233 (16.2%) | 164 |
+| LI-Small, now | 53 | 430 | 284 (19.8%) | 254 |
+
+- **Grouping no longer clearly catches more.** One by one now beats the rings on HI-Small and loses on LI-Small. The rings' main use is giving people whole cases to look at.
+- **This was our fourth look at HI-Small's test days and our second at LI-Small's**, so neither is a fresh test any more.
+- **Laundering outside ACH is still missed.** On the practice days, a model trained only on those payments found 0 of 170 (HI-Small) and 16 of 240 (LI-Small) in its top 1,000.
+- The live replay now flags 98 of the 99 real rings, 76 of them before all payments were made.
+- The 50-case AI test was run on the older rings and hasn't been repeated.
+- All 100 new top cases have an AI report: 41 cases were unchanged and kept theirs, and 59 were written again. 196 of 207 claims pass the fact check. Most of what's hidden is wrong totals, but at least one was true ("over 400000 Yuan" when it was 400,604).

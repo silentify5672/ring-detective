@@ -251,3 +251,17 @@ def test_odd_thing_agrees_with_the_picture():
 def test_bank_steps_have_pictures():
     from detective import pictures
     assert len(pictures.BANK_STEPS) == 4 and all(p.startswith("<svg") for p, _, _ in pictures.BANK_STEPS)
+
+
+def test_movement_sees_money_come_in_and_go_out():
+    df = frame([(0, "1_S", "1_M", 500, 1), (5, "1_M", "1_R", 500, 1)])
+    facts = rings.movement(df)
+    assert facts.until_sent_on.tolist()[0] == 5 and facts.since_received.tolist()[1] == 5
+    assert facts.src_balance.tolist()[1] == 0  # everything M received went out again
+
+
+def test_wrong_total_is_explained():
+    df = frame([(0, "1_A", "1_B", 100, 1), (1, "1_C", "1_B", 50, 1)])
+    claim = {"text": "B got a total of 120", "transfer_ids": [0, 1], "proven": False, "check": "the number 120 doesn't match the cited transfers"}
+    assert explain.wrong_total(claim, df) == "The AI said some payments came to 120.00 US Dollar. They really add up to 150.00."
+    assert explain.wrong_total({**claim, "proven": True}, df) is None

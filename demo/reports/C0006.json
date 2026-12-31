@@ -1,0 +1,41 @@
+{
+  "innocent_case": "The account could be handling international supplier payouts, currency conversions, or payroll disbursements funded by regular commercial clients. 023842_8019C0990 receives aggregated funds and routes them out to various beneficiaries in multiple currencies.",
+  "claims": [
+    {
+      "text": "Account 023842_8019C0990 received numerous incoming payments from 070_100428660 and 022345_8017CDD70 before distributing funds outward via ACH across multiple currencies.",
+      "transfer_ids": [
+        3385532,
+        3386197,
+        3389194,
+        4069032,
+        4070305,
+        4070306,
+        4442447,
+        4449628,
+        4453638,
+        4774255,
+        4776021
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 35,
+  "suspicious_case": "The rapid dispersion of funds received from a few feeder accounts into multiple international currency accounts fits layering typologies designed to obscure the audit trail. Such patterns can indicate the movement of illicit proceeds across borders.",
+  "missing_evidence": "Business invoices, client contracts, and verified beneficial ownership records for the accounts involved.",
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "023842_8019C0990"
+    },
+    {
+      "tool": "partners",
+      "account": "023842_8019C0990"
+    }
+  ],
+  "tokens": 7013,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

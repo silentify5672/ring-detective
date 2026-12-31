@@ -1,0 +1,32 @@
+{
+  "innocent_case": "The accounts may be engaging in routine business operations where a primary supplier and distributor regularly settle invoices and partial refunds. The multiple payment formats and varying transaction sizes reflect normal commercial settlements rather than illicit layering.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3422951,
+        3666907
+      ],
+      "text": "0249176_812A70ED0 receives funds from 0048755_81282AFF0 via credit card transfers such as 3666907 and passes money to 0049508_812A70E80 via ACH transfers like 3422951.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Business invoices and counterparty verification for 0249176_812A70ED0 and 0049508_812A70E80 would clarify the commercial purpose of these transfers.",
+  "suspicious_case": "The pattern of rapid back-and-forth transfers between 0249176_812A70ED0 and 0049508_812A70E80 could represent structuring and layering of funds to obscure their true origin. The clustering of large ACH transactions over a short window suggests artificial movement to simulate business activity.",
+  "likelihood": 25,
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0249176_812A70ED0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0049508_812A70E80"
+    }
+  ],
+  "tokens": 5356,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

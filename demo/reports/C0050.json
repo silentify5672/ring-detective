@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "text": "Account 00908_80419CF40 received funds from account 0134939_80CE705C0 and distributed them internationally in Yuan and US Dollars.",
+      "transfer_ids": [
+        3486458,
+        4239660,
+        4679378,
+        4679379
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 018067_80467E970 received large transfers in Yuan and subsequently forwarded funds across multiple foreign currencies.",
+      "transfer_ids": [
+        4679378,
+        4679379,
+        4700134
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The observed transactions could represent legitimate international trade settlements, currency exchange operations, or cross-border supply chain payments between related commercial entities. Such multi-currency flows often occur in standard business operations without involving illicit financial activity.",
+  "suspicious_case": "The rapid movement of funds across multiple international accounts in different currencies displays classic characteristics of financial layering designed to obscure the original source of funds. The immediate pass-through of substantial sums with no apparent commercial justification strongly suggests an engineered laundering structure.",
+  "verdict": "escalate",
+  "missing_evidence": "Full corporate ownership records, business invoices, and direct communication history between the account holders would be necessary to definitively confirm or refute the legitimacy of these transactions.",
+  "likelihood": 75,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "00908_80419CF40"
+    },
+    {
+      "tool": "partners",
+      "account": "00908_80419CF40"
+    },
+    {
+      "tool": "account_history",
+      "account": "018067_80467E970"
+    },
+    {
+      "tool": "account_history",
+      "account": "0238845_80E8666D0"
+    }
+  ],
+  "tokens": 7052,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

@@ -1,0 +1,41 @@
+{
+  "likelihood": 75,
+  "missing_evidence": "Business invoices, tax documentation, and verified ownership records for the receiving accounts.",
+  "innocent_case": "The account acts as a central corporate treasury or disbursement hub, regularly distributing funds to various international suppliers, vendors, or partner entities across different currencies. The steady and diversified outbound flow mirrors legitimate commercial payroll or multi-currency supplier payments without obvious structuring indicators.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3316065,
+        3329536,
+        3404675,
+        3508684,
+        3518751,
+        3936672,
+        3941229,
+        3987315,
+        4028878,
+        4082233,
+        4212179,
+        4470349,
+        4601624,
+        4617943,
+        4980206
+      ],
+      "text": "Account 0210431_809BFD6B0 sent fifteen flagged outbound transfers totaling multiple currencies across sixteen recipient accounts over several days.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "suspicious_case": "The central account rapidly disperses large sums across multiple foreign currencies and jurisdictions with minimal inbound historical volume, resembling layering activity designed to obscure the origins of funds. The star-like web pattern from 0210431_809BFD6B0 to numerous terminal accounts strongly suggests funds are being routed away to obscure ultimate beneficiaries.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0210431_809BFD6B0"
+    }
+  ],
+  "tokens": 6740,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

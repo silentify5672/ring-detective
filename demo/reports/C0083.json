@@ -1,0 +1,114 @@
+{
+  "missing_evidence": "Complete beneficial ownership registries, underlying commercial contracts, invoices, and correspondence explaining the rapid multi-currency hops between unrelated accounts.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3967355
+      ],
+      "text": "Account 0024224_80A150B90 transferred 23000920.03 Euros in a single ACH payment to 014663_80848BBA0.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4120142,
+        4120143
+      ],
+      "text": "Account 014663_80848BBA0 passed funds onward to 0240304_80F1F8550 via two Swiss Franc ACH transfers totaling 24783398.62.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0240304_80F1F8550 forwarded 195643766.27 Yuan in one ACH payment to 0013067_809888C90.",
+      "transfer_ids": [
+        4382876
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4694227,
+        4694228
+      ],
+      "text": "Account 0013067_809888C90 routed 207680805.67 Yuan across two ACH payments to 029788_80B92D990.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 029788_80B92D990 sent 30150311.07 US Dollars in two ACH transfers to 001_800C15DD0.",
+      "transfer_ids": [
+        4863561,
+        4863562
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 001_800C15DD0 transferred 25646600.04 Euros in an ACH payment to 023_801FFD3E0.",
+      "transfer_ids": [
+        4900184
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4959921
+      ],
+      "text": "Account 023_801FFD3E0 delivered 28560386.09 US Dollars in a final ACH payment to 0035655_80D3B56B0.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "suspicious_case": "The transactions exhibit classic layering characteristics of money laundering, featuring a rapid, sequential daisy-chain of extremely large wire transfers moving across multiple currency denominations within a short timeframe. Accounts like 014663_80848BBA0 and 0013067_809888C90 act purely as pass-through vehicles, quickly forwarding funds without retaining balances or engaging in standard commercial operating patterns.",
+  "innocent_case": "The sequence of cross-border corporate transactions could potentially reflect complex international trade settlements, multi-currency treasury rebalancing, or group cash-pooling arrangements between subsidiaries and affiliates. Under this interpretation, the high-value transfers represent legitimate wholesale business operations or debt restructuring between corporate entities operating in different currency zones.",
+  "likelihood": 95,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "014663_80848BBA0"
+    },
+    {
+      "tool": "partners",
+      "account": "014663_80848BBA0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0240304_80F1F8550"
+    },
+    {
+      "tool": "account_history",
+      "account": "0013067_809888C90"
+    },
+    {
+      "tool": "account_history",
+      "account": "029788_80B92D990"
+    },
+    {
+      "tool": "account_history",
+      "account": "001_800C15DD0"
+    },
+    {
+      "tool": "account_history",
+      "account": "023_801FFD3E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0024224_80A150B90"
+    },
+    {
+      "tool": "account_history",
+      "account": "004600_808497A20"
+    },
+    {
+      "tool": "account_history",
+      "account": "0035655_80D3B56B0"
+    }
+  ],
+  "tokens": 26305,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 7
+}

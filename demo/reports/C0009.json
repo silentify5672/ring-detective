@@ -1,0 +1,63 @@
+{
+  "suspicious_case": "The multi-tiered transfer structure involving rapid pass-throughs of substantial multi-currency funds exhibits characteristics typical of layering in money laundering operations. Accounts like the busiest node concentrate diverse inbound flows without apparent retail or operational justification, suggesting an obscured money trail.",
+  "missing_evidence": "Bank customer KYC files, business registration records, and transaction invoices detailing the commercial purpose of the multi-currency flows.",
+  "claims": [
+    {
+      "text": "Account 0111141_80C5219E0 received seventeen transfers totaling 107,856.47 Euro.",
+      "transfer_ids": [
+        3574329,
+        3574330,
+        3634123,
+        3657019,
+        3657020,
+        3668896,
+        3846049,
+        3859527,
+        3981108,
+        4013160,
+        4013161,
+        4039227,
+        4050223,
+        4228014,
+        4331597,
+        4623788,
+        4623789
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3332054,
+        3410996,
+        3440370,
+        3505067,
+        3520428,
+        3544129,
+        4129079,
+        4323067,
+        4640076
+      ],
+      "text": "Account 018196_80B1BF360 sent and received multiple international currency transfers including Yen, Yuan, US Dollar, and Euro.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The receiving account aggregates regular payments across multiple counterparties, resembling routine merchant collection or consolidated commercial revenue. The intermediary accounts handle multi-currency transactions and distributions that align with standard international supply chain settlements and corporate treasury management.",
+  "verdict": "dismiss",
+  "likelihood": 25,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0111141_80C5219E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "018196_80B1BF360"
+    }
+  ],
+  "tokens": 11046,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

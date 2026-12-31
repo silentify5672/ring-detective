@@ -1,0 +1,37 @@
+{
+  "missing_evidence": "Business invoices and customer verification records for the participating accounts.",
+  "innocent_case": "The transactions could represent regular business payments or supplier disbursements made by 021575_800E841B0 in USD alongside its Euro operations. 00220_800E97810 collects numerous incoming ACH payments which may correspond to platform collections or marketplace settlements. 01420_800E83F10 acts as an intermediary passing funds onward in a routine commercial chain.",
+  "likelihood": 75,
+  "suspicious_case": "The transaction pattern involving 021575_800E841B0 dispersing funds to various accounts like 01420_800E83F10 and 00220_800E97810 matches layering characteristics often observed in illicit fund concealment schemes. The rapid movement of money across multiple accounts within compressed timeframes suggests an orchestrated layering structure. 00220_800E97810 receiving pooled funds from numerous distinct sources warrants close scrutiny for structuring or shell company activity.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "text": "Account 021575_800E841B0 sent funds to 01420_800E83F10 and 00220_800E97810 via ACH transfers.",
+      "transfer_ids": [
+        3978896,
+        4930321,
+        4936799
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "021575_800E841B0"
+    },
+    {
+      "tool": "account_history",
+      "account": "01420_800E83F10"
+    },
+    {
+      "tool": "account_history",
+      "account": "00220_800E97810"
+    }
+  ],
+  "tokens": 10363,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

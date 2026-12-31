@@ -1,0 +1,45 @@
+{
+  "innocent_case": "The payments from 001267_8007C7660 may represent legitimate business expenses, international supplier payments, or regular commercial disbursements in multiple currencies.",
+  "suspicious_case": "The multi-currency disbursements from 001267_8007C7660 could represent the distribution phase of a layering scheme, where funds are routed to various accounts.",
+  "missing_evidence": "Business invoices, receipts, and communication records explaining the multi-currency payments from 001267_8007C7660.",
+  "likelihood": 45,
+  "claims": [
+    {
+      "transfer_ids": [
+        4978402,
+        5030938,
+        5044496
+      ],
+      "text": "Account 001267_8007C7660 sent three payments totaling 40617.96 across different currencies to three separate accounts.",
+      "proven": false,
+      "check": "the number 40617.96 doesn't match the cited transfers"
+    }
+  ],
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "001267_8007C7660"
+    },
+    {
+      "tool": "account_history",
+      "account": "014_8007C2A40"
+    },
+    {
+      "tool": "account_history",
+      "account": "007042_804E674E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "003335_80ECF4060"
+    },
+    {
+      "tool": "partners",
+      "account": "014_8007C2A40"
+    }
+  ],
+  "tokens": 13535,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 0
+}

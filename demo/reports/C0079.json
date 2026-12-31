@@ -1,0 +1,45 @@
+{
+  "suspicious_case": "The central account acts purely as a conduit, disbursing funds rapidly to accounts that receive large cash or cheque deposits from external sources. This one-to-many pattern could be used to fragment funds and obscure their origin.",
+  "likelihood": 25,
+  "innocent_case": "The disbursements may represent routine business expenses such as supplier payments, vendor invoices, or operational disbursements distributed to various business partners. Alternatively, these could be scheduled payroll or treasury transfers handled by the central account.",
+  "claims": [
+    {
+      "text": "Account 020_8010CDC50 sent three outbound ACH transfers totaling 25112.26 across two currencies to three different accounts over roughly ten hours.",
+      "transfer_ids": [
+        4419596,
+        4479897,
+        4695588
+      ],
+      "proven": false,
+      "check": "the number 25112.26 doesn't match the cited transfers"
+    }
+  ],
+  "missing_evidence": "Business invoices or verified purpose statements for the outbound payments.",
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "020_8010CDC50"
+    },
+    {
+      "tool": "partners",
+      "account": "020_8010CDC50"
+    },
+    {
+      "tool": "account_history",
+      "account": "01292_80064D1E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "003045_8016E89F0"
+    },
+    {
+      "tool": "account_history",
+      "account": "001_8003E2FB0"
+    }
+  ],
+  "tokens": 6968,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 0
+}

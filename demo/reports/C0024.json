@@ -1,0 +1,59 @@
+{
+  "suspicious_case": "The movement of multi-million sums combined with rapid pass-through layering strongly resembles classic money laundering typologies. The circular flows between these specific entities serve no obvious commercial purpose other than obfuscating the audit trail.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "text": "Account 0119_811C597B0 received a massive incoming transfer of 21,304,728.68 Saudi Riyal from 0048309_811C599A0, which completely dwarfs its normal operating volume.",
+      "transfer_ids": [
+        3506121
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "The ring shows circular routing of funds between 0119_811C597B0, 0222_811B83280, 0150240_812D22980, and 0048309_811C599A0 via ACH transfers over a short period.",
+      "transfer_ids": [
+        3466332,
+        3479373,
+        3520750,
+        3533253,
+        3935353,
+        3978888,
+        4021168,
+        4029217,
+        4035400,
+        4048648,
+        4080593,
+        4121153,
+        4192278,
+        4207701,
+        4360019,
+        4543273,
+        4655847,
+        4880147,
+        4946251,
+        5025552,
+        5036614
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 85,
+  "innocent_case": "The accounts could be part of an enterprise with multiple regional subsidiaries or business units transacting frequently with each other for operational needs. The high-value and recurring flows might represent routine intercompany liquidity management or centralized treasury settlements. Without external context, distinguishing these patterns from standard commercial activity remains difficult.",
+  "missing_evidence": "Access to corporate beneficial ownership registries, business invoices, and direct correspondence records to verify the commercial rationale behind these intercompany transfers.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0119_811C597B0"
+    },
+    {
+      "tool": "partners",
+      "account": "0119_811C597B0"
+    }
+  ],
+  "tokens": 7270,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

@@ -1,0 +1,95 @@
+{
+  "likelihood": 85,
+  "verdict": "escalate",
+  "claims": [
+    {
+      "text": "Account 0215803_806CBBE20 sent a payment of 14546.79 US Dollars to account 011107_80171C720.",
+      "transfer_ids": [
+        3593846
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 011107_80171C720 sent two payments totaling 105866.0 Yuan to account 018200_803118000.",
+      "transfer_ids": [
+        3653226,
+        3653227
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 018200_803118000 sent two payments totaling 17462.76 US Dollars to account 002454_806E8ADD0.",
+      "transfer_ids": [
+        3992291,
+        3992292
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4077350,
+        4077351
+      ],
+      "text": "Account 002454_806E8ADD0 sent two payments totaling 1447904.55 Rubles to account 0217125_8073CD950.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4123521,
+        4123522
+      ],
+      "text": "Account 0217125_8073CD950 sent two payments totaling 15471.77 Euros back to account 0215803_806CBBE20.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 004600_806CBBDD0 sent a payment of 1784.91 Euros to account 0215803_806CBBE20.",
+      "transfer_ids": [
+        4518832
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The transaction pattern could potentially reflect complex international trade settlements, multi-currency currency exchange operations, or supply chain payments across different jurisdictions. Such business structures often involve multiple intermediary entities and currency conversions to handle international commerce.",
+  "missing_evidence": "Complete business registration documents, trade invoices, and verified commercial agreements for all participating accounts across different jurisdictions.",
+  "suspicious_case": "The multi-hop transfer chain converting funds across multiple currencies (US Dollars, Yuan, Rubles, and Euros) without apparent commercial rationale strongly resembles layering tactics used in trade-based money laundering. The funds return in part to the originating account structure through circular-like pathways involving multiple international currencies.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0215803_806CBBE20"
+    },
+    {
+      "tool": "partners",
+      "account": "0215803_806CBBE20"
+    },
+    {
+      "tool": "account_history",
+      "account": "011107_80171C720"
+    },
+    {
+      "tool": "account_history",
+      "account": "018200_803118000"
+    },
+    {
+      "tool": "account_history",
+      "account": "002454_806E8ADD0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0217125_8073CD950"
+    },
+    {
+      "tool": "account_history",
+      "account": "004600_806CBBDD0"
+    }
+  ],
+  "tokens": 20452,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 6
+}

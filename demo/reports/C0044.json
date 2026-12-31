@@ -1,0 +1,42 @@
+{
+  "innocent_case": "The pattern could reflect an international enterprise or merchant gathering funds from various US-based customers or accounts and consolidating them before executing multi-currency payouts to global suppliers or partners.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3955923,
+        4118496,
+        4249915,
+        4397237,
+        4455791,
+        4551789,
+        4567814,
+        4577068,
+        4652189,
+        4662087,
+        4670917,
+        4991043
+      ],
+      "text": "Account 029685_80F576BB0 received 30 transfers totaling 137295.56 US Dollars and sent 3 outgoing transfers in different currencies.",
+      "proven": false,
+      "check": "the number 30 doesn't match the cited transfers"
+    }
+  ],
+  "likelihood": 85,
+  "verdict": "escalate",
+  "missing_evidence": "Business ownership records, invoices, and communication logs explaining the large discrepancy between incoming US Dollar deposits and outgoing international currency payments.",
+  "suspicious_case": "The rapid aggregation of numerous incoming US Dollar transfers into a central account followed by massive outgoing multi-currency transfers strongly indicates layering behavior typical of money laundering funds movement.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "029685_80F576BB0"
+    },
+    {
+      "tool": "partners",
+      "account": "029685_80F576BB0"
+    }
+  ],
+  "tokens": 6555,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 0
+}

@@ -1,0 +1,47 @@
+{
+  "innocent_case": "The incoming transfers could represent legitimate customer payments or invoices collected from multiple clients over a short period. The receiving account regularly disburses funds to a small number of recurring partner accounts, consistent with standard operational expenses or supplier payouts.",
+  "suspicious_case": "The pattern shows multiple distinct accounts sending funds to a single central hub within a compressed timeframe, which can be indicative of structuring or layering funds before onward distribution. The rapid movement of money out of the central account to a fixed set of recipients further resembles an attempt to obscure the audit trail.",
+  "claims": [
+    {
+      "transfer_ids": [
+        4568894
+      ],
+      "text": "Account 019_8000AEDD0 received 27964.82 Australian Dollars from account 022_800176D40 via an ACH transfer.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 019_8000AEDD0 received 24385.46 Australian Dollars from account 001_8001275E0 via an ACH transfer.",
+      "transfer_ids": [
+        4667858
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 019_8000AEDD0 received 23914.83 Australian Dollars from account 011_800259050 via an ACH transfer.",
+      "transfer_ids": [
+        4984634
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Verification of business invoices, contracts, or communication between the transacting parties confirming the commercial purpose of the ACH payments.",
+  "verdict": "dismiss",
+  "likelihood": 35,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "019_8000AEDD0"
+    },
+    {
+      "tool": "partners",
+      "account": "019_8000AEDD0"
+    }
+  ],
+  "tokens": 4757,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

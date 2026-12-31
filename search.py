@@ -74,7 +74,7 @@ def main():
     reasons = why.explain(model, late, [found[i] for i in chosen], why.learn_facts(early, late))
     cases, answers, accounts = [], {}, set()
     for i, clues in zip(chosen, reasons):
-        rows, name = late.loc[found[i]["rows"]], f"R{i + 1:04d}"
+        rows, name = late.loc[found[i]["rows"]], f"C{i + 1:04d}"
         people = set(rows.src) | set(rows.dst)
         accounts |= people
         cases.append({"id": name, "kind": found[i]["kind"], "hub": found[i]["hub"],
@@ -90,7 +90,7 @@ def main():
     (out / "results.json").write_text(json.dumps(results, indent=2))
     # The answers live in their own file, so they can't reach the AI or the app by accident.
     (out / "answers_private.json").write_text(json.dumps(
-        {"ai_test": [f"R{int(i) + 1:04d}" for i in ai_test], "answers": answers}))
+        {"ai_test": [f"C{int(i) + 1:04d}" for i in ai_test], "answers": answers}))
     say(f"Saved {len(cases)} cases and {len(context):,} transfers to {out}/")
 
 

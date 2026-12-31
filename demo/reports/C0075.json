@@ -1,0 +1,80 @@
+{
+  "likelihood": 35,
+  "suspicious_case": "The rapid movement of funds across a chain of multiple accounts involving currency conversions suggests a deliberate layering pattern designed to obscure the audit trail. The sequence of transactions passing funds from 010_8003EBFF0 through 012_800063D30, 01502_80063B6D0, 01729_80087A9A0, and onward matches characteristics commonly associated with the layering stage of money laundering.",
+  "innocent_case": "The accounts involved engage in regular business operations including commercial transactions, supplier payments, and recurring financial exchanges across multiple currencies. Such layered transactional flows can easily represent corporate supply chain settlements, treasury management, or routine business cash flow routing. Ordinary commercial explanations fit the observed payment network as plausibly as illicit structuring.",
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "transfer_ids": [
+        4013163
+      ],
+      "text": "Account 010_8003EBFF0 sent 5093.39 Euro to account 012_800063D30 via ACH in transfer 4013163.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 012_800063D30 sent 5606.55 Euro to account 01502_80063B6D0 via ACH in transfer 4101362.",
+      "transfer_ids": [
+        4101362
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 01502_80063B6D0 sent 156.13 US Dollar and 6569.66 US Dollar to account 01729_80087A9A0 via ACH in transfers 4372508 and 4372509.",
+      "transfer_ids": [
+        4372508,
+        4372509
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 01729_80087A9A0 sent 5553.05 Euro to account 020_80032F6C0 via ACH in transfer 4421700.",
+      "transfer_ids": [
+        4421700
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 012_800063D30 sent 15730.69 Euro to account 012_80010D740 via ACH in transfer 5015850.",
+      "transfer_ids": [
+        5015850
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "External documentation, invoices, or customer correspondence confirming the business purpose of these transfers.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "012_800063D30"
+    },
+    {
+      "tool": "partners",
+      "account": "012_800063D30"
+    },
+    {
+      "tool": "account_history",
+      "account": "01502_80063B6D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "01729_80087A9A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "020_80032F6C0"
+    },
+    {
+      "tool": "account_history",
+      "account": "012_80010D740"
+    }
+  ],
+  "tokens": 17583,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 5
+}

@@ -1,0 +1,42 @@
+{
+  "innocent_case": "The account may be acting as a regional treasury or payout center for a multinational business distributing funds to various subsidiaries or vendors in their respective local currencies.",
+  "missing_evidence": "Business invoices, corporate ownership records, and counterparty identification details.",
+  "claims": [
+    {
+      "text": "Account 013862_8078765D0 sent twelve ACH transfers across multiple currencies and destinations over a short time window.",
+      "transfer_ids": [
+        4211239,
+        4463031,
+        4494403,
+        4546768,
+        4636671,
+        4739442,
+        4772018,
+        4804239,
+        4890461,
+        4983265,
+        4998563,
+        5022957
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 75,
+  "verdict": "escalate",
+  "suspicious_case": "The rapid dispersal of funds in multiple foreign currencies immediately following incoming deposits exhibits classic layering behavior typical of an illicit money laundering operation.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "013862_8078765D0"
+    },
+    {
+      "tool": "partners",
+      "account": "013862_8078765D0"
+    }
+  ],
+  "tokens": 9770,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

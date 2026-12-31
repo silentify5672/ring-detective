@@ -1,0 +1,62 @@
+{
+  "claims": [
+    {
+      "text": "001241_8040A5960 receives multiple regular deposits from 01362_801619BC0 and forwards funds via ACH.",
+      "transfer_ids": [
+        3346245,
+        3500151,
+        3505225,
+        3872652,
+        3881094,
+        4340057,
+        4343616,
+        5051432,
+        5053066
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3371501,
+        3372822,
+        3375777,
+        3775065,
+        4002505,
+        4021784,
+        4026923,
+        4028531,
+        4750475,
+        4753089,
+        4762947,
+        4783391
+      ],
+      "text": "0240971_80EEC7720 accumulates Swiss Francs from multiple sources before sending a large Ruble transfer.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "unsure",
+  "likelihood": 45,
+  "suspicious_case": "The rapid layering of funds across multiple accounts and currencies within short timeframes strongly resembles methods used to obscure the audit trail of illicit funds. The structure utilizes pass-through accounts that immediately transfer received funds onward, a classic indicator of money laundering activity.",
+  "missing_evidence": "Bank records identifying the underlying commercial agreements or business relationship between the transacting entities would clarify the purpose of these multi-currency transfers.",
+  "innocent_case": "The transactions could represent regular multi-currency business operations between corporate partners, involving routine ACH transfers, cheques, and credit card payments. The diverse flow of funds might reflect normal supply chain payments, client settlements, or multi-currency account management.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "001241_8040A5960"
+    },
+    {
+      "tool": "partners",
+      "account": "001241_8040A5960"
+    },
+    {
+      "tool": "account_history",
+      "account": "0240971_80EEC7720"
+    }
+  ],
+  "tokens": 8418,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

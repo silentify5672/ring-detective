@@ -1,0 +1,49 @@
+{
+  "innocent_case": "The accounts could be conducting international business transactions involving currency conversion and settlement between trading partners. The multi-currency flows might reflect legitimate trade payments, supplier invoicing, or cross-border commercial operations. Normal business activities routinely involve receiving funds in one currency and dispersing payments in another.",
+  "missing_evidence": "Commercial invoices, trade contracts, or verified business ownership documentation confirming the nature of the cross-border transactions.",
+  "verdict": "escalate",
+  "likelihood": 35,
+  "claims": [
+    {
+      "transfer_ids": [
+        3315401
+      ],
+      "text": "Account 028255_804D7E820 received 795290.07 Rupee via ACH in transfer 3315401 and passed it on to 0212789_805CA3750.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3315401,
+        3445313,
+        3445314
+      ],
+      "text": "Account 0212789_805CA3750 received 795290.07 Rupee and sent 947.87 US Dollar and 10828.52 US Dollar via ACH to 0214615_80E9CE540 in transfers 3445313 and 3445314.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The rapid movement of funds across multiple accounts involving different currencies suggests potential layering to obscure the audit trail. The flow from 0117143_806ABE0A0 through 028255_804D7E820 and 0212789_805CA3750 to 0214615_80E9CE540 fits classic typology patterns designed to distance funds from their origin. Such structured routing without clear commercial context raises significant anti-money laundering concerns.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0212789_805CA3750"
+    },
+    {
+      "tool": "account_history",
+      "account": "028255_804D7E820"
+    },
+    {
+      "tool": "account_history",
+      "account": "0214615_80E9CE540"
+    },
+    {
+      "tool": "account_history",
+      "account": "0117143_806ABE0A0"
+    }
+  ],
+  "tokens": 6187,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

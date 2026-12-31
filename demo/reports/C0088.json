@@ -1,0 +1,47 @@
+{
+  "suspicious_case": "Account 0243897_81023CDC0 acts as an intermediary receiving funds in one currency and forwarding a portion in another currency, which resembles layering behavior. The cross-currency nature and quick pass-through of funds could be an attempt to obscure the audit trail of illicit funds. This structure warrants closer scrutiny to rule out money laundering.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3425794
+      ],
+      "text": "012381_800FB5AB0 sent 38067.17 Shekels to 0243897_81023CDC0 via ACH transfer 3425794.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "0243897_81023CDC0 sent 10967.41 US Dollars to 003242_807A65360 via ACH transfer 4504077.",
+      "transfer_ids": [
+        4504077
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Additional context regarding the business relationship between the account holders and documentation of the underlying trade or service agreements.",
+  "innocent_case": "Account 012381_800FB5AB0 may be engaging in legitimate multi-currency commercial operations or supplier payments involving international partners. The transactions could represent standard business overhead, inventory purchases, or currency exchange activities. Without further evidence of illicit intent, these transfers fit ordinary commercial patterns.",
+  "likelihood": 30,
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0243897_81023CDC0"
+    },
+    {
+      "tool": "account_history",
+      "account": "012381_800FB5AB0"
+    },
+    {
+      "tool": "account_history",
+      "account": "003242_807A65360"
+    },
+    {
+      "tool": "partners",
+      "account": "012381_800FB5AB0"
+    }
+  ],
+  "tokens": 6680,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

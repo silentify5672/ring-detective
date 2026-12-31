@@ -4,7 +4,7 @@ Saved results, so you can open the app without downloading the full dataset.
 
 - `cases.json`: the 100 rings our search ranked highest
 - `transfers.csv`: all payments in the test days that involve those accounts
-- `reports/`: AI reports for 99 of the cases, written by Gemini 3.5 Flash-Lite
+- `reports/`: AI reports for the cases, written by Gemini 3.5 Flash-Lite
 - `replay.json` and `results.json`: scores from `replay.py` and `search.py`
 
 **Where it comes from:** IBM's synthetic [AML-Data](https://github.com/IBM/AML-Data) (HI-Small). No real people or accounts are in it.

@@ -1,0 +1,74 @@
+{
+  "missing_evidence": "Business invoices, counterparty identification, and direct communication records explaining the business purpose of the multi-currency transfers.",
+  "likelihood": 25,
+  "suspicious_case": "The flow of funds through multiple intermediary accounts in different currencies resembles a layering structure designed to obscure the original source of funds. The rapid movement of funds into 008823_8079C0A30 suggests an orchestrated consolidation pattern typical of money laundering networks.",
+  "verdict": "dismiss",
+  "innocent_case": "The transactions may represent routine commercial activity, such as suppliers receiving payments for goods and services or normal aggregator distribution. Multi-currency inflows and outflows are typical of international business operations and platform marketplaces.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3496270,
+        3506426,
+        3551087
+      ],
+      "text": "The account 027241_803BEF990 sent payments of 13596.59 Euro, 5939.16 Euro, and 14231.37 US Dollar to three different accounts.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "The account 008823_8079C0A30 received six transfers from ring participants totaling 43268.33 Euro.",
+      "transfer_ids": [
+        3595199,
+        3847362,
+        3917156,
+        3933718,
+        3941567,
+        3982103
+      ],
+      "proven": false,
+      "check": "the number 43268.33 doesn't match the cited transfers"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "008823_8079C0A30"
+    },
+    {
+      "tool": "account_history",
+      "account": "027241_803BEF990"
+    },
+    {
+      "tool": "account_history",
+      "account": "016871_810FB4D10"
+    },
+    {
+      "tool": "account_history",
+      "account": "0234032_812989E20"
+    },
+    {
+      "tool": "account_history",
+      "account": "01292_806CAE6D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0027755_80AD960E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0018324_80D2DC7D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0024941_809176AF0"
+    },
+    {
+      "tool": "partners",
+      "account": "008823_8079C0A30"
+    }
+  ],
+  "tokens": 9247,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

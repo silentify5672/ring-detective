@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        3892935,
+        3981770,
+        4051288,
+        4068365,
+        4091121,
+        4419439,
+        4671344,
+        4693793,
+        5035473
+      ],
+      "text": "Account 014325_801A21E40 received nine ACH transfers totaling 72898.33 US Dollars from nine distinct source accounts over a period of approximately sixty-three hours.",
+      "proven": false,
+      "check": "the number 72898.33 doesn't match the cited transfers"
+    }
+  ],
+  "likelihood": 35,
+  "suspicious_case": "The collection of multiple disparate ACH transfers into a single focal account followed by outgoing distributions resembles a layering or structuring cycle designed to obscure fund origins. The concentrated inbound activity may represent coordinated placement of funds before onward transfer.",
+  "innocent_case": "The central account may be operating as a regional aggregator for routine business collections or marketplace merchant payouts arriving via ACH. The timing and amounts align with regular commercial settlement processing from various participating entities.",
+  "missing_evidence": "Verification of underlying commercial invoices and direct confirmation of business relationships between the sender accounts and the central entity.",
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "014325_801A21E40"
+    },
+    {
+      "tool": "partners",
+      "account": "014325_801A21E40"
+    }
+  ],
+  "tokens": 8676,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 0
+}

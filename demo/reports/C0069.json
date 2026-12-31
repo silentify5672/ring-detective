@@ -1,0 +1,67 @@
+{
+  "innocent_case": "The accounts show regular operational activity with multiple payment types like cheques and credit cards, which is consistent with normal commercial business transactions and supplier payments. The timing and amounts across the network may reflect routine treasury management or multi-currency settlements between related entities. Therefore, an ordinary explanation fits the payments at least as well as suspicious activity.",
+  "likelihood": 35,
+  "verdict": "dismiss",
+  "missing_evidence": "Counterparty invoices, business registration documents, and beneficial ownership details would definitively clarify the economic purpose of these transfers.",
+  "suspicious_case": "The sequence of transfers involves rapid movement of funds across multiple accounts and currency conversion from Mexican Peso to Euro within a short timeframe. Such layering patterns can be indicative of attempts to obscure the audit trail of funds between origin and destination. Consequently, a person should spend time investigating this ring further.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3271525
+      ],
+      "text": "Account 023_800283390 transferred 338827.02 Mexican Peso via ACH to account 028_8000B4150.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3282323
+      ],
+      "text": "Account 028_8000B4150 transferred 14090.57 Euro via ACH to account 020_800061E50.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3346888
+      ],
+      "text": "Account 020_800061E50 transferred 13673.72 Euro via ACH to account 022_8001A6870.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 022_8001A6870 transferred 13055.23 Euro via ACH to account 022_8001AF3D0.",
+      "transfer_ids": [
+        3575305
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "028_8000B4150"
+    },
+    {
+      "tool": "account_history",
+      "account": "020_800061E50"
+    },
+    {
+      "tool": "account_history",
+      "account": "022_8001A6870"
+    },
+    {
+      "tool": "account_history",
+      "account": "023_800283390"
+    },
+    {
+      "tool": "account_history",
+      "account": "022_8001AF3D0"
+    }
+  ],
+  "tokens": 17651,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 4
+}

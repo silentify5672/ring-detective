@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "text": "Account 0210261_803B8BFC0 received multiple large ACH transfers in Japanese Yen totaling over 24 million across 22 incoming transactions.",
+      "transfer_ids": [
+        4250810,
+        4459831,
+        4579612,
+        4628855,
+        4897410,
+        4943768,
+        4979541,
+        4979542,
+        5010879,
+        5010880
+      ],
+      "proven": false,
+      "check": "the number 24 million doesn't match the cited transfers"
+    },
+    {
+      "transfer_ids": [
+        3361634,
+        3362907,
+        3365181,
+        3368509,
+        4317900,
+        4320497,
+        4321757
+      ],
+      "text": "Account 0210261_803B8BFC0 subsequently forwarded massive sums in Yen totaling over 331 million out to accounts such as 029467_803DC7420 and 0010813_80462D300.",
+      "proven": false,
+      "check": "the number 331 million doesn't match the cited transfers"
+    }
+  ],
+  "missing_evidence": "Invoices, business contracts, or direct correspondence explaining the specific commercial purpose and ownership structure behind these cross-border multi-currency transfers.",
+  "suspicious_case": "The rapid funneling of funds from multiple distinct intermediary accounts into 0210261_803B8BFC0 followed by immediate large-scale outflows strongly resembles layering behavior designed to obfuscate the original source of funds. The use of various source currencies converted or routed into high-value Yen transactions further matches typology patterns typical of international money laundering rings.",
+  "innocent_case": "The activity could represent normal corporate treasury operations, liquidity pooling, or multi-currency clearing where a central account consolidates regional funds before routing them to international suppliers or investment vehicles. Alternatively, it might reflect international trade settlements involving subsidiary entities passing funds up to a regional headquarters. However, the exact business rationale and underlying trade documents are not visible.",
+  "verdict": "escalate",
+  "likelihood": 85,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0210261_803B8BFC0"
+    },
+    {
+      "tool": "partners",
+      "account": "0210261_803B8BFC0"
+    }
+  ],
+  "tokens": 7637,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 0
+}

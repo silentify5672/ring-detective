@@ -259,6 +259,18 @@ def how_to_read(ring, names):
     return "Read it from left to right, starting with Account A." if right else "Read it from left to right. The money ends up in Account A."
 
 
+def wrong_total(claim, transfers):
+    """Say what the AI got wrong, when it added up payments in one currency badly. Otherwise None."""
+    said = re.search(r"the number ([\d,.]+) doesn't match", claim.get("check", ""))
+    cited = transfers[transfers.id.isin(claim.get("transfer_ids", []))]
+    if claim["proven"] or not said or "total" not in claim["text"].lower() or not len(cited) or cited.currency.nunique() > 1:
+        return None
+    said, really = float(said[1].replace(",", "")), float(cited.amount.sum())
+    if abs(said - really) < 0.01 * really:
+        return None
+    return f"The AI said some payments came to {said:,.2f} {cited.currency.iloc[0]}. They really add up to {really:,.2f}."
+
+
 def latest(ring, names, until):
     """The last payment before a moment, as a sentence."""
     t = ring[ring.time < until]

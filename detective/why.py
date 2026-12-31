@@ -14,7 +14,9 @@ GROUPS = {"type": ["format"], "amount": ["amount"], "pair": ["same_pair"],
                      "src_same_type_transfers", "src_same_type_partners", "src_same_type_amount"],
           "receiver": ["dst_all_transfers", "dst_all_partners", "dst_all_amount",
                        "dst_same_type_transfers", "dst_same_type_partners", "dst_same_type_amount"],
-          "flow": ["src_receives_transfers", "src_receives_partners", "dst_sends_transfers", "dst_sends_partners"]}
+          "flow": ["src_receives_transfers", "src_receives_partners", "dst_sends_transfers", "dst_sends_partners",
+                   "src_balance", "dst_balance"],
+          "speed": ["since_last_sent", "until_next_received", "since_received", "until_sent_on"]}
 SAMPLE = 100       # ordinary payments to swap in
 WORTH_SAYING = 0.05
 
@@ -61,6 +63,11 @@ def sentence(name, ring, x, facts):
         if size > 0.6:
             return f"The accounts {'sending' if name == 'sender' else 'receiving'} the money usually deal in large amounts this way."
         return None
+    if name == "speed":
+        received, sent = ring.groupby(ring.dst.astype(str)).time.min(), ring.groupby(ring.src.astype(str)).time.max()
+        both = received.index.intersection(sent.index)
+        quick = int(((sent[both] - received[both]).dt.total_seconds().between(1, 86400)).sum())
+        return f"{quick} of its accounts sent money on within a day of receiving some." if quick > 1 else None
     if name == "flow":
         both = set(ring.src.astype(str)) & set(ring.dst.astype(str))
         return f"{len(both)} of its accounts received money and then sent money on." if len(both) > 1 else None

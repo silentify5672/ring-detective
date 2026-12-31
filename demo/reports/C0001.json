@@ -1,0 +1,40 @@
+{
+  "innocent_case": "The pattern could represent ordinary business distributions or supplier payments routed through a central hub account. Multiple legitimate commercial transactions often occur in dense clusters without illicit intent.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3461635,
+        3492680,
+        3516256,
+        3566461,
+        3576006,
+        3599469,
+        3633815,
+        3720346,
+        3747001,
+        3909328
+      ],
+      "text": "Account 005836_80DEE3B40 disperses funds outward to multiple accounts in rapid succession via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Communication records and corporate invoices explaining the business purpose of these transfers.",
+  "likelihood": 45,
+  "suspicious_case": "The central account concentrates funds from diverse sources and rapidly fans them out or collects them in layers, which is a classic typology of money laundering. The high volume and multi-currency transactions are designed to obscure the audit trail.",
+  "verdict": "unsure",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0015085_81121FAB0"
+    },
+    {
+      "tool": "partners",
+      "account": "0015085_81121FAB0"
+    }
+  ],
+  "tokens": 7634,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

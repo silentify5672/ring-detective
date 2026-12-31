@@ -1,0 +1,45 @@
+{
+  "likelihood": 85,
+  "claims": [
+    {
+      "text": "Account 0139793_80EB1AA20 received a massive payment of 18932676.59 Swiss Francs from 011056_80157E940.",
+      "transfer_ids": [
+        3403738
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3282325,
+        3319529,
+        3428307,
+        3495258,
+        3591605,
+        3598490,
+        3906374
+      ],
+      "text": "Account 0139793_80EB1AA20 received multiple smaller inbound ACH transfers in Swiss Francs from several accounts such as 0213737_804FE2220, 020_801DD1C70, 006129_80349D400, 019477_80750D550, 0120193_810241490, 029_80D578C50, and 0149345_8123962F0.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The recipient account could be consolidating revenue from multiple business partners, subsidiaries, or investors into a central operating account. The vast disparity in amounts might simply reflect varying transaction sizes from routine commercial operations and major corporate capital injections.",
+  "missing_evidence": "Verification of underlying commercial invoices or corporate partnership agreements for the large transfer.",
+  "suspicious_case": "The sudden influx of numerous small or moderate ACH payments culminating in one exceptionally large transfer to a central aggregator strongly resembles layering tactics used in money laundering. The extreme outlier amount suggests an attempt to inject illicit capital disguised among normal business volumes.",
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0139793_80EB1AA20"
+    },
+    {
+      "tool": "partners",
+      "account": "0139793_80EB1AA20"
+    }
+  ],
+  "tokens": 4735,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

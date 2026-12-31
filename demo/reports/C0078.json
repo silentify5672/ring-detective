@@ -1,0 +1,67 @@
+{
+  "missing_evidence": "Invoices, business registry documents, and direct communication records explaining the commercial purpose of these specific cross-currency and multi-account transfers.",
+  "suspicious_case": "The rapid sequential layering of funds across multiple accounts and currencies within a short timeframe strongly indicates structured money laundering activity designed to obscure the audit trail. The layering pattern obscures the ultimate source and beneficial ownership of the funds through intermediate transit accounts.",
+  "claims": [
+    {
+      "transfer_ids": [
+        4771172
+      ],
+      "text": "Account 022_8078DC6E0 transferred 6058.07 US Dollars to 017222_8041EDC70 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 017222_8041EDC70 transferred 5169.17 Euro to 0010709_80692A790 via ACH.",
+      "transfer_ids": [
+        4807337
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4908100
+      ],
+      "text": "Account 0010709_80692A790 transferred 5840.05 US Dollars to 018819_805B9B260 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 018819_805B9B260 transferred 5372.23 US Dollars to 01665_8005A25A0 via ACH.",
+      "transfer_ids": [
+        5030125
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The transfers could represent ordinary business-to-business transactions, supplier payments, or regular commercial settlements between operational accounts. The movement of funds through multiple intermediaries aligns with normal supply chain invoicing and payment routing across different entities.",
+  "verdict": "dismiss",
+  "likelihood": 25,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "017222_8041EDC70"
+    },
+    {
+      "tool": "account_history",
+      "account": "0010709_80692A790"
+    },
+    {
+      "tool": "account_history",
+      "account": "018819_805B9B260"
+    },
+    {
+      "tool": "account_history",
+      "account": "022_8078DC6E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "01665_8005A25A0"
+    }
+  ],
+  "tokens": 6482,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 4
+}

@@ -1,0 +1,47 @@
+{
+  "verdict": "escalate",
+  "suspicious_case": "The rapid accumulation of tens of millions of Euros from multiple disparate accounts followed by large outgoing transfers resembles a layering or fund-concentration scheme designed to obscure the original source of capital. The massive discrepancy between inbound and outbound volumes in the same currency raises concerns about illicit financial flows moving through an intermediary account.",
+  "innocent_case": "The central account may be acting as a corporate treasury or aggregator consolidating funds from multiple subsidiaries or operational partners before disbursing payments for major investments, supplier invoices, or operational expenses. The variety of incoming and outgoing counterparties is consistent with normal commercial aggregation and distribution patterns.",
+  "likelihood": 65,
+  "missing_evidence": "Business documentation, invoices, or contracts explaining the underlying commercial purpose for the large Euro transfers between 021749_801F05EF0 and its counterparties.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3315069,
+        3496950,
+        3875893,
+        3888615,
+        3945752,
+        4284288,
+        4515972
+      ],
+      "text": "Account 021749_801F05EF0 received seven incoming Euro ACH transfers totaling 63023807.15 Euro from seven different source accounts.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 021749_801F05EF0 sent three outgoing transfers in Euro and US Dollar totaling 9672518.59 Euro and 12104.04 US Dollar to three destination accounts.",
+      "transfer_ids": [
+        4587155,
+        4745570,
+        4981048
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "021749_801F05EF0"
+    },
+    {
+      "tool": "partners",
+      "account": "021749_801F05EF0"
+    }
+  ],
+  "tokens": 7529,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

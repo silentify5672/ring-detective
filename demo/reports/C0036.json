@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        3562204
+      ],
+      "text": "Account 00513_8027C1CE0 received 12020.12 US Dollars from account 0113060_805AD2D20 in transfer 3562204.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3895795
+      ],
+      "text": "Account 00513_8027C1CE0 sent 20715.45 US Dollars to account 001457_8027C1C40 in transfer 3895795.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 00513_8027C1CE0 sent 1150427.42 Yen to account 0111312_8046CBEE0 in transfer 3900523.",
+      "transfer_ids": [
+        3900523
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "missing_evidence": "Detailed business invoices and communications between the account holders confirming commercial intent.",
+  "innocent_case": "These accounts engage in international trade and currency exchanges as part of ordinary commercial operations. The transactions reflect legitimate cross-border payments between business partners and suppliers.",
+  "likelihood": 25,
+  "suspicious_case": "The pattern of multi-currency routing through intermediary accounts matches typical layering techniques used in money laundering to obscure the audit trail. Funds are rapidly moved across different jurisdictions and currencies without apparent economic rationale.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "00513_8027C1CE0"
+    },
+    {
+      "tool": "partners",
+      "account": "00513_8027C1CE0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0012_80BEC8340"
+    },
+    {
+      "tool": "account_history",
+      "account": "0113060_805AD2D20"
+    },
+    {
+      "tool": "account_history",
+      "account": "0111312_8046CBEE0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0233168_80C11E710"
+    }
+  ],
+  "tokens": 9988,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

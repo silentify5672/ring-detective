@@ -1,0 +1,36 @@
+{
+  "missing_evidence": "Complete KYC records, counterparty business registries, and internal communications regarding the purpose of these specific wire and ACH transfers.",
+  "suspicious_case": "The routing of funds through intermediary accounts with multiple currency conversions and rapid pass-through behavior fits typical layering typologies designed to obscure audit trails. The quick movement of funds between distinct entities without clear commercial rationale points toward potential illicit integration.",
+  "likelihood": 45,
+  "verdict": "escalate",
+  "claims": [
+    {
+      "transfer_ids": [
+        3392233,
+        3460680
+      ],
+      "text": "Account 016224_8052D0490 sent 10044.53 Euro via ACH to account 028627_805565C40 and received 10162.68 US Dollars via ACH from account 0010232_808FADF50.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts engage in regular recurring commercial transactions or supplier payments where funds flow between operational accounts as part of normal business activities. The transaction patterns resemble payroll disbursements, vendor settlements, or standard merchant operations rather than illicit structuring.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "016224_8052D0490"
+    },
+    {
+      "tool": "account_history",
+      "account": "0010232_808FADF50"
+    },
+    {
+      "tool": "account_history",
+      "account": "028627_805565C40"
+    }
+  ],
+  "tokens": 5822,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

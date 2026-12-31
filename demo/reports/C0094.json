@@ -1,0 +1,52 @@
+{
+  "verdict": "escalate",
+  "innocent_case": "The transactions could represent legitimate international trade or currency exchange, where funds received in one currency are converted and forwarded to settle foreign obligations or supplier invoices. 008_8095C19A0 and 011904_8084903D0 might be engaged in regular multi-currency business operations across North America and Eastern Europe.",
+  "suspicious_case": "The rapid conversion of funds from US Dollars into unusually large Ruble amounts moving through a layering account strongly indicates structuring and layering behavior typical of money laundering. The sudden jump in transaction value and change in currency profile suggest an attempt to obscure the original source of funds.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3973097
+      ],
+      "text": "Account 008_8095C19A0 sent funds to Account 011904_8084903D0 via ACH transfer.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4644686,
+        4644687
+      ],
+      "text": "Account 011904_8084903D0 sent large Ruble amounts to Account 0016678_80615B420 via simultaneous ACH transfers.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Detailed business contracts, invoices, and correspondence between the account holders explaining the cross-border currency flows.",
+  "likelihood": 85,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "011904_8084903D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0016678_80615B420"
+    },
+    {
+      "tool": "account_history",
+      "account": "008_8095C19A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0016678_80615B420"
+    },
+    {
+      "tool": "account_history",
+      "account": "008_8095C19A0"
+    }
+  ],
+  "tokens": 5643,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

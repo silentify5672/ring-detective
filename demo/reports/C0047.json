@@ -1,0 +1,85 @@
+{
+  "suspicious_case": "The rapid movement of large sums through intermediary accounts within hours strongly resembles layering techniques used in money laundering to obscure the origin of funds. The abrupt redirection of funds across multiple currency types and accounts without clear commercial rationale points to suspicious structuring.",
+  "verdict": "escalate",
+  "likelihood": 85,
+  "claims": [
+    {
+      "transfer_ids": [
+        3382788,
+        3553065,
+        3681649,
+        3964219,
+        4029511
+      ],
+      "text": "Account 001267_8030004E0 sent five transfers totaling over 10 million US dollars, one Euro amount, and one Ruble amount across multiple accounts.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0218050_810B68D50 received funds from 001267_8030004E0 and split them into two US dollar transfers sent to 0222664_80D7EC5F0.",
+      "transfer_ids": [
+        3553065,
+        3854292,
+        3854293
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The layering pattern could represent ordinary international business operations, such as a multinational corporation distributing funds or paying suppliers across different subsidiaries and currencies. The multi-currency transactions and automated ACH transfers fit standard corporate treasury management and supplier payment processing.",
+  "missing_evidence": "Complete business documentation, beneficial ownership records, and commercial justifications for the large inter-company or cross-border transfers.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "001267_8030004E0"
+    },
+    {
+      "tool": "partners",
+      "account": "001267_8030004E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0222664_80D7EC5F0"
+    },
+    {
+      "tool": "partners",
+      "account": "0222664_80D7EC5F0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0218050_810B68D50"
+    },
+    {
+      "tool": "partners",
+      "account": "0218050_810B68D50"
+    },
+    {
+      "tool": "account_history",
+      "account": "0048211_811C42F00"
+    },
+    {
+      "tool": "partners",
+      "account": "0048211_811C42F00"
+    },
+    {
+      "tool": "account_history",
+      "account": "0016927_806B5E250"
+    },
+    {
+      "tool": "partners",
+      "account": "0016927_806B5E250"
+    },
+    {
+      "tool": "account_history",
+      "account": "029685_808A00B60"
+    },
+    {
+      "tool": "partners",
+      "account": "029685_808A00B60"
+    }
+  ],
+  "tokens": 25618,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

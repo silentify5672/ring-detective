@@ -1,0 +1,65 @@
+{
+  "suspicious_case": "The multi-hop routing of funds across different foreign currencies and disparate accounts strongly suggests layering, a common technique to obscure the audit trail of illicit funds. The rapid sequential movement through multiple jurisdictions and currency denominations matches known money laundering typologies.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3643295,
+        3789069,
+        3911306,
+        3941569,
+        3996971,
+        4530478,
+        4711079,
+        4932395
+      ],
+      "text": "Transfers flow sequentially through multiple intermediate accounts across different currencies including US Dollars, Rupees, Rubles, and Mexican Pesos.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "The pattern exhibits layering characteristics where accounts rapidly pass funds onward in various formats.",
+      "transfer_ids": [
+        3643295,
+        3789069,
+        3911306,
+        3941569,
+        3996971,
+        4530478,
+        4711079,
+        4932395
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 75,
+  "innocent_case": "The transfers could represent regular international commercial transactions, supplier payments, or currency conversions between businesses operating globally. Multi-currency chains often occur in legitimate trade finance or multinational supply chain settlements.",
+  "missing_evidence": "Bank KYC records, commercial invoices, and ultimate beneficial ownership details for the participating accounts.",
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0024032_80C90D1D0"
+    },
+    {
+      "tool": "partners",
+      "account": "0024032_80C90D1D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0014387_808718090"
+    },
+    {
+      "tool": "account_history",
+      "account": "0233168_80C90D130"
+    },
+    {
+      "tool": "account_history",
+      "account": "0040064_80EE582B0"
+    }
+  ],
+  "tokens": 17542,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

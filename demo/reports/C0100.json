@@ -1,0 +1,63 @@
+{
+  "suspicious_case": "The rapid movement and round-tripping of substantial sums between 0210319_803E75780 and 0110057_803E75560 strongly suggest layering activity designed to obscure the original source of funds. The routing of multiple disparate currency transfers into a terminal collection account like 001412_8051E3B20 exhibits classic typologies of money laundering rings. Such behavior lacks a clear commercial rationale and points toward deliberate obfuscation of financial trails.",
+  "missing_evidence": "Complete business invoices, beneficial ownership records, and explanations for the circular fund flows between 0210319_803E75780 and 0110057_803E75560 would settle the investigation.",
+  "claims": [
+    {
+      "transfer_ids": [
+        4011714
+      ],
+      "text": "Account 0210319_803E75780 sent a transfer of 456,720.28 Yen to account 0110057_803E75560 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0110057_803E75560 sent a transfer of 959,458.20 Yen back to account 0210319_803E75780 via ACH.",
+      "transfer_ids": [
+        5057372
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 013057_801564480 sent a transfer of 11,136.67 US Dollars to account 001412_8051E3B20 via ACH.",
+      "transfer_ids": [
+        4749656
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4973674
+      ],
+      "text": "Account 0210319_803E75780 sent a transfer of 3,298.25 US Dollars to account 001412_8051E3B20 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts could be engaging in legitimate multi-currency business operations, routine international trade settlements, or merchant payouts across different jurisdictions. The recurring nature of payments between certain accounts mirrors regular supplier invoices, subscription billing, or vendor management arrangements. Furthermore, the use of diverse payment methods like ACH, cheques, and credit cards aligns with standard corporate treasury workflows.",
+  "likelihood": 75,
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0210319_803E75780"
+    },
+    {
+      "tool": "account_history",
+      "account": "0110057_803E75560"
+    },
+    {
+      "tool": "account_history",
+      "account": "001412_8051E3B20"
+    },
+    {
+      "tool": "account_history",
+      "account": "013057_801564480"
+    }
+  ],
+  "tokens": 7059,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 4
+}

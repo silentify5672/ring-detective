@@ -12,6 +12,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 
 LINK_ABOVE = 0.03    # only transfers scoring above this can be part of a ring
 MAX_TRANSFERS = 100  # bigger rings are too much for a person to review
+MODELS = 4           # several models vote, so one unlucky one matters less
 
 
 def describe(df):
@@ -45,14 +46,54 @@ def describe(df):
     out["hour"] = df.time.dt.hour.to_numpy()
     bank = lambda s: s.astype(str).str.split("_").str[0].to_numpy()
     out["same_bank"] = bank(df.src) == bank(df.dst)
-    return out.astype("float32")
+    return pd.concat([out, movement(df)], axis=1).astype("float32")
+
+
+def movement(df):
+    """How money flows through each account: what comes in against what goes out, and how fast."""
+    p = pd.DataFrame({"src": df.src.astype(str).to_numpy(), "dst": df.dst.astype(str).to_numpy(),
+                      "format": df.format.cat.codes.to_numpy(), "currency": df.currency.cat.codes.to_numpy(),
+                      "amount": df.amount.to_numpy(),
+                      "hours": (df.time - pd.Timestamp(0)).dt.total_seconds().to_numpy() / 3600})
+    out = pd.DataFrame(index=p.index)
+    came_in, went_out = p.groupby(["dst", "currency"]).amount.sum(), p.groupby(["src", "currency"]).amount.sum()
+    for side in ("src", "dst"):
+        key = pd.MultiIndex.from_arrays([p[side], p.currency])
+        total = lambda table: np.log1p(table.reindex(key).fillna(0).to_numpy())
+        out[f"{side}_balance"] = total(came_in) - total(went_out)  # near 0: whatever comes in goes out
+        out[f"{side}_currencies"] = p.groupby(side).currency.transform("nunique")
+        out[f"{side}_formats"] = p.groupby(side).format.transform("nunique")
+    p = p.sort_values("hours", kind="stable")
+    out["since_last_sent"] = p.groupby(["src", "format"]).hours.diff()
+    out["until_next_received"] = -p.groupby(["dst", "format"]).hours.diff(-1)
+    # Hours since the sender last received money this way, and until the receiver next sends some on.
+    rows = p.reset_index(names="row")
+    for name, account, other, direction in (("since_received", "src", "dst", "backward"),
+                                            ("until_sent_on", "dst", "src", "forward")):
+        events = rows[["hours", other, "format"]].rename(columns={other: account}).assign(event=rows.hours)
+        near = pd.merge_asof(rows[["row", "hours", account, "format"]], events, on="hours", by=[account, "format"],
+                             direction=direction, allow_exact_matches=False)
+        out.loc[near.row, name] = (near.event - near.hours).abs().to_numpy()
+    out["same_amount"] = p.groupby(["amount", "currency"]).amount.transform("size")
+    return out
+
+
+class Vote:
+    """Several models trained slightly differently. The score is their average."""
+
+    def fit(self, x, y):
+        self.models = [HistGradientBoostingClassifier(max_iter=400, learning_rate=0.03, max_leaf_nodes=31, min_samples_leaf=50,
+                                                      l2_regularization=1.0, max_features=0.5, random_state=i).fit(x, y)
+                       for i in range(MODELS)]
+        return self
+
+    def predict_proba(self, x):
+        return np.mean([m.predict_proba(x) for m in self.models], axis=0)
 
 
 def train(parts):
     """Learn from one or more periods. Each is described separately, then stacked."""
-    model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=31,
-                                           min_samples_leaf=50, l2_regularization=1.0, random_state=0)
-    return model.fit(pd.concat([describe(p) for p in parts]), pd.concat([p.label for p in parts]))
+    return Vote().fit(pd.concat([describe(p) for p in parts]), pd.concat([p.label for p in parts]))
 
 
 def shape(t):

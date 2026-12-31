@@ -1,0 +1,38 @@
+{
+  "likelihood": 25,
+  "innocent_account_ids": [],
+  "innocent_case": "The many-to-one aggregation of funds into 0019888_8079DDC30 closely matches typical marketplace or platform collection operations, where multiple buyers or regional accounts remit payments to a central merchant account. The wide variety of transaction volumes and the business activity profiles of the sending accounts suggest legitimate commercial revenue collection rather than a suspicious laundering pattern.",
+  "missing_evidence": "Invoices or order forms confirming the business transactions between the sending accounts and 0019888_8079DDC30.",
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "transfer_ids": [
+        4118171,
+        4501921,
+        4518181,
+        4944988,
+        4956006,
+        4984358,
+        5015275
+      ],
+      "text": "Account 0019888_8079DDC30 received seven ACH transfers totaling seventy-four thousand five hundred sixty-seven dollars and sixty-seven cents over roughly forty-five hours.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "suspicious_case": "The concentration of multiple incoming ACH transfers into a single collecting account over a compressed timeframe could indicate the layer where dispersed funds are consolidated into one central repository. Without clear commercial documentation, this rapid funneling pattern might obscure the ultimate origin of the funds.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0019888_8079DDC30"
+    },
+    {
+      "tool": "partners",
+      "account": "0019888_8079DDC30"
+    }
+  ],
+  "tokens": 5987,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

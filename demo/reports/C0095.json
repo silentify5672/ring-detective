@@ -1,0 +1,43 @@
+{
+  "likelihood": 75,
+  "suspicious_case": "The structured movement of funds in a closed loop involving multiple currency conversions and disproportionate incoming versus outgoing volumes strongly suggests a layering scheme designed to obscure the audit trail. The rapid cycling of funds among these specific accounts matches patterns commonly observed in money laundering typologies.",
+  "claims": [
+    {
+      "text": "0123288_80C3B54A0 receives large amounts from 001412_800D6E7E0 and passes a fraction of funds via 02843_80FBDD530, 0239453_80E57ABE0, and 025637_808FC9C70 in a closed loop.",
+      "transfer_ids": [
+        3336574,
+        3399542,
+        3424226,
+        4020222,
+        5064147
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts may be handling normal multi-currency business operations or vendor payments where funds are regularly routed through partner entities. The transaction amounts and timing could align with standard international commercial settlements and operational liquidity management.",
+  "verdict": "escalate",
+  "missing_evidence": "Comprehensive business registry documents, invoices, and direct communication records explaining the purpose of these specific multi-currency transfers between the entities.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0123288_80C3B54A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "02843_80FBDD530"
+    },
+    {
+      "tool": "account_history",
+      "account": "0239453_80E57ABE0"
+    },
+    {
+      "tool": "account_history",
+      "account": "025637_808FC9C70"
+    }
+  ],
+  "tokens": 8478,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

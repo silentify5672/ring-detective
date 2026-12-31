@@ -1,0 +1,72 @@
+{
+  "innocent_case": "The transactions may represent legitimate multi-currency business operations, supply chain payments, or international trade settlements between trading partners. The flow of funds through various accounts could reflect routine commercial invoicing and treasury management across different jurisdictions.",
+  "suspicious_case": "The rapid movement of funds across multiple accounts involving currency conversions (Yuan, US Dollars, and Rupees) matches patterns typical of layering in money laundering. Accounts act as conduits, passing funds through sequential hops to obscure the audit trail and final beneficiary.",
+  "missing_evidence": "Business documentation, invoices, and direct communication records confirming the underlying commercial purpose of these cross-currency transfers.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "transfer_ids": [
+        4085839
+      ],
+      "text": "Account 004242_805A06820 received multiple smaller incoming payments in US Dollars before sending a large Yuan transfer of 67802.05 to account 018067_80307A9E0.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 018067_80307A9E0 converted and forwarded funds, sending 9300.86 US Dollars to account 012719_807214430 shortly after receiving funds.",
+      "transfer_ids": [
+        4122198
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4122198,
+        4970213
+      ],
+      "text": "Account 012719_807214430 received 9300.86 US Dollars and subsequently transferred 664279.21 Rupees to account 0214529_80567CFE0.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0214529_80567CFE0 routed funds further by sending 8692.16 US Dollars to account 025075_804E71900.",
+      "transfer_ids": [
+        5011014
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 75,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "018067_80307A9E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "012719_807214430"
+    },
+    {
+      "tool": "account_history",
+      "account": "0214529_80567CFE0"
+    },
+    {
+      "tool": "account_history",
+      "account": "004242_805A06820"
+    },
+    {
+      "tool": "account_history",
+      "account": "025075_804E71900"
+    },
+    {
+      "tool": "partners",
+      "account": "018067_80307A9E0"
+    }
+  ],
+  "tokens": 16800,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 4
+}

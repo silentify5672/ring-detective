@@ -1,0 +1,47 @@
+{
+  "likelihood": 25,
+  "claims": [
+    {
+      "transfer_ids": [
+        4307101
+      ],
+      "text": "Account 0033759_80CB230F0 sent a large transfer of 1632281.02 Yen via ACH to account 015_803D8E3A0.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4975142
+      ],
+      "text": "Account 015_803D8E3A0 sent a transfer of 15194.76 US Dollars via ACH to account 017732_80FCBD920.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The transfers might reflect standard commercial settlements or cross-currency treasury operations between connected business entities. Regular transactions involving diverse payment instruments also appear throughout the wider history of these accounts. Such flows are consistent with routine business operations rather than illicit layering.",
+  "missing_evidence": "Detailed business documentation, invoices, or direct correspondence explaining the commercial rationale for the cross-currency transfers.",
+  "suspicious_case": "The layered movement of funds across multiple accounts and currencies could be an attempt to obscure the original source of money. The abrupt transfer from Mexican Pesos and Yen into US Dollars matches typologies of complex financial laundering rings. Such patterns warrant closer examination to rule out illicit structuring.",
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "015_803D8E3A0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0033759_80CB230F0"
+    },
+    {
+      "tool": "account_history",
+      "account": "017732_80FCBD920"
+    },
+    {
+      "tool": "partners",
+      "account": "015_803D8E3A0"
+    }
+  ],
+  "tokens": 6024,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

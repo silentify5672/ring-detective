@@ -1,0 +1,39 @@
+{
+  "innocent_case": "The large incoming transfer followed by rapid outgoing disbursements across various currencies could represent corporate liquidity management or treasury operations where a central entity distributes funds to multiple subsidiaries or accounts. Alternatively, it may reflect a wholesale settlement or clearing process handled by a primary account on behalf of clients or partners. These patterns can closely mimic automated distribution systems used by legitimate commercial enterprises.",
+  "suspicious_case": "Account 003051_804282480 received a massive lump sum of over fourteen million US Dollars and immediately began layering the funds by dispersing smaller amounts across multiple currencies and accounts. This rapid funneling and splitting of a large inbound balance into numerous distinct outbound transactions strongly suggests a classic layering phase of money laundering. The disproportionate inflow followed by diversified outward transfers points to an intentional obfuscation of the fund's origin.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3333032
+      ],
+      "text": "Account 003051_804282480 received a single incoming transfer of 14222964.06 US Dollars from account 0127390_80DFDA990.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 85,
+  "verdict": "escalate",
+  "missing_evidence": "Complete business registry records, verified invoices, and direct communications regarding the purpose of the multi-currency distribution pattern from the central account.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "003051_804282480"
+    },
+    {
+      "tool": "account_history",
+      "account": "0026302_809DACA80"
+    },
+    {
+      "tool": "partners",
+      "account": "003051_804282480"
+    },
+    {
+      "tool": "account_history",
+      "account": "0127390_80DFDA990"
+    }
+  ],
+  "tokens": 10818,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

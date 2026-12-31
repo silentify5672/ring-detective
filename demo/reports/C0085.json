@@ -1,0 +1,47 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        3928813
+      ],
+      "text": "Account 002627_80EEAF1E0 sent a single ACH transfer of 986045.1 Rupee in transfer 3928813 to account 0212789_804EFC300.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3986984
+      ],
+      "text": "Account 0212789_804EFC300 sent an ACH transfer of 1070570.02 Ruble in transfer 3986984 to account 0217096_8062E09A0.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "innocent_case": "The layer transactions could represent international B2B settlements or supplier invoice payments involving currency conversion and routing through an intermediary account. Such patterns regularly occur in standard global trade operations where funds are collected in one currency and disbursed in another.",
+  "missing_evidence": "Business invoices, contracts, and ultimate beneficial ownership documentation for all involved accounts.",
+  "likelihood": 75,
+  "suspicious_case": "The rapid consolidation of large sums followed by an immediate outbound transfer in a different currency strongly matches layering characteristics used to obfuscate the audit trail of illicit funds. The flow through an intermediary account with minimal structural business activity suggests artificial routing.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0212789_804EFC300"
+    },
+    {
+      "tool": "account_history",
+      "account": "002627_80EEAF1E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0212789_804EFC300"
+    },
+    {
+      "tool": "account_history",
+      "account": "0217096_8062E09A0"
+    }
+  ],
+  "tokens": 8146,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

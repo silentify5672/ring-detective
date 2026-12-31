@@ -1,0 +1,59 @@
+{
+  "missing_evidence": "Verification of underlying commercial invoices and corporate ownership registries for all participating accounts.",
+  "likelihood": 35,
+  "suspicious_case": "The rapid multi-currency routing of funds through intermediary accounts like 018460_808A58D40 displays characteristics typical of layering techniques used to obscure the audit trail. 0021568_8083724D0 rapidly moves substantial funds internationally via ACH shortly after receiving or aggregating balances. This structure mirrors known money laundering typologies designed to mix and diffuse illicit proceeds across borders.",
+  "innocent_case": "The accounts may be engaging in routine cross-border business operations, currency exchanges, or merchant settlements where funds flow between different entities and jurisdictions. 0021568_8083724D0 routinely handles large international commercial transactions with other partners, suggesting normal business activity. Such patterns are common in multi-currency commercial invoicing and regular supply chain payments.",
+  "claims": [
+    {
+      "text": "0021568_8083724D0 transferred 2577.93 UK Pounds via ACH to 0022155_808371EE0.",
+      "transfer_ids": [
+        3538313
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "0021568_8083724D0 transferred 12827.56 Euros via ACH to 018460_808A58D40.",
+      "transfer_ids": [
+        3982105
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "018460_808A58D40 transferred 21719.16 Australian Dollars via ACH to 0028779_80A8A0F70.",
+      "transfer_ids": [
+        4074496
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "escalate",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0021568_8083724D0"
+    },
+    {
+      "tool": "account_history",
+      "account": "018460_808A58D40"
+    },
+    {
+      "tool": "account_history",
+      "account": "0022155_808371EE0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0028779_80A8A0F70"
+    },
+    {
+      "tool": "partners",
+      "account": "0021568_8083724D0"
+    }
+  ],
+  "tokens": 5255,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

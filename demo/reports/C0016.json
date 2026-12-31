@@ -1,0 +1,36 @@
+{
+  "verdict": "dismiss",
+  "suspicious_case": "The rapid dispersal of funds across diverse currencies and jurisdictions from a centrally controlled account strongly indicates layering of illicit proceeds. The hub-and-spoke web structure is characteristic of automated money laundering typologies designed to obscure fund origins.",
+  "missing_evidence": "External business registration documents and vendor invoices confirming commercial trade relationships.",
+  "likelihood": 15,
+  "claims": [
+    {
+      "text": "Account 021611_808D6F2D0 sent ten outbound ACH transfers across multiple foreign currencies over a period of approximately twenty-nine hours.",
+      "transfer_ids": [
+        3628152,
+        4120823,
+        4260099,
+        4554949,
+        4661664,
+        4901771,
+        4934042,
+        5011838,
+        5017121,
+        5073416
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The hub account may be executing international supplier payments or multi-currency payroll disbursements for a global business entity. The diverse currencies and recipient accounts reflect normal international trade operations rather than illicit structuring.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "021611_808D6F2D0"
+    }
+  ],
+  "tokens": 4969,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 1
+}

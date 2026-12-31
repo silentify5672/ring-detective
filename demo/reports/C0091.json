@@ -1,0 +1,47 @@
+{
+  "likelihood": 45,
+  "verdict": "dismiss",
+  "claims": [
+    {
+      "transfer_ids": [
+        3561607
+      ],
+      "text": "Account 011157_800B11170 transferred 13973.26 Euros via ACH to 01522_800A54A70.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4929523
+      ],
+      "text": "Account 01522_800A54A70 transferred 15986.82 US Dollars via ACH to 001_801CF2AD0.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "innocent_case": "The accounts could be engaged in ordinary international commercial supply chains or business-to-business settlements where funds flow between partners in different currencies. Such transactions match standard corporate treasury operations without indicating illicit activity.",
+  "missing_evidence": "Detailed business invoices, counterparty ownership records, and explanations for the cross-currency transfers.",
+  "suspicious_case": "The movement of funds between multiple accounts involving currency conversion and distinct routing layers fits classic layering patterns designed to obscure the audit trail. Such rapid passthrough behaviour without clear commercial justification warrants heightened scrutiny.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "01522_800A54A70"
+    },
+    {
+      "tool": "partners",
+      "account": "01522_800A54A70"
+    },
+    {
+      "tool": "account_history",
+      "account": "011157_800B11170"
+    },
+    {
+      "tool": "account_history",
+      "account": "001_801CF2AD0"
+    }
+  ],
+  "tokens": 9447,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

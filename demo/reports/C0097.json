@@ -1,0 +1,76 @@
+{
+  "suspicious_case": "Funds originating from account 005_807E7A050 in US Dollars are rapidly layered through intermediate accounts and converted into Euros before reaching account 01547_801C95950. This pattern of multi-hop transfers involving different currencies is characteristic of layering schemes designed to obscure the audit trail of illicit funds. The rapid movement of funds across multiple accounts without apparent commercial rationale strongly indicates potential money laundering activity.",
+  "missing_evidence": "Complete business documentation, invoices, and direct communication records between the account holders regarding these specific cross-border transactions.",
+  "innocent_case": "The transfers could reflect legitimate international business operations or currency conversions between partners settling accounts across borders. The multi-currency flows match standard commercial transactions involving suppliers and clients operating in different jurisdictions. Normal business activity across these accounts suggests routine commercial relationships rather than illicit structuring.",
+  "verdict": "escalate",
+  "claims": [
+    {
+      "transfer_ids": [
+        3311315
+      ],
+      "text": "Account 005_807E7A050 transferred 17620.22 US Dollars to account 018549_8066C70E0 via ACH in transfer 3311315.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3503624
+      ],
+      "text": "Account 005_807E7A050 transferred 8610.64 US Dollars to account 0011642_8054BBA20 via ACH in transfer 3503624.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4952639,
+        4952640
+      ],
+      "text": "Account 018549_8066C70E0 transferred 2827.07 Euros and 15037.10 Euros to account 01547_801C95950 via ACH in transfers 4952639 and 4952640.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4968099
+      ],
+      "text": "Account 0011642_8054BBA20 transferred 7348.32 Euros to account 01547_801C95950 via ACH in transfer 4968099.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 00701_801F61160 transferred 1577.86 Euros to account 01547_801C95950 via ACH in transfer 4999171.",
+      "transfer_ids": [
+        4999171
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "likelihood": 65,
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "01547_801C95950"
+    },
+    {
+      "tool": "account_history",
+      "account": "018549_8066C70E0"
+    },
+    {
+      "tool": "account_history",
+      "account": "005_807E7A050"
+    },
+    {
+      "tool": "account_history",
+      "account": "0011642_8054BBA20"
+    },
+    {
+      "tool": "account_history",
+      "account": "00701_801F61160"
+    }
+  ],
+  "tokens": 6340,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 5
+}

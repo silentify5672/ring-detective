@@ -1,0 +1,46 @@
+{
+  "claims": [
+    {
+      "text": "Account 0027755_80A2DF610 received eight ACH transfers totaling over twenty-four million Australian dollars within a twenty-three hour window.",
+      "transfer_ids": [
+        4382858,
+        4513699,
+        4573510,
+        4592373,
+        4743001,
+        4821550,
+        4980746,
+        5002237
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "The vast majority of this total is concentrated in a single massive payment of 24118497.25 Australian dollars from account 012004_801059EF0.",
+      "transfer_ids": [
+        4821550
+      ],
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "missing_evidence": "Beneficial ownership details and underlying business contracts or invoices explaining the massive single transfer.",
+  "verdict": "escalate",
+  "innocent_case": "Account 0027755_80A2DF610 acts as a central collection or clearing account, receiving multiple payments from various sources which could represent corporate settlements, dividends, or major asset acquisitions. The presence of smaller recurring cheque payments alongside large ACH transfers suggests a legitimate business consolidating incoming funds from multiple partners or subsidiaries.",
+  "likelihood": 85,
+  "suspicious_case": "The sudden influx of diverse amounts culminating in an extraordinarily large transfer of over twenty-four million Australian dollars into an account that sends nothing out strongly indicates a potential layering or funds consolidation phase of money laundering. The extreme disparity between the massive outlier transfer and the other smaller payments points toward artificial structuring or the injection of illicit capital into a quiescent destination account.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0027755_80A2DF610"
+    },
+    {
+      "tool": "partners",
+      "account": "0027755_80A2DF610"
+    }
+  ],
+  "tokens": 7017,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 2
+}

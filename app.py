@@ -115,10 +115,11 @@ def tour():
     if early:
         c = min(early, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"])
         chosen.append(("Spotted early", ask(c), c, None))
+    shown = {short[x[2]["id"]] for x in chosen}
     for c in small + [c for c in ranked if c not in small]:
         claims = (store.saved_report(c["id"]) or {}).get("claims") or []
-        if short[c["id"]] not in [short[x[2]["id"]] for x in chosen] and not all(x["proven"] for x in claims):
-            chosen.append(("The AI slipped up", "The AI got a fact wrong here. See how our check caught it.", c, FOR_AGAINST))
+        if short[c["id"]] not in shown and any(explain.wrong_total(x, transfers) for x in claims):
+            chosen.append(("The AI slipped up", "The AI added up wrong here. See how our check caught it.", c, FOR_AGAINST))
             break
     return chosen
 
@@ -330,10 +331,11 @@ with both_sides:
         for x in good:
             st.markdown(f":green[:material/check_circle:] {say(x['text'])}")
         if not good:
-            st.write("None of the AI's facts could be confirmed, so treat its opinion with care.")
+            st.write("We couldn't confirm any of the AI's facts, so treat its opinion with care.")
         removed = len(report["claims"]) - len(good)
         if removed:
-            st.warning(f"We hid {removed} of the AI's statements because we couldn't match them to the payments.",
+            wrong = [w for w in (explain.wrong_total(x, transfers) for x in report["claims"]) if w]
+            st.warning(" ".join([f"We hid {removed} of the AI's statements because {'it' if removed == 1 else 'they'} didn't match the payments.", *wrong]),
                        icon=":material/visibility_off:")
         st.markdown("**What would settle it**")
         st.write(say(report["missing_evidence"]))

@@ -1,0 +1,51 @@
+{
+  "claims": [
+    {
+      "transfer_ids": [
+        3583691
+      ],
+      "text": "Account 0014_81016E050 transferred 134640.09 Mexican Pesos to account 0032564_80C1EB8B0 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4019550
+      ],
+      "text": "Account 0032564_80C1EB8B0 transferred 633401.43 Yen to account 0111312_8045732A0 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4334662
+      ],
+      "text": "Account 0111312_8045732A0 transferred 18355.5 Shekels to account 0014_81016E050 via ACH.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "innocent_case": "The accounts might be engaging in international trade or multi-currency business operations where regular cross-border payments occur between partners. The involvement of different currencies and standard payment methods suggests routine commercial transactions rather than illicit structuring.",
+  "missing_evidence": "Business registration documents and explicit commercial invoices for the transactions would clarify the underlying purpose of these multi-currency transfers.",
+  "likelihood": 25,
+  "suspicious_case": "The movement of funds in a closed loop across multiple currencies and accounts can be an indicator of layering to obscure the original source of funds. The rapid sequential transfers might suggest an artificial routing scheme designed to complicate the audit trail.",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "0014_81016E050"
+    },
+    {
+      "tool": "account_history",
+      "account": "0032564_80C1EB8B0"
+    },
+    {
+      "tool": "account_history",
+      "account": "0014_81016E050"
+    }
+  ],
+  "tokens": 4275,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 3
+}

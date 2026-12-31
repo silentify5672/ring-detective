@@ -1,0 +1,119 @@
+{
+  "missing_evidence": "Transaction invoices, shipping documents, and direct communication records between the account holders to verify the commercial purpose of the multi-currency transfers.",
+  "suspicious_case": "The strict linear movement of funds through multiple intermediate accounts across different currencies suggests potential layering. Rapid passing of money with minimal retention time points toward an attempt to obscure the audit trail. Such patterns can indicate efforts to disguise the original source of funds before final placement.",
+  "likelihood": 15,
+  "innocent_case": "The transfers across these accounts might reflect ordinary multi-party commercial transactions or cross-border trade settlements. Intermediary accounts often route payments between different entities and currencies as part of regular supply chain operations. Without customer details or invoices, the rapid succession of transfers remains consistent with standard business cash flow management.",
+  "claims": [
+    {
+      "transfer_ids": [
+        3402434
+      ],
+      "text": "Account 0120438_808592ED0 transferred funds to account 006803_8034B0860.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        3444713
+      ],
+      "text": "Account 006803_8034B0860 transferred funds to account 0120193_807E4A970.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 0120193_807E4A970 transferred funds to account 01601_80571FD40.",
+      "transfer_ids": [
+        3516576
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4573954
+      ],
+      "text": "Account 01601_80571FD40 transferred funds to account 017222_80495F410.",
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "text": "Account 017222_80495F410 transferred funds to account 0133590_80CD71F30.",
+      "transfer_ids": [
+        4645135
+      ],
+      "proven": true,
+      "check": "matches the data"
+    },
+    {
+      "transfer_ids": [
+        4699701
+      ],
+      "text": "Account 0133590_80CD71F30 transferred funds to account 021174_800703FD0.",
+      "proven": true,
+      "check": "matches the data"
+    }
+  ],
+  "verdict": "dismiss",
+  "steps": [
+    {
+      "tool": "account_history",
+      "account": "006803_8034B0860"
+    },
+    {
+      "tool": "account_history",
+      "account": "0120193_807E4A970"
+    },
+    {
+      "tool": "account_history",
+      "account": "01601_80571FD40"
+    },
+    {
+      "tool": "account_history",
+      "account": "017222_80495F410"
+    },
+    {
+      "tool": "account_history",
+      "account": "0133590_80CD71F30"
+    },
+    {
+      "tool": "account_history",
+      "account": "0120438_808592ED0"
+    },
+    {
+      "tool": "account_history",
+      "account": "021174_800703FD0"
+    },
+    {
+      "tool": "partners",
+      "account": "006803_8034B0860"
+    },
+    {
+      "tool": "partners",
+      "account": "0120193_807E4A970"
+    },
+    {
+      "tool": "partners",
+      "account": "01601_80571FD40"
+    },
+    {
+      "tool": "partners",
+      "account": "017222_80495F410"
+    },
+    {
+      "tool": "partners",
+      "account": "0133590_80CD71F30"
+    },
+    {
+      "tool": "partners",
+      "account": "0120438_808592ED0"
+    },
+    {
+      "tool": "partners",
+      "account": "021174_800703FD0"
+    }
+  ],
+  "tokens": 21732,
+  "model": "gemini-3.5-flash-lite",
+  "version": 2,
+  "proven": 6
+}
