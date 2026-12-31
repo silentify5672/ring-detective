@@ -40,7 +40,6 @@ st.html("""<style>
 .t-receives { background: #d9eedb; border-color: #3d8547 !important; }
 .irl { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .irl > div { flex: 1 1 18rem; border-radius: 0.5rem; padding: 0.8rem 1rem; line-height: 1.5; color: #1c2730; }
-.irl p { margin: 0.5rem 0 0; }
 .irl .bad { background: #fdf1ea; border-left: 5px solid #c2611f; }
 .irl .good { background: #edf6ef; border-left: 5px solid #3d8547; }
 .st-key-crime, .st-key-innocent { padding: 1rem 1.2rem; border-radius: 0.5rem; height: 100%; }
@@ -78,14 +77,16 @@ def full_results():
              f"It missed the other {1 - r['share_caught']:.0%}."]
     plain = results.get("same model, no rings")
     if plain:
-        lines.append(f"Grouping helps: checking the same number of payments one by one, without making groups, "
-                     f"caught {plain['laundering_caught']} laundering payments instead of {r['laundering_caught']}.")
+        mine, single = r["laundering_caught"], plain["laundering_caught"]
+        lines.append(f"Checking the same number of payments one by one, without making groups, caught {single} laundering payments. "
+                     f"Our groups caught {mine}. " + ("So grouping helps here." if mine > single else
+                     "So grouping didn't catch more here, but it gives staff whole cases to look at instead of loose payments."))
     if live_run:
         lines.append(f"Checked live every {replay['every_hours']} hours, it flagged {live_run['real_rings_flagged_live']} of those "
                      f"{live_run['real_rings']} real cases, **{live_run['flagged_before_finished']} of them before all the payments were made**.")
     if second:
         lines.append(f"**On a second dataset** with half as much laundering, {second['real_rings']} of the top {second['rings']} were real. "
-                     f"It still caught more than checking payments one by one ({second['laundering_caught']} against {second['without_rings']}).")
+                     f"Groups caught {second['laundering_caught']} laundering payments there, against {second['without_rings']} one by one.")
     used = transfers[transfers.id.isin([i for c in ranked for i in c["transfer_ids"]])].format.unique()
     if len(used) == 1:
         lines.append(f"**A weak spot:** every payment in these {r['rings']} cases is an {used[0]} transfer, because most laundering "
@@ -114,16 +115,15 @@ def tour():
     if early:
         c = min(early, key=lambda c: caught[c["id"]]["made"] / caught[c["id"]]["total"])
         chosen.append(("Spotted early", ask(c), c, None))
-    for c in ranked:
+    for c in small + [c for c in ranked if c not in small]:
         claims = (store.saved_report(c["id"]) or {}).get("claims") or []
-        if c not in [x[2] for x in chosen] and not all(x["proven"] for x in claims):
+        if short[c["id"]] not in [short[x[2]["id"]] for x in chosen] and not all(x["proven"] for x in claims):
             chosen.append(("The AI slipped up", "The AI got a fact wrong here. See how our check caught it.", c, FOR_AGAINST))
             break
     return chosen
 
 
 FOR_AGAINST = "For and against"
-picks = tour()
 
 
 @st.cache_data
@@ -132,6 +132,7 @@ def headlines(changed):
 
 
 short = headlines((store.folder() / "cases.json").stat().st_mtime)
+picks = tour()
 
 if not st.session_state.get("started"):
     st.html("""<div class="hero"><p style="font-weight:700;margin-bottom:0.3rem">Ring Detective</p><h1>Can you spot the money laundering?</h1>
@@ -207,7 +208,6 @@ with st.container(horizontal=True, vertical_alignment="center"):
 
 ring = transfers[transfers.id.isin(case["transfer_ids"])]
 names = explain.nicknames(ring, case["hub"])
-title, meaning, innocent = explain.SHAPES[case["kind"]]
 
 place = [c["id"] for c in shown].index(case["id"])
 with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
@@ -226,8 +226,8 @@ with st.container(key="story"):
     if odd:
         st.markdown(f"**What looks odd:** {odd}")
     crime_story, innocent_story, _ = explain.REAL_LIFE[case["kind"]]
-    st.html(f"""<div class="irl"><div class="bad"><b>It could be a crime</b><br>{meaning}<p><b>In real life:</b> {crime_story}</p></div>
-<div class="good"><b>Or it could be innocent</b><br>{innocent}<p><b>In real life:</b> {innocent_story}</p></div></div>""")
+    st.html(f"""<div class="irl"><div class="bad"><b>It could be a crime</b><br>{crime_story}</div>
+<div class="good"><b>Or it could be innocent</b><br>{innocent_story}</div></div>""")
     st.markdown("**Your job as the bank's investigator:** decide if the bank should look into it.")
 
 tabs = ["What happened", FOR_AGAINST, "Your decision"]
@@ -281,11 +281,6 @@ with what:
         st.subheader("What happened")
         for fact in explain.what_happened(ring, case["hub"], names):
             st.markdown(f"- {fact}")
-        if case.get("why"):
-            st.subheader("Why it was flagged")
-            for clue in case["why"][:4]:
-                st.markdown(f"- {clue['text']}")
-            st.caption("The clues our model relied on most, strongest first. A clue isn't proof.")
         flag = caught.get(case["id"])
         if flag:
             when = explain.day(pd.Timestamp(flag["time"]))
@@ -296,6 +291,11 @@ with what:
         elif replay:
             st.subheader("How early was it spotted?")
             st.markdown("Running live, it wouldn't have made the top 100 in any check.")
+        if case.get("why"):
+            with st.expander("Why the model flagged it"):
+                for clue in case["why"][:4]:
+                    st.markdown(f"- {clue['text']}")
+                st.caption("The clues our model relied on most, strongest first. A clue isn't proof.")
 
 report = store.saved_report(case["id"])
 with both_sides:

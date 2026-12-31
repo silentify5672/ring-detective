@@ -61,7 +61,7 @@ python -m venv .venv
 
 **Mac or Linux:** use `.venv/bin/python` wherever you see `.venv\Scripts\python`.
 
-The start page explains the idea to someone who has never heard of it. 99 of the 100 demo cases have an AI report, and the buttons at the top open three good ones. In case 49 the fact check caught the AI adding up wrongly: it said 42,148.64 euros, but the payments come to 56,148.64.
+The start page explains the idea to someone who has never heard of it. 99 of the 100 demo cases have an AI report, and the start page opens four good ones. In case 49 the fact check caught the AI adding up wrongly: it said 42,148.64 euros, but the payments come to 56,148.64.
 
 To run the whole search on a small fake dataset:
 ```
