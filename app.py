@@ -1,4 +1,5 @@
 """The investigator's screen. Run:  streamlit run app.py"""
+import importlib
 import os
 import time
 
@@ -6,6 +7,12 @@ import pandas as pd
 import streamlit as st
 
 from detective import explain, pictures, score, store
+
+for module in (explain, pictures, score):  # the live site can keep an old copy of these after an update
+    changed_at = os.path.getmtime(module.__file__)
+    if getattr(module, "read_at", None) != changed_at:
+        importlib.reload(module)
+        module.read_at = changed_at
 
 st.set_page_config(page_title="Ring Detective", page_icon=":material/search:", layout="wide")
 store.load_env()
