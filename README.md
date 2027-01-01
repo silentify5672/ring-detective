@@ -40,6 +40,20 @@ IBM's LI-Small data has about half as much laundering: 1 payment in 1,698, again
 
 The score is lower, so 99 out of 100 shouldn't be expected everywhere. The ranking still works: all of the top 25 rings were real.
 
+### Data from a different maker
+
+SAML-D comes from Bournemouth University, not IBM: 9.5 million made-up payments over 10 months. We retrained on the first 60% of days and tested on the rest once, with no changes to the search (`other_maker.py`). That part has 4,079 laundering payments.
+
+| Method | Real rings in top 100 | Transfers checked | Laundering caught |
+|---|---|---|---|
+| Biggest transfers | - | 518 | 31 (0.8%) |
+| Our model, without making rings | - | 518 | 518 (12.7%) |
+| **Ring Detective** | **97** | **518** | **494 (12.1%)** |
+
+- **It isn't limited to ACH.** Laundering is spread over all seven payment types here, and the rings caught some of each. It did best on cash withdrawals (201 of 550) and worst on ACH (21 of 459).
+- **The data makes this easier than real life.** 77% of the laundering is between two accounts that never pay each other again, against 1% of normal payments. Real customers make one-off payments all the time.
+- **The share caught looks low because the test is longer.** 100 rings have to cover 128 days here, not 4.
+
 ### More on the first dataset
 
 **Running live:** `replay.py` checks every 12 hours, using only the payments made so far. It flagged 98 of the 99 real rings, 76 of them before all their payments were made. On average, 45% of a ring's payments were still to come. Across all the checks it flagged 1,116 payments, and 953 of them were laundering.
@@ -112,6 +126,7 @@ This needs `search.py` to have been run first. AI answers vary, so your numbers 
 | `detective/explain.py` | Turns a ring into plain English and draws the picture |
 | `detective/pictures.py` | Small drawings for the start page |
 | `search.py` | Runs the search and saves the top cases |
+| `other_maker.py` | Tests the same search on SAML-D, from a different maker |
 | `replay.py` | Replays the test days live, to see how early rings are caught |
 | `detective/privacy.py` | Swaps account numbers for made-up ones before anything goes to the AI |
 | `ai_test.py` | Compares decisions with and without the AI |

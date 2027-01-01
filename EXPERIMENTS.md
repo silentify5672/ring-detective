@@ -144,3 +144,12 @@ The last one caught slightly more but raised more false alarms and is harder to 
 - The live replay now flags 98 of the 99 real rings, 76 of them before all payments were made.
 - The 50-case AI test was run on the older rings and hasn't been repeated.
 - All 100 new top cases have an AI report: 41 cases were unchanged and kept theirs, and 59 were written again. 196 of 207 claims pass the fact check. Most of what's hidden is wrong totals, but at least one was true ("over 400000 Yuan" when it was 400,604).
+
+## Data from a different maker (1 January)
+
+We wanted a fresh test, because we'd used IBM's test days several times. SAML-D has 9.5 million payments over 321 days. The plan, set beforehand: practise on the first 60% of days, then run the rest once.
+
+- **Practice** (learn from 128 days, check on the next 65): 100 of the top 100 rings real, 450 laundering payments caught from 455 checked. We kept the 4-day periods from the IBM test and didn't try any others, so nothing was tuned.
+- **Test** (learn from 193 days, test on 128): 97 of 100 real, 494 caught from 518 checked. The top 500 had 491 real.
+- **Looking for a giveaway:** the practice score looked too good, so we checked the data. 77% of laundering payments are between accounts that pay each other only once in the whole file, against 1% of normal payments. The model only sees 4 days at a time, so it can't use this directly, but it probably makes the laundering stand out.
+- **What we take from it:** the search works on data it wasn't built for and on payment types other than ACH. We don't take it as proof that it would find 97 out of 100 at a real bank.

@@ -66,6 +66,7 @@ replay = store.load_replay()
 
 results = store.load_results()
 r, live_run, second = results.get("ring detective"), results.get("replay"), results.get("second dataset")
+third = results.get("third dataset")
 caught = (replay or {}).get("cases", {})
 
 
@@ -87,12 +88,16 @@ def full_results():
     if second:
         lines.append(f"**On a second dataset** with half as much laundering, {second['real_rings']} of the top {second['rings']} were real. "
                      f"Groups caught {second['laundering_caught']} laundering payments there, against {second['without_rings']} one by one.")
+    if third:
+        lines.append(f"**On data from a different maker** (SAML-D, from Bournemouth University), {third['real_rings']} of the top {third['rings']} "
+                     f"were real. They held {third['share_caught']:.0%} of the laundering, which was spread over four months and every payment type. "
+                     "That data makes laundering easier to spot than real life, so don't read too much into the score.")
     used = transfers[transfers.id.isin([i for c in ranked for i in c["transfer_ids"]])].format.unique()
     if len(used) == 1:
         lines.append(f"**A weak spot:** every payment in these {r['rings']} cases is an {used[0]} transfer, because most laundering "
-                     "in this data is. Laundering by cheque, card, cash or Bitcoin gets missed.")
+                     "in this data is. Laundering by cheque, card, cash or Bitcoin gets missed here.")
     st.markdown("\n".join(f"- {x}" for x in lines))
-    st.caption("Each dataset was tested on 4 days the model hadn't learned from. The data is synthetic and real criminals "
+    st.caption("Each dataset was tested on days the model hadn't learned from. The data is synthetic and real criminals "
                "behave differently, so a bank would need to retrain and retest it on its own cases.")
 
 
@@ -167,6 +172,8 @@ Ring Detective searches millions of payments for <b>groups of accounts</b> that 
         scores = [(r["real_rings"], r["rings"], "groups it ranked highest were real laundering")]
         if second:
             scores.append((second["real_rings"], second["rings"], "were real on a second dataset with half as much laundering"))
+        if third:
+            scores.append((third["real_rings"], third["rings"], "were real on data from a different maker, which is easier than real life"))
         if live_run:
             scores.append((live_run["flagged_before_finished"], live_run["real_rings"], "real groups were spotted before all their payments were made"))
         st.subheader("Does it work?")

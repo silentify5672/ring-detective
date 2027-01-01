@@ -38,5 +38,14 @@
     "laundering_caught": 284,
     "share_caught": 0.19763395963813501,
     "without_rings": 254
+  },
+  "third dataset": {
+    "laundering": 4079,
+    "real_rings": 97,
+    "rings": 100,
+    "transfers_checked": 518,
+    "laundering_caught": 494,
+    "share_caught": 0.12110811473400343,
+    "without_rings": 518
   }
 }
